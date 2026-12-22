@@ -66,7 +66,7 @@ def _raw(ctx: Context, rule: str, part: Component, what: str, fixes: list[str], 
     from .versions import highest
 
     return Raw(
-        rule=rule, file=part.file, line=part.line, code=ctx.repo.line(part.file, part.line).strip()[:200], what=what, key=part.purl, severity=severity, cwe=cwe, engine="opensecurityaudit packages", engine_rule="advisory-match",
+        rule=rule, file=part.file, line=part.line, code=ctx.repo.line(part.file, part.line).strip()[:200], what=what, key=part.purl, severity=severity, cwe=cwe, engine="OpenSecurityAudit packages", engine_rule="advisory-match",
         confidence=Confidence.HIGH, validation=Validation.STRONG if rule == "dep.malicious" else Validation.POTENTIAL,
         extra={"purl": part.purl, "package": part.name, "version": part.version, "dev": part.dev, "direct": part.direct, "imported": imported, "fixed_in": highest(part.ecosystem, fixes), "advisories": advisories[:40]},
     )

@@ -135,7 +135,7 @@ def _raw(file: File, s: Secret, key: bytes) -> Raw:
         where = " Environment files belong outside the repository."
     return Raw(
         rule=s.rule, file=file.path, line=s.line, code=mask(row, s.value), what=s.what + where, key="secret:" + keyed(key, s.value)[:32], severity=severity, confidence=confidence,
-        validation=Validation.STRONG if confidence is HIGH else Validation.POTENTIAL, engine="opensecurityaudit secrets", engine_rule=s.kind, extra={"kind": s.kind, "length": len(s.value), "secret_file": True}, dropped=dropped,
+        validation=Validation.STRONG if confidence is HIGH else Validation.POTENTIAL, engine="OpenSecurityAudit secrets", engine_rule=s.kind, extra={"kind": s.kind, "length": len(s.value), "secret_file": True}, dropped=dropped,
     )
 
 
@@ -147,7 +147,7 @@ def history(rows: list[tuple[str, str, Secret]], current: set[str], key: bytes) 
         if mark in current or mark in out or s.dropped:
             continue
         severity = Severity.CRITICAL if s.rule in ("secret.key", "secret.private-key") and s.confidence is HIGH else None
-        out[mark] = Raw(rule="secret.history", file=path, line=s.line, code=f"commit {commit}", what=f"{s.kind} in commit {commit}. It is no longer in the current files.", key=mark, severity=severity, confidence=s.confidence, engine="opensecurityaudit secrets", engine_rule=s.kind, extra={"kind": s.kind, "commit": commit, "secret_file": True})
+        out[mark] = Raw(rule="secret.history", file=path, line=s.line, code=f"commit {commit}", what=f"{s.kind} in commit {commit}. It is no longer in the current files.", key=mark, severity=severity, confidence=s.confidence, engine="OpenSecurityAudit secrets", engine_rule=s.kind, extra={"kind": s.kind, "commit": commit, "secret_file": True})
     return list(out.values())
 
 

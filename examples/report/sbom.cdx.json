@@ -10,7 +10,7 @@
       "components": [
         {
           "type": "application",
-          "name": "opensecurityaudit",
+          "name": "OpenSecurityAudit",
           "version": "1.0.0"
         }
       ]

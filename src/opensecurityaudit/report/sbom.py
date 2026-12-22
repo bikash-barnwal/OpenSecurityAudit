@@ -47,6 +47,6 @@ def render(r: ScanResult) -> dict:
     name = m.target.rstrip("/").rpartition("/")[2] or "target"
     return {
         "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json", "bomFormat": "CycloneDX", "specVersion": "1.7", "serialNumber": f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, m.scan_id)}", "version": 1,
-        "metadata": {"timestamp": m.started_at, "tools": {"components": [{"type": "application", "name": "opensecurityaudit", "version": m.auditor_version}]}, "component": {"type": "application", "name": name, "bom-ref": "audited-project", **({"version": m.revision} if m.revision else {})}},
+        "metadata": {"timestamp": m.started_at, "tools": {"components": [{"type": "application", "name": "OpenSecurityAudit", "version": m.auditor_version}]}, "component": {"type": "application", "name": name, "bom-ref": "audited-project", **({"version": m.revision} if m.revision else {})}},
         "components": [parts[k] for k in sorted(parts)], "vulnerabilities": unique, "compositions": [{"aggregate": "incomplete", "assemblies": ["audited-project"]}],
     }

@@ -15,7 +15,7 @@ from opensecurityaudit.cli import main
 from opensecurityaudit.core.registry import RULES
 
 FIXTURES = HERE / "fixtures"
-FILES = {"opensecurityaudit.md", "findings.json", "findings.sarif", "coverage.json", "sbom.cdx.json", "scan-metadata.json", "suppression-inventory.json", "security-graph.json"}
+FILES = {"OpenSecurityAudit.md", "findings.json", "findings.sarif", "coverage.json", "sbom.cdx.json", "scan-metadata.json", "suppression-inventory.json", "security-graph.json"}
 
 
 @pytest.fixture
@@ -43,7 +43,7 @@ def test_scan_writes_every_file(cli, shop, tmp_path):
     assert answer.exit_code == 0, answer.output
     folder = newest(tmp_path)
     assert {p.name for p in folder.iterdir()} >= FILES, sorted(p.name for p in folder.iterdir())
-    text = (folder / "opensecurityaudit.md").read_text()
+    text = (folder / "OpenSecurityAudit.md").read_text()
     assert [line.split(".")[0] for line in text.splitlines() if line.startswith("## ")] == [f"## {n}" for n in range(1, 13)]
     sarif = json.loads((folder / "findings.sarif").read_text())
     assert sarif["version"] == "2.1.0" and len(sarif["runs"][0]["results"]) == len(json.loads((folder / "findings.json").read_text())["findings"])
@@ -126,7 +126,7 @@ def test_decisions(cli, shop, tmp_path):
     assert answer.exit_code == 1  # one decision has ended, so its finding counts again
     data = json.loads((next((tmp_path / "later").iterdir()) / "findings.json").read_text())
     assert sum(f["extra"].get("disposition", {}).get("status") == "false-positive" for f in data["findings"]) == len(worst) - 1
-    assert "ended on 2020-01-01" in (next((tmp_path / "later").iterdir()) / "opensecurityaudit.md").read_text()
+    assert "ended on 2020-01-01" in (next((tmp_path / "later").iterdir()) / "OpenSecurityAudit.md").read_text()
     shutil.copy(tmp_path / "decisions.yaml", shop / "decisions.yaml")
     assert cli("scan", "--path", shop, "--dispositions", shop / "decisions.yaml").exit_code == 3
 

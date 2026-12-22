@@ -27,7 +27,7 @@ class Recorder:
         self.checks.append(RuntimeCheck(name=name, target=target.url, result=outcome, detail=detail))
 
     def prove(self, rule: str, target: Target, route: str, what: str, severity: Severity | None = None) -> None:
-        self.raws.append(Raw(rule=rule, file="(live target)", line=0, code=f"{route} on {target.url}", what=what, route=route, severity=severity, confidence=Confidence.HIGH, validation=Validation.RUNTIME, engine="opensecurityaudit live checks", engine_rule=rule, key=f"{target.url}{route}"))
+        self.raws.append(Raw(rule=rule, file="(live target)", line=0, code=f"{route} on {target.url}", what=what, route=route, severity=severity, confidence=Confidence.HIGH, validation=Validation.RUNTIME, engine="OpenSecurityAudit live checks", engine_rule=rule, key=f"{target.url}{route}"))
 
 
 def validate(result: ScanResult, scope_file: Path | None, profile: str, allow_local: bool) -> None:

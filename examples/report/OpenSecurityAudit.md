@@ -9,7 +9,7 @@ Target `/tmp/shop`, scan `20261222131627-6766eeea`
 | | |
 |---|---|
 | Scan id | `20261222131627-6766eeea` |
-| Auditor | opensecurityaudit 1.0.0, record format 1.0.0 |
+| Auditor | OpenSecurityAudit 1.0.0, record format 1.0.0 |
 | Started and finished | 2026-12-22T13:16:27+00:00 to 2026-12-22T13:16:28+00:00 (1.3 seconds) |
 | Profile | standard |
 | Commit | not a Git checkout |
@@ -727,7 +727,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: opensecurityaudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers).
+Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers).
 
 **Expected secure behavior**
 
@@ -738,7 +738,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 Job 'build' runs on pull\_request\_target with the repository's secrets, and checks out the pull request's code.
 
 - SEC-002-E1: code, .github/workflows/review.yml:10, SHA-256 `eef703a84bb9954e`
-- SEC-002-E2: scanner, opensecurityaudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers), SHA-256 `a69a42b6d6e1dcaf`
+- SEC-002-E2: scanner, OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers), SHA-256 `a69a42b6d6e1dcaf`
 
 **Potential impact**
 
@@ -1340,7 +1340,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: opensecurityaudit rules (ci.injection), zizmor (template-injection).
+Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: OpenSecurityAudit rules (ci.injection), zizmor (template-injection).
 
 **Expected secure behavior**
 
@@ -1351,7 +1351,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 'github.event.pull\_request.title' is filled into the script before the shell reads it.
 
 - SEC-012-E1: code, .github/workflows/review.yml:12, SHA-256 `e75277cfb80f6d6f`
-- SEC-012-E2: scanner, opensecurityaudit rules (ci.injection), zizmor (template-injection), SHA-256 `7bd1f9225364a1f8`
+- SEC-012-E2: scanner, OpenSecurityAudit rules (ci.injection), zizmor (template-injection), SHA-256 `7bd1f9225364a1f8`
 
 **Potential impact**
 
@@ -1400,7 +1400,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: opensecurityaudit rules (ci.secret-dump), zizmor (overprovisioned-secrets).
+Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets).
 
 **Expected secure behavior**
 
@@ -1411,7 +1411,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 The script gets every secret of the repository. The 2026 npm worms added workflows like this.
 
 - SEC-013-E1: code, .github/workflows/review.yml:13, SHA-256 `27dbdbe0c0620e1c`
-- SEC-013-E2: scanner, opensecurityaudit rules (ci.secret-dump), zizmor (overprovisioned-secrets), SHA-256 `01fb7137876cbcf1`
+- SEC-013-E2: scanner, OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets), SHA-256 `01fb7137876cbcf1`
 
 **Potential impact**
 
@@ -1520,7 +1520,7 @@ The attacker sends something that makes the check throw an error, and the code t
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (fail.open-auth).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (fail.open-auth).
 
 **Expected secure behavior**
 
@@ -1886,7 +1886,7 @@ The attacker asks for a password reset for the victim and sends a false Host hea
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (auth.reset-host).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (auth.reset-host).
 
 **Expected secure behavior**
 
@@ -1945,7 +1945,7 @@ After a leak the attacker tries billions of guesses per second on ordinary hardw
 
 **How it was tested**
 
-Syntax-tree check. Also reported by opensecurityaudit rules. The code was read and not run. Sources: python-patterns (py-password-hash), opensecurityaudit rules (auth.fast-hash).
+Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run. Sources: python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash).
 
 **Expected secure behavior**
 
@@ -1956,7 +1956,7 @@ The security-relevant option is set explicitly to its safe value.
 hashlib.md5() is built for speed, so a leaked table can be guessed quickly.
 
 - SEC-022-E1: code, api/app.py:113, SHA-256 `6d38938c922914fb`
-- SEC-022-E2: scanner, python-patterns (py-password-hash), opensecurityaudit rules (auth.fast-hash), SHA-256 `02742a1138750599`
+- SEC-022-E2: scanner, python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash), SHA-256 `02742a1138750599`
 
 **Potential impact**
 
@@ -2005,7 +2005,7 @@ The attacker calls the route directly, or changes the identifier to one that bel
 
 **How it was tested**
 
-Route and access-control map from the syntax tree. The code was read and not run. Sources: opensecurityaudit rules (auth.server-action).
+Route and access-control map from the syntax tree. The code was read and not run. Sources: OpenSecurityAudit rules (auth.server-action).
 
 **Expected secure behavior**
 
@@ -2064,7 +2064,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. The code was read and not run. Sources: opensecurityaudit rules (ci.untrusted-artifact).
+Workflow file analysis. The code was read and not run. Sources: OpenSecurityAudit rules (ci.untrusted-artifact).
 
 **Expected secure behavior**
 
@@ -2123,7 +2123,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. The code was read and not run. Sources: opensecurityaudit rules (ci.self-hosted).
+Workflow file analysis. The code was read and not run. Sources: OpenSecurityAudit rules (ci.self-hosted).
 
 **Expected secure behavior**
 
@@ -2241,7 +2241,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. The code was read and not run. Sources: opensecurityaudit rules (ci.wide-token).
+Workflow file analysis. The code was read and not run. Sources: OpenSecurityAudit rules (ci.wide-token).
 
 **Expected secure behavior**
 
@@ -2300,7 +2300,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: opensecurityaudit rules (ci.unpinned-action), zizmor (unpinned-uses).
+Workflow file analysis. Also reported by zizmor. The code was read and not run. Sources: OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses).
 
 **Expected secure behavior**
 
@@ -2311,7 +2311,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 'example/deploy-action' is taken at 'main', which its owner can move at any time.
 
 - SEC-028-E1: code, .github/workflows/review.yml:11, SHA-256 `260b3644cdf7d427`
-- SEC-028-E2: scanner, opensecurityaudit rules (ci.unpinned-action), zizmor (unpinned-uses), SHA-256 `0d8c85986ec85e94`
+- SEC-028-E2: scanner, OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses), SHA-256 `0d8c85986ec85e94`
 
 **Potential impact**
 
@@ -2360,7 +2360,7 @@ The attacker puts commands in the untrusted field or action, and the runner exec
 
 **How it was tested**
 
-Workflow file analysis. The code was read and not run. Sources: opensecurityaudit rules (ci.remote-include).
+Workflow file analysis. The code was read and not run. Sources: OpenSecurityAudit rules (ci.remote-include).
 
 **Expected secure behavior**
 
@@ -2605,7 +2605,7 @@ The attacker uses the published flaw in the package, if the application exposes 
 
 **How it was tested**
 
-Manifest and lockfile check against the local advisory copy. The code was read and not run. Sources: opensecurityaudit rules (dep.no-lockfile).
+Manifest and lockfile check against the local advisory copy. The code was read and not run. Sources: OpenSecurityAudit rules (dep.no-lockfile).
 
 **Expected secure behavior**
 
@@ -2664,7 +2664,7 @@ The attacker gets one old token, from a log, a backup or a lost laptop, and it s
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (auth.jwt-no-expiry).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (auth.jwt-no-expiry).
 
 **Expected secure behavior**
 
@@ -2784,7 +2784,7 @@ Routes: `POST /api/orders`
 
 **How it was tested**
 
-Route and access-control map from the syntax tree. The code was read and not run. Sources: opensecurityaudit rules (auth.middleware-only).
+Route and access-control map from the syntax tree. The code was read and not run. Sources: OpenSecurityAudit rules (auth.middleware-only).
 
 **Expected secure behavior**
 
@@ -2903,7 +2903,7 @@ Any other process on the machine changes the file, and this program trusts it.
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (file.world-writable).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (file.world-writable).
 
 **Expected secure behavior**
 
@@ -3021,7 +3021,7 @@ Someone with access to the logs, or to the service that stores them, reads the c
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (log.secret).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (log.secret).
 
 **Expected secure behavior**
 
@@ -3317,7 +3317,7 @@ The attacker tries passwords from old leaks against many accounts, with nothing 
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (auth.no-login-limit).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (auth.no-login-limit).
 
 **Expected secure behavior**
 
@@ -3376,7 +3376,7 @@ A failed check leaves no trace, and later code can't tell that it failed.
 
 **How it was tested**
 
-Syntax-tree check. The code was read and not run. Sources: opensecurityaudit rules (fail.swallowed).
+Syntax-tree check. The code was read and not run. Sources: OpenSecurityAudit rules (fail.swallowed).
 
 **Expected secure behavior**
 

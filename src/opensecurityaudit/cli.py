@@ -50,7 +50,7 @@ def version() -> None:
     """Shows the version of the auditor and its rules."""
     from .core.registry import RULES, ruleset_version
 
-    click.echo(f"opensecurityaudit {__version__}, {len(RULES)} rules ({ruleset_version()})")
+    click.echo(f"OpenSecurityAudit {__version__}, {len(RULES)} rules ({ruleset_version()})")
 
 
 @main.command()
@@ -219,7 +219,7 @@ def show(result: ScanResult, folder: Path) -> None:
     click.echo(f"Sandbox: {m.sandbox.get('level')}   Folder unchanged: {_word(bool(m.target_unchanged))}   Time: {m.seconds} s")
     for failure in m.failures:
         click.secho(f"Not complete: {line(failure, 300)}", fg="yellow")
-    click.echo(f"\nReport: {folder / 'opensecurityaudit.md'}")
+    click.echo(f"\nReport: {folder / 'OpenSecurityAudit.md'}")
 
 
 @main.command()

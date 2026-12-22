@@ -5,7 +5,7 @@
     {
       "tool": {
         "driver": {
-          "name": "opensecurityaudit",
+          "name": "OpenSecurityAudit",
           "version": "1.0.0",
           "semanticVersion": "1.0.0",
           "rules": [

@@ -40,7 +40,7 @@ def hit(rule: str, file: File | str, line: int, what: str, *, sure: bool = True,
         code = rows[line - 1].strip()[:240] if 0 < line <= len(rows) else ""
     confidence = conf or (Confidence.HIGH if sure else Confidence.MEDIUM)
     validation = more.pop("validation", None) or (Validation.STRONG if confidence is Confidence.HIGH else Validation.POTENTIAL)
-    return Raw(rule=rule, file=path, line=line, what=what, code=code, confidence=confidence, validation=validation, engine=more.pop("engine", "opensecurityaudit rules"), engine_rule=more.pop("engine_rule", rule), **more)
+    return Raw(rule=rule, file=path, line=line, what=what, code=code, confidence=confidence, validation=validation, engine=more.pop("engine", "OpenSecurityAudit rules"), engine_rule=more.pop("engine_rule", rule), **more)
 
 
 def line_at(text: str, position: int) -> int:

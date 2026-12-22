@@ -44,7 +44,7 @@ def render(r: ScanResult) -> dict:
     m = r.metadata
     failed = [{"level": "error", "message": {"text": f}} for f in m.failures]
     return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": [{
-        "tool": {"driver": {"name": "opensecurityaudit", "version": m.auditor_version, "semanticVersion": m.auditor_version, "rules": rules}}, "automationDetails": {"id": f"opensecurityaudit/{m.scan_id}"}, "columnKind": "unicodeCodePoints",
+        "tool": {"driver": {"name": "OpenSecurityAudit", "version": m.auditor_version, "semanticVersion": m.auditor_version, "rules": rules}}, "automationDetails": {"id": f"opensecurityaudit/{m.scan_id}"}, "columnKind": "unicodeCodePoints",
         "invocations": [{"executionSuccessful": not m.failures, "startTimeUtc": m.started_at.replace("+00:00", "Z"), "endTimeUtc": m.finished_at.replace("+00:00", "Z"), "toolExecutionNotifications": failed}],
         "originalUriBaseIds": {"SRCROOT": {"description": {"text": "The audited folder"}}}, "results": [_result(f, index) for f in r.findings],
     }]}

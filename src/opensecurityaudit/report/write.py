@@ -61,7 +61,7 @@ def write(result: ScanResult, folder: Path) -> Path:
     if problems:
         result.metadata.failures += problems
     data = result.model_dump(mode="json")
-    _save(folder, "opensecurityaudit.md", markdown.render(result))
+    _save(folder, "OpenSecurityAudit.md", markdown.render(result))
     _save(folder, "findings.json", _json({"schema_version": result.metadata.schema_version, "scan_id": result.metadata.scan_id, "findings": data["findings"], "ruled_out": data["ruled_out"]}))
     _save(folder, "findings.sarif", _json(report))
     _save(folder, "coverage.json", _json(data["coverage"]))

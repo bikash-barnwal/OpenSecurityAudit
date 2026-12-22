@@ -13,5 +13,5 @@ def scan(ctx: Context) -> list[Raw]:
     out = []
     for item in base.scan(ctx.repo.root, files, set()):
         raw = convert(item)
-        out.append(hit("inj.xss", item.file, item.line, raw.what, code=item.code, conf=Confidence.MEDIUM, engine="opensecurityaudit templates", engine_rule="raw-output", severity="medium"))
+        out.append(hit("inj.xss", item.file, item.line, raw.what, code=item.code, conf=Confidence.MEDIUM, engine="OpenSecurityAudit templates", engine_rule="raw-output", severity="medium"))
     return out

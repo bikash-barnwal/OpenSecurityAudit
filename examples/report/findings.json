@@ -95,7 +95,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.untrusted-checkout",
           "version": "1.0.0"
         },
@@ -132,7 +132,7 @@
         {
           "id": "SEC-002-E2",
           "kind": "scanner",
-          "summary": "opensecurityaudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers)",
+          "summary": "OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers)",
           "sha256": "a69a42b6d6e1dcafbfe290bae06b2484e536a38c11bf07ee597ecb4905d3f59f",
           "path": "evidence/SEC-002/scanner-2.json"
         }
@@ -892,7 +892,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.injection",
           "version": "1.0.0"
         },
@@ -929,7 +929,7 @@
         {
           "id": "SEC-012-E2",
           "kind": "scanner",
-          "summary": "opensecurityaudit rules (ci.injection), zizmor (template-injection)",
+          "summary": "OpenSecurityAudit rules (ci.injection), zizmor (template-injection)",
           "sha256": "7bd1f9225364a1f821e2f23f20778c4a33aaf2e4f53b52072e92b63f7e6acef0",
           "path": "evidence/SEC-012/scanner-2.json"
         }
@@ -967,7 +967,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.secret-dump",
           "version": "1.0.0"
         },
@@ -1004,7 +1004,7 @@
         {
           "id": "SEC-013-E2",
           "kind": "scanner",
-          "summary": "opensecurityaudit rules (ci.secret-dump), zizmor (overprovisioned-secrets)",
+          "summary": "OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets)",
           "sha256": "01fb7137876cbcf1693c0f47c5a481503f21f5f54dfc2bbf9b4e3691cce71e6f",
           "path": "evidence/SEC-013/scanner-2.json"
         }
@@ -1121,7 +1121,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "fail.open-auth",
           "version": "1.0.0"
         }
@@ -1568,7 +1568,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.reset-host",
           "version": "1.0.0"
         }
@@ -1639,7 +1639,7 @@
           "version": "1.0.0"
         },
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.fast-hash",
           "version": "1.0.0"
         }
@@ -1657,7 +1657,7 @@
       "missing_control": "The safe option is not used at this call.",
       "exploitation": "After a leak the attacker tries billions of guesses per second on ordinary hardware and recovers most passwords.",
       "impact": "Most passwords in a leaked table can be guessed quickly.",
-      "test_method": "Syntax-tree check. Also reported by opensecurityaudit rules. The code was read and not run.",
+      "test_method": "Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run.",
       "expected": "The security-relevant option is set explicitly to its safe value.",
       "observed": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly.",
       "evidence": [
@@ -1671,7 +1671,7 @@
         {
           "id": "SEC-022-E2",
           "kind": "scanner",
-          "summary": "python-patterns (py-password-hash), opensecurityaudit rules (auth.fast-hash)",
+          "summary": "python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash)",
           "sha256": "02742a1138750599dd96e9d03638244b1ca65530e48e6e1c0e3b50d2ac83fde7",
           "path": "evidence/SEC-022/scanner-2.json"
         }
@@ -1714,7 +1714,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.server-action",
           "version": "1.0.0"
         }
@@ -1779,7 +1779,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.untrusted-artifact",
           "version": "1.0.0"
         }
@@ -1842,7 +1842,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.self-hosted",
           "version": "1.0.0"
         }
@@ -1970,7 +1970,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.wide-token",
           "version": "1.0.0"
         }
@@ -2033,7 +2033,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.unpinned-action",
           "version": "1.0.0"
         },
@@ -2070,7 +2070,7 @@
         {
           "id": "SEC-028-E2",
           "kind": "scanner",
-          "summary": "opensecurityaudit rules (ci.unpinned-action), zizmor (unpinned-uses)",
+          "summary": "OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses)",
           "sha256": "0d8c85986ec85e941f29c7196ec91ad31f7e99bb165e019543004c4d3e8ad276",
           "path": "evidence/SEC-028/scanner-2.json"
         }
@@ -2108,7 +2108,7 @@
       "asvs": [],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "ci.remote-include",
           "version": "1.0.0"
         }
@@ -2414,7 +2414,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "dep.no-lockfile",
           "version": "1.0.0"
         }
@@ -2479,7 +2479,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.jwt-no-expiry",
           "version": "1.0.0"
         }
@@ -2613,7 +2613,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.middleware-only",
           "version": "1.0.0"
         }
@@ -2759,7 +2759,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "file.world-writable",
           "version": "1.0.0"
         }
@@ -2887,7 +2887,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "log.secret",
           "version": "1.0.0"
         }
@@ -3230,7 +3230,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "auth.no-login-limit",
           "version": "1.0.0"
         }
@@ -3297,7 +3297,7 @@
       ],
       "sources": [
         {
-          "engine": "opensecurityaudit rules",
+          "engine": "OpenSecurityAudit rules",
           "rule": "fail.swallowed",
           "version": "1.0.0"
         }

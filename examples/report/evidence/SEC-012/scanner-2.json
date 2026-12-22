@@ -4,7 +4,7 @@
   "kind": "scanner",
   "sources": [
     {
-      "engine": "opensecurityaudit rules",
+      "engine": "OpenSecurityAudit rules",
       "rule": "ci.injection",
       "version": "1.0.0"
     },

@@ -10,6 +10,7 @@ uv run opensecurityaudit benchmark
 uvx ruff@0.15.20 check
 ```
 
+- The product is written OpenSecurityAudit. Use `opensecurityaudit` only for the package, the command, the Python module and paths.
 - Keep a change small and give the reason in the commit message.
 - A new or changed rule needs a flawed sample and a safe one in `tests/fixtures/`.
 - `tests/reference/findings.json` holds every finding on the samples. If a change alters it on purpose, run `UPDATE_REFERENCE=1 uv run pytest tests/test_reference.py` and explain the difference in the commit.

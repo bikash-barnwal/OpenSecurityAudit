@@ -114,7 +114,7 @@ class Raw(BaseModel):
     validation: Validation | None = None
     cwe: str = ""
     key: str = ""  # extra identity for the fingerprint, such as a purl or a resource address
-    engine: str = "opensecurityaudit"
+    engine: str = "OpenSecurityAudit"
     engine_rule: str = ""
     extra: dict[str, Any] = Field(default_factory=dict)
     dropped: str = ""  # why this was looked at and ruled out

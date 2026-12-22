@@ -9,7 +9,7 @@
       "version": "1.0.0"
     },
     {
-      "engine": "opensecurityaudit rules",
+      "engine": "OpenSecurityAudit rules",
       "rule": "auth.fast-hash",
       "version": "1.0.0"
     }

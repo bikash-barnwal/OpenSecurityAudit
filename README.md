@@ -22,7 +22,7 @@ opensecurityaudit scan --path tests/fixtures/python/vulnerable    # a small app 
 opensecurityaudit scan --path /path/to/your/project               # your own code
 ```
 
-Open `opensecurityaudit.md` in the report folder that it prints. Reports go to `./reports`, or to your home folder when that would be inside the audited project.
+Open `OpenSecurityAudit.md` in the report folder that it prints. Reports go to `./reports`, or to your home folder when that would be inside the audited project.
 
 ## Commands
 
@@ -54,7 +54,7 @@ Open `opensecurityaudit.md` in the report folder that it prints. Reports go to `
 
 ## What a report folder holds
 
-`opensecurityaudit.md` for people, `findings.json`, `findings.sarif` (SARIF 2.1.0), `sbom.cdx.json` (CycloneDX 1.7), `coverage.json`, `scan-metadata.json`, `suppression-inventory.json`, `security-graph.json` and `evidence/`. The folder is readable only by you. Secrets are masked in all of them.
+`OpenSecurityAudit.md` for people, `findings.json`, `findings.sarif` (SARIF 2.1.0), `sbom.cdx.json` (CycloneDX 1.7), `coverage.json`, `scan-metadata.json`, `suppression-inventory.json`, `security-graph.json` and `evidence/`. The folder is readable only by you. Secrets are masked in all of them.
 
 ## Run the tests
 
@@ -71,7 +71,7 @@ opensecurityaudit benchmark
 
 ## Read more
 
-[Design review](docs/DESIGN-REVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Security model](docs/SECURITY-MODEL.md) · [Coverage and limits](docs/COVERAGE.md) · [Results](docs/RESULTS.md) · [Decisions and references](docs/DECISIONS.md) · [Status of every requirement](docs/REQUIREMENTS.md) · [Example report](examples/report/opensecurityaudit.md)
+[Design review](docs/DESIGN-REVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Security model](docs/SECURITY-MODEL.md) · [Coverage and limits](docs/COVERAGE.md) · [Results](docs/RESULTS.md) · [Decisions and references](docs/DECISIONS.md) · [Status of every requirement](docs/REQUIREMENTS.md) · [Example report](examples/report/OpenSecurityAudit.md)
 
 A report with no findings doesn't prove that software is safe.
 

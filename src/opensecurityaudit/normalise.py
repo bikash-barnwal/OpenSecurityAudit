@@ -11,7 +11,7 @@ from .core.scenarios import HOW
 from .core.text import sha
 
 STRENGTH = {Confidence.HIGH: 3, Confidence.MEDIUM: 2, Confidence.LOW: 1}
-OWN = "opensecurityaudit"
+OWN = "OpenSecurityAudit"
 
 
 def findings(raws: list[Raw], digests: dict[str, str], when: str) -> tuple[list[Finding], list[Raw]]:

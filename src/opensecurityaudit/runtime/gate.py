@@ -105,7 +105,7 @@ class Gate:
             time.sleep(wait)
         self.last, self.sent = time.monotonic(), self.sent + 1
         try:
-            reply = self._request(target, method, path, {"User-Agent": f"opensecurityaudit/1.0 (authorized test {self.scan_id})", "Accept": "*/*", "Connection": "close", **(headers or {})})
+            reply = self._request(target, method, path, {"User-Agent": f"OpenSecurityAudit/1.0 (authorized test {self.scan_id})", "Accept": "*/*", "Connection": "close", **(headers or {})})
         except (OSError, http.client.HTTPException, ssl.SSLError) as exc:
             self.failures += 1
             self.log.append({"method": method, "path": line(path, 200), "as": who, "decision": "sent", "address": self.pinned[target.url], "result": f"failed: {type(exc).__name__}"})
