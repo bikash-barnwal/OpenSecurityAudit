@@ -1,0 +1,27 @@
+---
+import { accessLink } from "../data/product";
+import Inspection from "./Inspection.astro";
+---
+
+<section class="band">
+  <div class="hero">
+    <div>
+      <h1>Find the security flaws in your code first</h1>
+      <p class="lead">
+        A scanner that works on your own machine. Your code is never uploaded, never changed and never run. Each finding tells
+        you what is wrong, how to fix it, and how sure the tool is.
+      </p>
+      <p class="actions">
+        <a class="button main" href={accessLink}>Ask for early access</a>
+        <a class="button" href="#how">See how it works</a>
+      </p>
+    </div>
+    <Inspection />
+  </div>
+</section>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  @media (max-width: 62rem) { .hero { grid-template-columns: minmax(0, 1fr); } }
+</style>

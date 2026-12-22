@@ -1,0 +1,14 @@
+---
+import { product } from "../data/product";
+import { version } from "../lib/release";
+---
+
+<footer>
+  <p>© 2026 {product.owner}. {product.name} {version}, Apache License 2.0.</p>
+  <p>Fonts: Schibsted Grotesk and JetBrains Mono, <a href="/licenses.txt">SIL Open Font License</a>. This page sets no cookies and tracks nobody.</p>
+</footer>
+
+<style>
+  footer { padding: 3rem var(--gutter); }
+  p { max-width: 75rem; margin-inline: auto; font-size: 0.95rem; }
+</style>

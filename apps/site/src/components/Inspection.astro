@@ -1,0 +1,39 @@
+---
+import { finding } from "../data/finding";
+---
+
+<figure>
+  <div class="sheet" tabindex="0" role="region" aria-label="Source code of the sample app">
+    <pre translate="no"><code>{finding.code.map((row, index) => {
+      const number = finding.firstLine + index;
+      return <span class:list={["row", { flawed: number === finding.flawedLine }]}><i aria-hidden="true">{number}</i>{row || " "}{"\n"}</span>;
+    })}</code></pre>
+  </div>
+  <div class="glass card">
+    <p class="signals"><strong class="severity">{finding.severity}</strong><strong class="certainty">{finding.certainty}</strong></p>
+    <h2>{finding.title}</h2>
+    <p>{finding.impact}</p>
+    <p><b>Fix:</b> {finding.fix}</p>
+    <p class="place" translate="no">{finding.file}, line {finding.flawedLine}</p>
+  </div>
+  <figcaption>A real finding from the scan of our sample app, which has flaws on purpose.</figcaption>
+</figure>
+
+<style>
+  figure { display: grid; }
+  .sheet { overflow-x: auto; padding: 1.25rem 0 8.5rem; border-radius: var(--round-large); background: var(--solid); box-shadow: var(--shadow); }
+  pre { width: max-content; min-width: 100%; line-height: 1.85; }
+  .row { display: block; padding-right: 1.5rem; }
+  .row i { display: inline-block; width: 3.4rem; padding-right: 1.2rem; color: var(--ink-soft); font-style: normal; text-align: right; }
+  .flawed { background: var(--flaw-field); color: var(--flaw); }
+  .card { justify-self: end; width: min(25rem, 92%); margin: -11rem -1rem 0 0; padding: 1.35rem 1.5rem; border-radius: 1.4rem; }
+  .card h2 { margin: 0.8rem 0 0.4rem; font-size: 1.35rem; }
+  .card p { font-size: 1rem; line-height: 1.5; }
+  .signals { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .signals strong { padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.9rem; }
+  .severity { background: var(--flaw-field); color: var(--flaw); }
+  .certainty { border: 1.5px solid var(--sure); color: var(--sure); }
+  .card .place { margin-top: 0.6rem; font: 0.85rem var(--mono); }
+  figcaption { margin-top: 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 40rem) { .card { width: calc(100% - 1.5rem); margin: -7.5rem 0.75rem 0; justify-self: center; } }
+</style>

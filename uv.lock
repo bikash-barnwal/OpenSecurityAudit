@@ -660,6 +660,53 @@ wheels = [
 ]
 
 [[package]]
+name = "opensecurityaudit"
+source = { editable = "." }
+dependencies = [
+    { name = "click" },
+    { name = "cvss" },
+    { name = "dulwich" },
+    { name = "jsonschema" },
+    { name = "packaging" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "tree-sitter" },
+    { name = "tree-sitter-javascript" },
+    { name = "tree-sitter-typescript" },
+]
+
+[package.optional-dependencies]
+scanners = [
+    { name = "bandit" },
+    { name = "semgrep" },
+    { name = "zizmor" },
+]
+test = [
+    { name = "markdown-it-py" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bandit", marker = "extra == 'scanners'", specifier = "==1.9.4" },
+    { name = "click", specifier = ">=8.1" },
+    { name = "cvss", specifier = ">=3.3" },
+    { name = "dulwich", specifier = ">=0.22" },
+    { name = "jsonschema", specifier = ">=4.23" },
+    { name = "markdown-it-py", marker = "extra == 'test'", specifier = ">=3" },
+    { name = "packaging", specifier = ">=24" },
+    { name = "pydantic", specifier = ">=2.9" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
+    { name = "pyyaml", specifier = ">=6" },
+    { name = "semgrep", marker = "extra == 'scanners'", specifier = "==1.190.0" },
+    { name = "tree-sitter", specifier = ">=0.23" },
+    { name = "tree-sitter-javascript", specifier = ">=0.23" },
+    { name = "tree-sitter-typescript", specifier = ">=0.23" },
+    { name = "zizmor", marker = "extra == 'scanners'", specifier = "==1.33.1" },
+]
+provides-extras = ["scanners", "test"]
+
+[[package]]
 name = "opentelemetry-api"
 version = "1.45.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1326,54 +1373,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b8/0c/51f6841f1d84f404f92463fc2b1ba0da357ca1e3db6b7fbda26956c3b82a/ruamel_yaml-0.19.1-py3-none-any.whl", hash = "sha256:27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93", size = 118102, upload-time = "2026-01-02T16:50:29.201Z" },
 ]
-
-[[package]]
-name = "opensecurityaudit"
-version = "1.0.0"
-source = { editable = "." }
-dependencies = [
-    { name = "click" },
-    { name = "cvss" },
-    { name = "dulwich" },
-    { name = "jsonschema" },
-    { name = "packaging" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "tree-sitter" },
-    { name = "tree-sitter-javascript" },
-    { name = "tree-sitter-typescript" },
-]
-
-[package.optional-dependencies]
-scanners = [
-    { name = "bandit" },
-    { name = "semgrep" },
-    { name = "zizmor" },
-]
-test = [
-    { name = "markdown-it-py" },
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "bandit", marker = "extra == 'scanners'", specifier = "==1.9.4" },
-    { name = "click", specifier = ">=8.1" },
-    { name = "cvss", specifier = ">=3.3" },
-    { name = "dulwich", specifier = ">=0.22" },
-    { name = "jsonschema", specifier = ">=4.23" },
-    { name = "markdown-it-py", marker = "extra == 'test'", specifier = ">=3" },
-    { name = "packaging", specifier = ">=24" },
-    { name = "pydantic", specifier = ">=2.9" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
-    { name = "pyyaml", specifier = ">=6" },
-    { name = "semgrep", marker = "extra == 'scanners'", specifier = "==1.190.0" },
-    { name = "tree-sitter", specifier = ">=0.23" },
-    { name = "tree-sitter-javascript", specifier = ">=0.23" },
-    { name = "tree-sitter-typescript", specifier = ">=0.23" },
-    { name = "zizmor", marker = "extra == 'scanners'", specifier = "==1.33.1" },
-]
-provides-extras = ["scanners", "test"]
 
 [[package]]
 name = "semantic-version"

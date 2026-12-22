@@ -1,0 +1,24 @@
+---
+import { accessLink, product } from "../data/product";
+---
+
+<section class="band" id="contact">
+  <div class="glass panel">
+    <h2>Try it on your project</h2>
+    <p>
+      The code will be open source under Apache 2.0. Until then, write to {product.owner} for early access, a question, or a
+      weakness you found in the tool.
+    </p>
+    <p class="actions">
+      <a class="button main" href={accessLink}>Ask for early access</a>
+      <a class="address" href={`mailto:${product.email}`} translate="no">{product.email}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .panel { padding: clamp(1.5rem, 5vw, 3.5rem); }
+  .panel > p { margin-top: 1rem; font-size: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .address { display: flex; align-items: center; min-height: 2.75rem; font-size: min(1.1rem, 4.6vw); overflow-wrap: anywhere; }
+</style>

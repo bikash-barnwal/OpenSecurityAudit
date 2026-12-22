@@ -11,4 +11,6 @@ The Apache-2.0 licence of this project doesn't cover the files below. They keep 
 | `bom-1.7`, `cryptography-defs`, `jsf-0.82` and `spdx` schemas | [CycloneDX specification](https://github.com/CycloneDX/specification). JSF by Anders Rundgren | Apache-2.0 |
 | `sarif-schema-2.1.0.json` | [OASIS SARIF](https://github.com/oasis-tcs/sarif-spec) | [OASIS IPR policy](https://www.oasis-open.org/policies-guidelines/ipr) |
 
+The website in `apps/site/` ships two fonts, [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1. The licence text is in `apps/site/public/licenses.txt`. The logo is original work of this project.
+
 Python packages are installed from PyPI and aren't part of this repository. `uv.lock` lists them. Semgrep (LGPL-2.1), Bandit (Apache-2.0) and zizmor (MIT) run as separate programs.

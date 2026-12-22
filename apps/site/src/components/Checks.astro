@@ -1,0 +1,20 @@
+---
+import { checks, languages } from "../data/checks";
+---
+
+<section class="band" id="checks">
+  <h2>What it looks at</h2>
+  <ul>
+    {checks.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+  </ul>
+  <p class="languages">
+    <b>Followed across files:</b> {languages.full.join(", ")}. <b>Followed inside one function:</b> {languages.partial.join(", ")}.
+  </p>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(2rem, 4vw, 4rem); margin-top: 1.5rem; }
+  li { padding-block: 1.4rem; border-top: 2px solid var(--line); }
+  li p { margin-top: 0.4rem; }
+  .languages { max-width: 75rem; padding-top: 1.4rem; border-top: 2px solid var(--line); }
+</style>

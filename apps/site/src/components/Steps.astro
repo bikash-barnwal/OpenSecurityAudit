@@ -1,0 +1,24 @@
+---
+import { steps } from "../data/steps";
+---
+
+<section class="band" id="how">
+  <h2>What happens when you scan</h2>
+  <ol class="glass">
+    {steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+  </ol>
+</section>
+
+<style>
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 2rem; counter-reset: step; }
+  li { padding: 1.6rem 1.4rem; counter-increment: step; }
+  li + li { border-left: 1px solid var(--line); }
+  li::before { content: counter(step); display: block; margin-bottom: 0.9rem; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  p { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+  @media (max-width: 68rem) {
+    ol { grid-template-columns: minmax(0, 1fr); }
+    li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); }
+    li::before { grid-row: span 2; }
+    li + li { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

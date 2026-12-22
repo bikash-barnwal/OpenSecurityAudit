@@ -1,0 +1,24 @@
+---
+import { history, version } from "../lib/release";
+---
+
+<section class="band" id="versions">
+  <h2>Version {version}</h2>
+  <p class="lead">Every version keeps its number, its files and its list of changes, so you can stay on the one you trust.</p>
+  <ul class="releases">
+    {history.slice(0, 5).map(({ version: number, changes }) => (
+      <li>
+        <h3>{number}</h3>
+        <ul>{changes.map((change) => <li>{change}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .releases { margin-top: 1.5rem; }
+  .releases > li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding-block: 1.4rem; border-top: 2px solid var(--line); }
+  .releases ul li + li { margin-top: 0.5rem; }
+  .releases ul li { max-width: 72ch; }
+  @media (max-width: 40rem) { .releases > li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } }
+</style>

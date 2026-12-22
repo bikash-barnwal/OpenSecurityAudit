@@ -1,0 +1,26 @@
+/* Shared by the website and, later, the local interface. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#cfe6ea, #0c2f3b);
+  --ground-deep: light-dark(#a9d3da, #071f29);
+  --glow-warm: light-dark(#ffc9ad, #8a4436);
+  --glow-light: light-dark(#fdf0c2, #1f6470);
+  --ink: light-dark(#0a2a35, #eef8f8);
+  --ink-soft: light-dark(#27505d, #bcd8dc);
+  --solid: light-dark(#ffffff, #0a2630);
+  --glass: light-dark(rgb(255 255 255 / 62%), rgb(20 66 79 / 62%));
+  --glass-solid: light-dark(#eef7f8, #14424f);
+  --glass-edge: light-dark(rgb(255 255 255 / 95%), rgb(170 226 232 / 34%));
+  --line: light-dark(rgb(10 42 53 / 16%), rgb(190 230 235 / 20%));
+  --action: light-dark(#0b4a5c, #b9eef2);
+  --action-ink: light-dark(#ffffff, #06232d);
+  --flaw: light-dark(#b3261e, #ffb3a4);
+  --flaw-field: light-dark(#ffe1da, #5a2620);
+  --sure: light-dark(#0a5566, #a5e6ec);
+  --shadow: 0 1.5rem 3.5rem light-dark(rgb(7 48 61 / 20%), rgb(0 0 0 / 42%));
+  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --round-large: 1.75rem;
+  --round: 1rem;
+  --gutter: max(1rem, 5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+}

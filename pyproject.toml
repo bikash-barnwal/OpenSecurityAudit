@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "opensecurityaudit"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Audits the security of a codebase and reports what it finds. It never changes or runs the code."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,6 +30,12 @@ test = ["pytest>=8", "markdown-it-py>=3"]
 
 [project.scripts]
 opensecurityaudit = "opensecurityaudit.cli:main"
+
+[tool.hatch.version]
+path = "src/opensecurityaudit/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE", "/THIRD_PARTY_NOTICES.md", "/uv.lock"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/opensecurityaudit"]

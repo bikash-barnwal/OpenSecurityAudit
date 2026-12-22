@@ -1,0 +1,26 @@
+---
+import Checks from "../components/Checks.astro";
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import PackageGuide from "../components/PackageGuide.astro";
+import Results from "../components/Results.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Steps from "../components/Steps.astro";
+import Versions from "../components/Versions.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page>
+  <SiteNav />
+  <main id="main">
+    <Hero />
+    <Steps />
+    <PackageGuide />
+    <Checks />
+    <Results />
+    <Versions />
+    <Contact />
+  </main>
+  <SiteFooter />
+</Page>
