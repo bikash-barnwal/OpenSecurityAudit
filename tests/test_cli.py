@@ -156,3 +156,16 @@ def test_an_auditor_inside_the_target_is_explained(cli, shop, monkeypatch):
     monkeypatch.setattr("sys.prefix", str(shop / ".venv"))
     answer = cli("scan", "--path", shop)
     assert answer.exit_code == 3 and "installed inside the audited folder" in answer.output
+
+
+def test_the_latest_of_two_scans_in_one_second(scan, shop, tmp_path):
+    from opensecurityaudit.store import Store
+
+    first, folder = scan(shop, profile="fast")
+    second = first.model_copy(deep=True)
+    second.metadata.scan_id = "0-saved-later"  # the same start time, and an id that sorts first
+    store = Store(tmp_path / "history.db")
+    for result in (first, second):
+        store.save(result, folder)
+    assert store.latest()[0].metadata.scan_id == "0-saved-later"
+    assert store.listing()[0][0] == "0-saved-later"

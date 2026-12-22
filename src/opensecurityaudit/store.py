@@ -28,7 +28,7 @@ class Store:
         self.db.commit()
 
     def latest(self, target: str = "") -> tuple[ScanResult, Path] | None:
-        row = self.db.execute("SELECT result, folder FROM scan WHERE ? IN ('', target) ORDER BY started DESC LIMIT 1", (target,)).fetchone()
+        row = self.db.execute("SELECT result, folder FROM scan WHERE ? IN ('', target) ORDER BY started DESC, rowid DESC LIMIT 1", (target,)).fetchone()
         return _load(row)
 
     def get(self, scan_id: str) -> tuple[ScanResult, Path] | None:
@@ -36,7 +36,7 @@ class Store:
         return _load(rows[0]) if len(rows) == 1 else None
 
     def listing(self, limit: int = 20) -> list[tuple[str, str, str]]:
-        return self.db.execute("SELECT id, target, started FROM scan ORDER BY started DESC LIMIT ?", (limit,)).fetchall()
+        return self.db.execute("SELECT id, target, started FROM scan ORDER BY started DESC, rowid DESC LIMIT ?", (limit,)).fetchall()
 
 
 def _load(row: tuple | None) -> tuple[ScanResult, Path] | None:
