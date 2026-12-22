@@ -13,7 +13,7 @@ description: Every command, its main options, and what the exit codes mean.
 | `compare` | Shows what is new and what is gone between two scans |
 | `tools` | Lists every scanner and its state |
 | `db-update` | Fetches new flaw lists. The only command that goes online by itself |
-| `benchmark` | Runs the rules on samples with known answers |
+| `benchmark` | Runs the rules on samples with known answers. The install has no samples, so give the folder `tests/fixtures` of the source code with `--suite` |
 
 Each command explains itself with `--help`:
 

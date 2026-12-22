@@ -137,7 +137,7 @@ More in [Architecture](docs/ARCHITECTURE.md).
 | `compare --base ID --head latest` | What is new, and what is no longer detected |
 | `db-update` | Fetches new flaw lists. The only command that uses the internet by itself. Needs `git` and about 3 GB of free space for a while |
 | `tools` | Every scanner from the plan and its true state. `--pin NAME` trusts your installed copy |
-| `benchmark` | Runs the rules on the samples with known answers |
+| `benchmark` | Runs the rules on the samples with known answers. Outside this repository, give their folder with `--suite` |
 
 ## Exit codes
 

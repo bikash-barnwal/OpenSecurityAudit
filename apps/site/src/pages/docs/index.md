@@ -35,7 +35,7 @@ opensecurityaudit doctor
 
 ## Scan a project
 
-Go to the project folder and run:
+Go to the project folder. With WSL 2, keep the project on the Linux disk and not under `/mnt/c`, or the scan gets [very slow](/docs/size-and-speed/#scan-time). Then run:
 
 ```bash
 opensecurityaudit scan --path .
@@ -58,5 +58,6 @@ All codes are in [Commands and exit codes](/docs/commands/#exit-codes).
 1. Start with the ones marked "strong evidence". In our tests on Python apps, 85 to 88% of them were real. On JavaScript apps it was 52 to 58%.
 2. Read the place in the code, then the suggested fix.
 3. Treat "possible" findings as questions. About half of them are wrong.
+4. Compare the number of routes in section 3 of the report with your project. The scanner misses routes in some frameworks, and it can't check what it doesn't see.
 
 > **Note:** The scanner misses most flaws in a real application. Use it next to a review by a person. A report with no findings doesn't prove that software is safe.

@@ -44,9 +44,12 @@ Complete scans with all scanners, on Linux:
 | RailsGoat (Ruby) | 5 s |
 | OpenSecurityAudit itself, 396 files | 8 s |
 | WebGoat (Java) | 11 s |
+| Web platform in TypeScript, 2,348 files and 1,052 packages | 27 s |
 | OWASP Benchmark for Java, 2,740 test cases | 62 s |
 
-Your times depend on the machine and the project. A scan stops after 20 minutes unless you set `--timeout`.
+Your times depend on the machine and the project. The analysis stops after 20 minutes unless you set `--timeout`. Taking the digest of the folder before and after doesn't count towards that limit.
+
+> **On Windows, scan from the Linux disk:** Under `/mnt/c` or `/mnt/d` a scan can be very slow. The same web platform with its `node_modules`, 58,092 files in all, was still on the first step after more than 12 minutes. Clone the project into your WSL home folder and scan it there.
 
 ## Profiles
 
@@ -58,8 +61,8 @@ The small app again, with each profile:
 | `standard` | 1.3 s | Also follows values through the code |
 | `deep` | 1.4 s | Takes more time, and also reads the Git history |
 
-This app is too small to show a big difference. On a large project the gap is wider, but we haven't measured it.
+On the TypeScript platform, `fast` saved almost nothing. Scanners for other languages, which `fast` leaves out, had little to do there.
 
 ## Memory
 
-The small app needed about 300 MB at its highest point. The sandbox limits the analysis to about 6 GB.
+The small app needed about 300 MB at its highest point, the TypeScript platform about 390 MB. The sandbox limits the analysis to about 6 GB.
