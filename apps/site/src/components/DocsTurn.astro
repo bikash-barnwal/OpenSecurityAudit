@@ -1,0 +1,21 @@
+---
+interface Doc {
+  title: string;
+  href: string;
+}
+interface Props {
+  before: Doc | undefined;
+  after: Doc | undefined;
+}
+const { before, after } = Astro.props;
+---
+
+<nav aria-label="More docs">
+  {before && <a class="button" href={before.href}>← {before.title}</a>}
+  {after && <a class="button next" href={after.href}>{after.title} →</a>}
+</nav>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .next { margin-left: auto; }
+</style>

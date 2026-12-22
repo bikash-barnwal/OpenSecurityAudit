@@ -1,14 +1,10 @@
 ---
-import SiteFooter from "../components/SiteFooter.astro";
-import SiteNav from "../components/SiteNav.astro";
 import Page from "../layouts/Page.astro";
 ---
 
 <Page title="Page not found: OpenSecurityAudit">
-  <SiteNav />
-  <main id="main" class="band">
+  <section class="band">
     <h1>This page doesn’t exist</h1>
-    <p class="lead">The address may be mistyped. <a href="/">Go to the start page</a>.</p>
-  </main>
-  <SiteFooter />
+    <p class="lead">The address may be mistyped. <a href="/">Go to the start page</a> or <a href="/docs/">read the docs</a>.</p>
+  </section>
 </Page>

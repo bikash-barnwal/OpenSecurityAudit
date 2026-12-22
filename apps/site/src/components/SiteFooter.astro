@@ -1,14 +1,19 @@
 ---
 import { product } from "../data/product";
 import { version } from "../lib/release";
+import Wordmark from "./Wordmark.astro";
 ---
 
 <footer>
-  <p>© 2026 {product.owner}. {product.name} {version}, Apache License 2.0.</p>
-  <p>Fonts: Schibsted Grotesk and JetBrains Mono, <a href="/licenses.txt">SIL Open Font License</a>. This page sets no cookies and tracks nobody.</p>
+  <div class="facts">
+    <p>© 2026 {product.owner}. {product.name} {version}, Apache License 2.0.</p>
+    <p>Fonts: Schibsted Grotesk and JetBrains Mono, <a href="/licenses.txt">SIL Open Font License</a>. This page sets no cookies and tracks nobody. Your choice of theme stays in your browser.</p>
+  </div>
+  <Wordmark />
 </footer>
 
 <style>
-  footer { padding: 3rem var(--gutter); }
+  footer { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: var(--dock-space); }
+  .facts { padding-inline: var(--gutter); }
   p { max-width: 75rem; margin-inline: auto; font-size: 0.95rem; }
 </style>

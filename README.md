@@ -16,7 +16,7 @@ It never uploads your code, never changes it and never runs it.
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-0b4a5c.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b4a5c.svg)](pyproject.toml)
 
-[Website](https://opensecurityaudit.vercel.app) · [Example report](examples/report/OpenSecurityAudit.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/bikash-barnwal/OpenSecurityAudit/releases)
+[Website](https://opensecurityaudit.vercel.app) · [Docs](https://opensecurityaudit.vercel.app/docs/) · [Example report](examples/report/OpenSecurityAudit.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/bikash-barnwal/OpenSecurityAudit/releases)
 
 </div>
 

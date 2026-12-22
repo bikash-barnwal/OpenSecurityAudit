@@ -1,0 +1,46 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect } from "@playwright/test";
+import { docs } from "../src/data/docs";
+import { test } from "./base";
+
+const layouts = [
+  ...[320, 768, 1280, 1920].map((width) => ({ path: "/", width })),
+  ...docs.flatMap(({ href }) => [320, 1440].map((width) => ({ path: href, width }))),
+];
+
+for (const { path, width } of layouts) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${path} at ${width}px, ${colorScheme}`, async ({ page }, info) => {
+      const problems: string[] = [];
+      page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+      page.on("pageerror", (error) => problems.push(error.message));
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path, { waitUntil: "networkidle" });
+
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(problems).toEqual([]);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      await page.screenshot({ path: info.outputPath("page.png"), fullPage: true });
+    });
+  }
+}
+
+test("links lead somewhere", async ({ page }) => {
+  const targets = new Set<string>();
+  for (const path of ["/", ...docs.map(({ href }) => href)]) {
+    await page.goto(path);
+    for (const link of await page.locator("a[href]").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))) targets.add(link);
+  }
+  for (const target of targets) {
+    if (target.startsWith("mailto:")) {
+      expect(target).toContain("bikashprasadbarnwal@gmail.com");
+      continue;
+    }
+    const { pathname, hash } = new URL(target);
+    const answer = await page.request.get(pathname);
+    expect(answer.ok(), target).toBe(true);
+    if (hash) expect(await answer.text(), target).toContain(`id="${hash.slice(1)}"`);
+  }
+});

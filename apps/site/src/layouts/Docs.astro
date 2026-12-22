@@ -1,0 +1,56 @@
+---
+import type { MarkdownHeading } from "astro";
+import CopyButton from "../components/CopyButton.astro";
+import DocsNav from "../components/DocsNav.astro";
+import DocsTurn from "../components/DocsTurn.astro";
+import { docs } from "../data/docs";
+import "../styles/article.css";
+import Page from "./Page.astro";
+
+interface Props {
+  frontmatter: { description: string };
+  headings: MarkdownHeading[];
+}
+const { frontmatter, headings } = Astro.props;
+const at = docs.findIndex(({ href }) => href === Astro.url.pathname.replace(/\/?$/, "/"));
+const doc = docs[at];
+if (!doc) throw new Error(`${Astro.url.pathname} is missing in src/data/docs.ts`);
+const contents = headings.filter(({ depth }) => depth === 2);
+---
+
+<Page title={`${doc.title}: OpenSecurityAudit docs`} description={frontmatter.description}>
+  <div class="docs">
+    <DocsNav current={doc.href} />
+    <article class="glass dense article">
+      <p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/docs/">Docs</a> <span aria-hidden="true">›</span> {doc.title}</p>
+      <h1>{doc.title}</h1>
+      <p class="lead">{frontmatter.description}</p>
+      <slot />
+      <DocsTurn before={docs[at - 1]} after={docs[at + 1]} />
+    </article>
+    <nav class="contents" aria-label="In this article" data-contents>
+      <h2>In this article</h2>
+      <ul>{contents.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+    </nav>
+  </div>
+  <template data-copy-template><span class="copy-status" role="status"></span><CopyButton label="Copy this block" /></template>
+</Page>
+
+<style>
+  .docs { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 12rem; gap: clamp(1.25rem, 2vw, 2rem); align-items: start; max-width: calc(75rem + 2 * var(--gutter)); margin: 2rem auto 0; padding-inline: var(--gutter); }
+  article { padding: clamp(1.25rem, 3vw, 2.25rem); }
+  .crumbs { color: var(--ink-soft); font-size: 0.92rem; }
+  h1 { margin-top: 0.9rem; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); }
+  .contents { position: sticky; top: 1.5rem; padding-top: 1rem; }
+  .contents h2 { font-size: 1.1rem; }
+  .contents ul { margin-top: 0.8rem; border-left: 2px solid var(--line); }
+  .contents a { display: block; margin-left: -2px; padding: 0.4rem 0.9rem; border-left: 2px solid transparent; border-radius: 0 0.6rem 0.6rem 0; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+  .contents a:hover { text-decoration: underline; }
+  .contents a[aria-current] { border-color: var(--action); background: var(--pool); font-weight: 620; }
+  @media (max-width: 75rem) { .docs { grid-template-columns: 13rem minmax(0, 1fr); } .contents { display: none; } }
+  @media (max-width: 56rem) { .docs { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import "../client/docs";
+</script>

@@ -1,0 +1,32 @@
+/* The text of a docs page, written in Markdown. */
+.article > h2 { margin-top: 2.6rem; font-size: 1.75rem; }
+.article > h3 { margin-top: 1.9rem; font-size: 1.25rem; }
+.article > p, .article > ul, .article > ol, .article > table, .article > blockquote, .article > pre, .code-frame { margin-top: 1rem; }
+.article > ul, .article > ol { padding-left: 1.4rem; }
+.article > ul { list-style: disc; }
+.article > ol { list-style: decimal; }
+.article li + li { margin-top: 0.4rem; }
+.article li { max-width: 65ch; }
+.article :is(p, li, td, th, dt) > code { padding: 0.12em 0.4em; border-radius: 0.4rem; background: var(--pool); overflow-wrap: anywhere; }
+
+/* Notes stand out by a tinted field, like a pane laid on the page. */
+.article > blockquote { margin-inline: 0; padding: 1rem 1.25rem; border-radius: var(--round); background: var(--pool); box-shadow: inset 0 1.5px 1px var(--rim-soft), inset 0 0 0 1px var(--line); }
+.article > blockquote p + p { margin-top: 0.6rem; }
+
+.article table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+.article :is(th, td) { padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.article th { font-weight: 650; }
+
+.article pre { overflow-x: auto; padding: 1rem 3.75rem 1rem 1.15rem; border-radius: var(--round); background: var(--pool); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.875rem; line-height: 1.65; }
+.code-frame { position: relative; }
+.code-frame .copy-button { position: absolute; top: 0.3rem; right: 0.3rem; background: var(--glass-solid); }
+.code-frame .copy-status { position: absolute; top: 0.8rem; right: 3.5rem; padding-inline: 0.4rem; background: var(--glass-solid); color: var(--sure); font-size: 0.9rem; font-weight: 620; }
+
+@media (max-width: 40rem) {
+  /* Columns would break words in half here, so each row becomes a small block. */
+  .article thead { position: absolute; clip-path: inset(50%); }
+  .article :is(tr, td) { display: block; }
+  .article tr { padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+  .article td { padding: 0.1rem 0; border: 0; }
+  .article td:first-child { font-weight: 620; }
+}

@@ -8,19 +8,28 @@
   --ink: light-dark(#0a2a35, #eef8f8);
   --ink-soft: light-dark(#27505d, #bcd8dc);
   --solid: light-dark(#ffffff, #0a2630);
-  --glass: light-dark(rgb(255 255 255 / 62%), rgb(20 66 79 / 62%));
-  --glass-solid: light-dark(#eef7f8, #14424f);
-  --glass-edge: light-dark(rgb(255 255 255 / 95%), rgb(170 226 232 / 34%));
+  --glass: light-dark(rgb(255 255 255 / 58%), rgb(18 60 73 / 58%));
+  --glass-dense: light-dark(rgb(255 255 255 / 84%), rgb(8 34 44 / 82%));
+  --glass-solid: light-dark(#f4fafb, #0f3642);
+  --rim: light-dark(rgb(255 255 255 / 95%), rgb(214 246 250 / 34%));
+  --rim-soft: light-dark(rgb(255 255 255 / 60%), rgb(190 235 240 / 10%));
+  --pool: light-dark(rgb(11 110 140 / 16%), rgb(120 220 235 / 14%));
   --line: light-dark(rgb(10 42 53 / 16%), rgb(190 230 235 / 20%));
   --action: light-dark(#0b4a5c, #b9eef2);
   --action-ink: light-dark(#ffffff, #06232d);
   --flaw: light-dark(#b3261e, #ffb3a4);
   --flaw-field: light-dark(#ffe1da, #5a2620);
   --sure: light-dark(#0a5566, #a5e6ec);
-  --shadow: 0 1.5rem 3.5rem light-dark(rgb(7 48 61 / 20%), rgb(0 0 0 / 42%));
+  --shadow: 0 1.25rem 2.75rem -1.25rem light-dark(rgb(7 48 61 / 38%), rgb(0 0 0 / 70%));
+  /* One recipe for every glass surface: bright rim on top, light pooling at the bottom, thin outline, soft shadow. */
+  --glass-light: inset 0 1.5px 1px var(--rim), inset 0 0 0 1px var(--rim-soft), inset 0 -0.4rem 0.9rem -0.4rem var(--pool), 0 0 0 1px var(--line), var(--shadow);
   --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --round-large: 1.75rem;
   --round: 1rem;
+  --dock-space: 6.5rem;
   --gutter: max(1rem, 5vw, env(safe-area-inset-left), env(safe-area-inset-right));
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

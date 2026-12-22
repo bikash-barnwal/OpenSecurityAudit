@@ -4,6 +4,7 @@
 
 - The README explains why the tool can be trusted, how good it is and how it works.
 - The website has the install and scan commands with copy buttons.
+- The website has docs on the report, finding format, commands, size and security, with search, a light and a dark theme, and keyboard control.
 
 ## 1.1.0
 

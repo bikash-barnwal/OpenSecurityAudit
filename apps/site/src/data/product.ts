@@ -5,6 +5,7 @@ export const product = {
     "Scans your code for security flaws on your own machine. The code is never uploaded, changed or run.",
   owner: "Bikash Prasad Barnwal",
   repository: "https://github.com/bikash-barnwal/OpenSecurityAudit",
+  wordmark: "OPEN SECURITY CODE",
   email: "bikashprasadbarnwal@gmail.com",
 } as const;
 

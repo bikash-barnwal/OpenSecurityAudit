@@ -12,8 +12,11 @@ import Command from "./Command.astro";
       <p class="note">
         The code is still private, so the install works only after you get access. <a href={accessLink}>Ask for early access</a>
       </p>
+      <p class="note">
+        The <a href="/docs/">docs</a> show the report format, sizes and all commands.
+      </p>
     </div>
-    <ol class="sheet">
+    <ol class="glass dense sheet">
       {commands.map((command) => <Command {...command} />)}
     </ol>
   </div>
@@ -22,6 +25,6 @@ import Command from "./Command.astro";
 <style>
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .note { margin-top: 1.25rem; }
-  .sheet { display: grid; gap: 1.15rem; padding: clamp(1.1rem, 3vw, 1.75rem); border-radius: var(--round-large); background: var(--solid); box-shadow: var(--shadow); }
+  .sheet { display: grid; gap: 1.15rem; padding: clamp(1.1rem, 3vw, 1.75rem); }
   @media (max-width: 58rem) { .split { grid-template-columns: minmax(0, 1fr); } }
 </style>

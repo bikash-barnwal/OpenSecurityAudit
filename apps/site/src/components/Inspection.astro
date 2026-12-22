@@ -3,7 +3,7 @@ import { finding } from "../data/finding";
 ---
 
 <figure>
-  <div class="sheet" tabindex="0" role="region" aria-label="Source code of the sample app">
+  <div class="glass dense sheet" tabindex="0" role="region" aria-label="Source code of the sample app">
     <pre translate="no"><code>{finding.code.map((row, index) => {
       const number = finding.firstLine + index;
       return <span class:list={["row", { flawed: number === finding.flawedLine }]}><i aria-hidden="true">{number}</i>{row || " "}{"\n"}</span>;
@@ -21,7 +21,7 @@ import { finding } from "../data/finding";
 
 <style>
   figure { display: grid; }
-  .sheet { overflow-x: auto; padding: 1.25rem 0 8.5rem; border-radius: var(--round-large); background: var(--solid); box-shadow: var(--shadow); }
+  .sheet { overflow-x: auto; padding: 1.25rem 0 8.5rem; }
   pre { width: max-content; min-width: 100%; line-height: 1.85; }
   .row { display: block; padding-right: 1.5rem; }
   .row i { display: inline-block; width: 3.4rem; padding-right: 1.2rem; color: var(--ink-soft); font-style: normal; text-align: right; }

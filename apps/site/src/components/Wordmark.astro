@@ -1,0 +1,20 @@
+---
+import { product } from "../data/product";
+---
+
+{/* textLength makes the line fill the width exactly, also when the font hasn't loaded. */}
+<svg viewBox="0 0 1000 78" aria-hidden="true">
+  <defs>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop class="from" offset="0" /><stop class="to" offset="1" />
+    </linearGradient>
+  </defs>
+  <text x="0" y="74" textLength="1000" lengthAdjust="spacingAndGlyphs">{product.wordmark}</text>
+</svg>
+
+<style>
+  svg { display: block; width: calc(100% - 2 * clamp(0.75rem, 1.6vw, 2rem)); margin: clamp(2rem, 5vw, 4rem) auto 0; overflow: visible; }
+  text { fill: url(#word); font: 800 95px var(--sans); }
+  .from { stop-color: var(--action); }
+  .to { stop-color: var(--action); stop-opacity: 0.45; }
+</style>
