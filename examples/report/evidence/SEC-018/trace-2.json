@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-018",
+  "rule": "inj.ldap",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 59,
+      "note": "web request (request.args)",
+      "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
+    }
+  ]
+}

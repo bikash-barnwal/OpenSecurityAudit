@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-010",
+  "rule": "api.debug-on",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 156,
+  "code": "app.run(host=\"0.0.0.0\", debug=True)",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}

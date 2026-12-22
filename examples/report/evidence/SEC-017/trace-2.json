@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-017",
+  "rule": "inj.xxe",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 53,
+      "note": "web request (request.data)",
+      "code": "return etree.fromstring(request.data, parser).tag"
+    }
+  ]
+}

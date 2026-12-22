@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-031",
+  "rule": "inj.redirect",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 90,
+      "note": "web request (request.args)",
+      "code": "return redirect(request.args[\"next\"])"
+    }
+  ]
+}

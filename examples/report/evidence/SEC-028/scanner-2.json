@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-028",
+  "rule": "ci.unpinned-action",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "opensecurityaudit rules",
+      "rule": "ci.unpinned-action",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "zizmor",
+      "rule": "unpinned-uses",
+      "version": "1.33.1"
+    }
+  ]
+}

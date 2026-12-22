@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-036",
+  "rule": "auth.middleware-only",
+  "kind": "code",
+  "file": "middleware.ts",
+  "line": 4,
+  "code": "if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));",
+  "file_digest": "sha256:2ec3f12e5d6b52bfa030052ad547c1599b087e4b72054078d3ae0ffb26273077"
+}

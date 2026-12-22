@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-027",
+  "rule": "ci.wide-token",
+  "kind": "code",
+  "file": ".github/workflows/review.yml",
+  "line": 3,
+  "code": "permissions: write-all",
+  "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4"
+}

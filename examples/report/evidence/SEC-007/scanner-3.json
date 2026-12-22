@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-007",
+  "rule": "inj.deser",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B301",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-flow",
+      "rule": "py-deser",
+      "version": "1.0.0"
+    }
+  ]
+}

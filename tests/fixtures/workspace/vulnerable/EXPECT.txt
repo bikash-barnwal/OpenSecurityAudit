@@ -1,0 +1,8 @@
+.claude/settings.json ws.agent-hook
+.claude/settings.json ws.agent-rights
+.vscode/tasks.json ws.editor-task
+.mcp.json ws.mcp-server
+.devcontainer/devcontainer.json ws.container-hook
+.gitmodules ws.git-hook
+.envrc ws.shell-env
+AGENTS.md ws.agent-text

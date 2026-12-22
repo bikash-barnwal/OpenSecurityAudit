@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      hostPID: true # expect: k8s.host-access
+      containers:
+        - name: web # expect: k8s.escalation expect: k8s.no-limits expect: docker.root
+          image: example/web:1.4
+          securityContext:
+            privileged: true # expect: k8s.privileged
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: everything
+rules:
+  - apiGroups: ["*"] # expect: k8s.wide-rbac
+    resources: ["*"]
+    verbs: ["*"]

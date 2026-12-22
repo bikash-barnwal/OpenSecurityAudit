@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-012",
+  "rule": "ci.injection",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "opensecurityaudit rules",
+      "rule": "ci.injection",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "zizmor",
+      "rule": "template-injection",
+      "version": "1.33.1"
+    }
+  ]
+}

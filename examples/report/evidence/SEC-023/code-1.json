@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-023",
+  "rule": "auth.server-action",
+  "kind": "code",
+  "file": "app/actions.ts",
+  "line": 15,
+  "code": "export async function removeTeam(id: string) {",
+  "file_digest": "sha256:82ef214f99442301d2ab55d2543281c9add9d67c72b52bee3d982b3ab345fc71"
+}

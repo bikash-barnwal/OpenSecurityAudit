@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-004",
+  "rule": "inj.cmd",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B602",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-flow",
+      "rule": "py-cmd",
+      "version": "1.0.0"
+    }
+  ]
+}

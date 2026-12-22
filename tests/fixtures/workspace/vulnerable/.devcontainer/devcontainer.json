@@ -1,0 +1,4 @@
+{
+  "image": "example/dev:1",
+  "initializeCommand": "bash .devcontainer/host-setup.sh"
+}

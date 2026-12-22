@@ -1,0 +1,3221 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "opensecurityaudit",
+          "version": "1.0.0",
+          "semanticVersion": "1.0.0",
+          "rules": [
+            {
+              "id": "api.cors-any",
+              "name": "ApiCorsAny",
+              "shortDescription": {
+                "text": "Any website may call this API with cookies"
+              },
+              "fullDescription": {
+                "text": "A hostile page can act as a logged-in visitor."
+              },
+              "help": {
+                "text": "List the exact origins you trust."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "api",
+                  "CWE-942",
+                  "A02:2025",
+                  "API8:2023"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "api.debug-on",
+              "name": "ApiDebugOn",
+              "shortDescription": {
+                "text": "Debug mode is on"
+              },
+              "fullDescription": {
+                "text": "Error pages show source and settings, and may offer a console that runs code."
+              },
+              "help": {
+                "text": "Read the flag from the environment and default to off."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "api",
+                  "CWE-489",
+                  "A02:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "api.error-detail",
+              "name": "ApiErrorDetail",
+              "shortDescription": {
+                "text": "Internal error text is sent to the caller"
+              },
+              "fullDescription": {
+                "text": "Attackers learn table names, paths and versions."
+              },
+              "help": {
+                "text": "Log the detail and return a general message."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "api",
+                  "CWE-209",
+                  "A10:2025"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "auth.cookie-httponly",
+              "name": "AuthCookieHttponly",
+              "shortDescription": {
+                "text": "Login cookie readable by page scripts"
+              },
+              "fullDescription": {
+                "text": "One script injection is enough to steal the session."
+              },
+              "help": {
+                "text": "Set HttpOnly."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-1004",
+                  "A02:2025"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "auth.cookie-secure",
+              "name": "AuthCookieSecure",
+              "shortDescription": {
+                "text": "Login cookie also sent over plain HTTP"
+              },
+              "fullDescription": {
+                "text": "Someone on the network can take over the session."
+              },
+              "help": {
+                "text": "Set Secure."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-614",
+                  "A02:2025"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "auth.fast-hash",
+              "name": "AuthFastHash",
+              "shortDescription": {
+                "text": "Password hashed with a fast function"
+              },
+              "fullDescription": {
+                "text": "Most passwords in a leaked table can be guessed quickly."
+              },
+              "help": {
+                "text": "Use argon2, scrypt or bcrypt."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-916",
+                  "A04:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "auth.fixed-key",
+              "name": "AuthFixedKey",
+              "shortDescription": {
+                "text": "Key that signs logins is written in the code"
+              },
+              "fullDescription": {
+                "text": "Anyone who reads the code can forge a login."
+              },
+              "help": {
+                "text": "Load the key from a secret manager and replace the exposed one."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-321",
+                  "A07:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "auth.jwt-no-expiry",
+              "name": "AuthJwtNoExpiry",
+              "shortDescription": {
+                "text": "Login token never expires"
+              },
+              "fullDescription": {
+                "text": "A stolen token works for ever."
+              },
+              "help": {
+                "text": "Set a short lifetime and a way to revoke."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-613",
+                  "A07:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "auth.jwt-unverified",
+              "name": "AuthJwtUnverified",
+              "shortDescription": {
+                "text": "Token signature is not checked"
+              },
+              "fullDescription": {
+                "text": "Anyone can write their own token and log in as any user."
+              },
+              "help": {
+                "text": "Verify with a real key and one fixed algorithm."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-347",
+                  "A07:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "auth.middleware-only",
+              "name": "AuthMiddlewareOnly",
+              "shortDescription": {
+                "text": "Login is checked only in Next.js middleware"
+              },
+              "fullDescription": {
+                "text": "Middleware bypasses such as CVE-2025-29927 leave the data open."
+              },
+              "help": {
+                "text": "Check the session again in each route handler, server action or data function."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-863",
+                  "A01:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "auth.no-login-limit",
+              "name": "AuthNoLoginLimit",
+              "shortDescription": {
+                "text": "Login route without a visible attempt limit"
+              },
+              "fullDescription": {
+                "text": "Passwords can be guessed at full speed."
+              },
+              "help": {
+                "text": "Look for a limit in the gateway. If there is none, add one per account and per address."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-307",
+                  "A07:2025",
+                  "API4:2023"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "auth.reset-host",
+              "name": "AuthResetHost",
+              "shortDescription": {
+                "text": "Link in an email is built from the Host header"
+              },
+              "fullDescription": {
+                "text": "A forged Host header sends the victim's reset link to the attacker's site."
+              },
+              "help": {
+                "text": "Build links from a configured address."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-640",
+                  "A07:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "auth.server-action",
+              "name": "AuthServerAction",
+              "shortDescription": {
+                "text": "Server action without a login check"
+              },
+              "fullDescription": {
+                "text": "A server action is a public endpoint, even when no page links to it."
+              },
+              "help": {
+                "text": "Check the session and the rights inside the action."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-306",
+                  "A01:2025",
+                  "API5:2023"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "auth.weak-random",
+              "name": "AuthWeakRandom",
+              "shortDescription": {
+                "text": "Predictable random value used for security"
+              },
+              "fullDescription": {
+                "text": "An attacker can guess the token, code or key."
+              },
+              "help": {
+                "text": "Use the platform's cryptographic random generator."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "authentication",
+                  "CWE-330",
+                  "A04:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "ci.injection",
+              "name": "CiInjection",
+              "shortDescription": {
+                "text": "Text from outsiders is placed in a script"
+              },
+              "fullDescription": {
+                "text": "A crafted title, branch name or comment runs commands in the job."
+              },
+              "help": {
+                "text": "Pass the value through an environment variable and quote it."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-94",
+                  "A05:2025",
+                  "CICD-SEC-4"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "ci.remote-include",
+              "name": "CiRemoteInclude",
+              "shortDescription": {
+                "text": "Pipeline loads configuration from elsewhere"
+              },
+              "fullDescription": {
+                "text": "Whoever controls that file controls your pipeline."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A03:2025",
+                  "CICD-SEC-3"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "ci.scanner",
+              "name": "CiScanner",
+              "shortDescription": {
+                "text": "Workflow weakness found by zizmor"
+              },
+              "fullDescription": {
+                "text": "See the tool's own explanation in the evidence."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A08:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "ci.secret-dump",
+              "name": "CiSecretDump",
+              "shortDescription": {
+                "text": "All secrets are handed to one step"
+              },
+              "fullDescription": {
+                "text": "One hostile step or log line leaks every secret."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-200",
+                  "A02:2025",
+                  "CICD-SEC-6"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "ci.self-hosted",
+              "name": "CiSelfHosted",
+              "shortDescription": {
+                "text": "Pull requests run on your own runner"
+              },
+              "fullDescription": {
+                "text": "Outsiders can run code inside your network."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A08:2025",
+                  "CICD-SEC-7"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "ci.unpinned-action",
+              "name": "CiUnpinnedAction",
+              "shortDescription": {
+                "text": "Third-party action isn't fixed to a commit"
+              },
+              "fullDescription": {
+                "text": "A moved tag runs new code with your secrets, as in the 2026 Trivy incident."
+              },
+              "help": {
+                "text": "Pin the full commit id."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A03:2025",
+                  "CICD-SEC-3"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "ci.untrusted-artifact",
+              "name": "CiUntrustedArtifact",
+              "shortDescription": {
+                "text": "Privileged workflow uses files from an untrusted run"
+              },
+              "fullDescription": {
+                "text": "Files made by a pull request are used with full rights."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A08:2025",
+                  "CICD-SEC-9"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "ci.untrusted-checkout",
+              "name": "CiUntrustedCheckout",
+              "shortDescription": {
+                "text": "Privileged workflow runs a stranger's code"
+              },
+              "fullDescription": {
+                "text": "A pull request from anyone can steal the secrets and change the repository."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-829",
+                  "A08:2025",
+                  "CICD-SEC-4"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "ci.wide-token",
+              "name": "CiWideToken",
+              "shortDescription": {
+                "text": "Job token can write to everything"
+              },
+              "fullDescription": {
+                "text": "Any compromised step can change code or releases."
+              },
+              "help": {
+                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "ci-cd",
+                  "CWE-250",
+                  "A01:2025",
+                  "CICD-SEC-5"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "crypto.tls-off",
+              "name": "CryptoTlsOff",
+              "shortDescription": {
+                "text": "TLS certificate check is off"
+              },
+              "fullDescription": {
+                "text": "Someone on the network can read and change this traffic."
+              },
+              "help": {
+                "text": "Remove the setting, or trust your private CA's certificate."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "CWE-295",
+                  "A04:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "dep.no-lockfile",
+              "name": "DepNoLockfile",
+              "shortDescription": {
+                "text": "No lockfile for this manifest"
+              },
+              "fullDescription": {
+                "text": "Each install can bring different code."
+              },
+              "help": {
+                "text": "Check whether the affected feature is used and plan the version change."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "supply-chain",
+                  "CWE-1357",
+                  "A03:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "fail.open-auth",
+              "name": "FailOpenAuth",
+              "shortDescription": {
+                "text": "Security check allows access when it fails"
+              },
+              "fullDescription": {
+                "text": "An attacker who can cause an error gets in."
+              },
+              "help": {
+                "text": "Deny on every error."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "fail-open",
+                  "CWE-636",
+                  "A10:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "fail.swallowed",
+              "name": "FailSwallowed",
+              "shortDescription": {
+                "text": "Error in a security function is ignored"
+              },
+              "fullDescription": {
+                "text": "A failed check looks like a passed one, and nobody is told."
+              },
+              "help": {
+                "text": "Handle or log the error, and deny."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "fail-open",
+                  "CWE-390",
+                  "A10:2025"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "file.tar-extract",
+              "name": "FileTarExtract",
+              "shortDescription": {
+                "text": "Archive can write outside its folder"
+              },
+              "fullDescription": {
+                "text": "A crafted archive can overwrite files elsewhere."
+              },
+              "help": {
+                "text": "Pass filter='data'."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "files",
+                  "CWE-22",
+                  "A01:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "file.temp-race",
+              "name": "FileTempRace",
+              "shortDescription": {
+                "text": "Race on a temporary file"
+              },
+              "fullDescription": {
+                "text": "Another local user can create the file first."
+              },
+              "help": {
+                "text": "Use a function that creates and opens the file in one step."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "files",
+                  "CWE-377",
+                  "A01:2025"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "file.world-writable",
+              "name": "FileWorldWritable",
+              "shortDescription": {
+                "text": "File made writable for everyone"
+              },
+              "fullDescription": {
+                "text": "Any local user or process can change it."
+              },
+              "help": {
+                "text": "Use the narrowest mode that works."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "files",
+                  "CWE-732",
+                  "A01:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "inj.cmd",
+              "name": "InjCmd",
+              "shortDescription": {
+                "text": "Outside input reaches a shell command"
+              },
+              "fullDescription": {
+                "text": "The attacker runs commands on the server with the application's rights."
+              },
+              "help": {
+                "text": "Pass a fixed program and an argument list without a shell."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-78",
+                  "A05:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "inj.code",
+              "name": "InjCode",
+              "shortDescription": {
+                "text": "Outside input is run as code"
+              },
+              "fullDescription": {
+                "text": "The attacker runs code inside the application."
+              },
+              "help": {
+                "text": "Replace dynamic evaluation with a parser or a fixed table of actions."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-94",
+                  "A05:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "inj.deser",
+              "name": "InjDeser",
+              "shortDescription": {
+                "text": "Untrusted data is turned into live objects"
+              },
+              "fullDescription": {
+                "text": "A crafted payload can run code while it is loaded."
+              },
+              "help": {
+                "text": "Use a plain data format such as JSON with a schema."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-502",
+                  "A08:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "inj.ldap",
+              "name": "InjLdap",
+              "shortDescription": {
+                "text": "Outside input is part of an LDAP filter"
+              },
+              "fullDescription": {
+                "text": "The attacker changes the search and can skip a login check."
+              },
+              "help": {
+                "text": "Escape the value for LDAP filters."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-90",
+                  "A05:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "inj.path",
+              "name": "InjPath",
+              "shortDescription": {
+                "text": "Outside input picks a file path"
+              },
+              "fullDescription": {
+                "text": "The attacker reads or writes files outside the intended folder."
+              },
+              "help": {
+                "text": "Resolve the path and check that it stays inside the base folder, or map ids to file names."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "files",
+                  "CWE-22",
+                  "A01:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "inj.redirect",
+              "name": "InjRedirect",
+              "shortDescription": {
+                "text": "Outside input picks where the visitor is sent"
+              },
+              "fullDescription": {
+                "text": "A trusted link sends visitors to a fake site, or leaks a login code."
+              },
+              "help": {
+                "text": "Allow only paths on this site or a fixed list of hosts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "client-side",
+                  "CWE-601",
+                  "A01:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "inj.regex",
+              "name": "InjRegex",
+              "shortDescription": {
+                "text": "Outside input is compiled as a pattern"
+              },
+              "fullDescription": {
+                "text": "One crafted pattern can keep a worker busy for minutes."
+              },
+              "help": {
+                "text": "Escape the value, or use a plain text search."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-1333",
+                  "A05:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "inj.sql",
+              "name": "InjSql",
+              "shortDescription": {
+                "text": "Outside input is part of the SQL text"
+              },
+              "fullDescription": {
+                "text": "The attacker reads or changes data across the database."
+              },
+              "help": {
+                "text": "Bind the value as a query parameter. Names of tables and columns need a fixed list."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-89",
+                  "A05:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "inj.ssrf",
+              "name": "InjSsrf",
+              "shortDescription": {
+                "text": "Outside input picks the address the server calls"
+              },
+              "fullDescription": {
+                "text": "The attacker makes the server call internal services or cloud metadata."
+              },
+              "help": {
+                "text": "Allow only fixed hosts, check the resolved address, and don't follow redirects."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "api",
+                  "CWE-918",
+                  "A01:2025",
+                  "API7:2023"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "inj.ssti",
+              "name": "InjSsti",
+              "shortDescription": {
+                "text": "Outside input is used as template source"
+              },
+              "fullDescription": {
+                "text": "The attacker runs template expressions on the server, which often leads to code execution."
+              },
+              "help": {
+                "text": "Keep the template fixed and pass the value as a variable."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-1336",
+                  "A05:2025"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "inj.xpath",
+              "name": "InjXpath",
+              "shortDescription": {
+                "text": "Outside input is part of an XPath query"
+              },
+              "fullDescription": {
+                "text": "The attacker changes the query and reads other nodes."
+              },
+              "help": {
+                "text": "Bind the value as an XPath variable."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-643",
+                  "A05:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "inj.xss",
+              "name": "InjXss",
+              "shortDescription": {
+                "text": "Outside input is placed in a page unescaped"
+              },
+              "fullDescription": {
+                "text": "The attacker runs script in another user's browser and acts as them."
+              },
+              "help": {
+                "text": "Let the template engine escape it, or sanitise it with a known library."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "client-side",
+                  "CWE-79",
+                  "A05:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "inj.xxe",
+              "name": "InjXxe",
+              "shortDescription": {
+                "text": "XML parser follows external entities"
+              },
+              "fullDescription": {
+                "text": "The attacker reads local files or makes the server call internal addresses."
+              },
+              "help": {
+                "text": "Turn off entity resolution and DTDs in this parser."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "injection",
+                  "CWE-611",
+                  "A05:2025"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "log.secret",
+              "name": "LogSecret",
+              "shortDescription": {
+                "text": "Password or token is written to the log"
+              },
+              "fullDescription": {
+                "text": "Everyone with log access gets the credential."
+              },
+              "help": {
+                "text": "Log an id instead."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "logging-privacy",
+                  "CWE-532",
+                  "A09:2025"
+                ],
+                "security-severity": "5.5"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "opensecurityaudit/20261222131627-6766eeea"
+      },
+      "columnKind": "unicodeCodePoints",
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTimeUtc": "2026-12-22T13:16:27Z",
+          "endTimeUtc": "2026-12-22T13:16:28Z",
+          "toolExecutionNotifications": []
+        }
+      ],
+      "originalUriBaseIds": {
+        "SRCROOT": {
+          "description": {
+            "text": "The audited folder"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "auth.jwt-unverified",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "The JWT is decoded with signature checking off (or with the 'none' algorithm allowed)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 95,
+                  "snippet": {
+                    "text": "return jwt.decode(request.args[\"t\"], options={\"verify_signature\": False})"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "token"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "101e391f61c0065d56d728919bdc3ca1"
+          },
+          "properties": {
+            "id": "SEC-001",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          }
+        },
+        {
+          "ruleId": "ci.untrusted-checkout",
+          "ruleIndex": 21,
+          "level": "error",
+          "message": {
+            "text": "Job 'build' runs on pull_request_target with the repository's secrets, and checks out the pull request's code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "ref: ${{ github.event.pull_request.head.sha }}"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "d4a94a873cbc0200df7be1ff38cb5189"
+          },
+          "properties": {
+            "id": "SEC-002",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          }
+        },
+        {
+          "ruleId": "inj.sql",
+          "ruleIndex": 37,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches cursor.execute() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 26,
+                  "snippet": {
+                    "text": "cursor.execute(\"SELECT * FROM users WHERE id = \" + request.args[\"id\"])"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "user"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "27bcc0cec5f211474d395a9ee592c2f3"
+          },
+          "properties": {
+            "id": "SEC-003",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 26,
+                            "snippet": {
+                              "text": "cursor.execute(\"SELECT * FROM users WHERE id = \" + request.args[\"id\"])"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.cmd",
+          "ruleIndex": 30,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches subprocess.check_output() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 32,
+                  "snippet": {
+                    "text": "return subprocess.check_output(\"ping -c 1 \" + request.args[\"host\"], shell=True)"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ping"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "69fe3d8900b196c87beb1849d3462bda"
+          },
+          "properties": {
+            "id": "SEC-004",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 32,
+                            "snippet": {
+                              "text": "return subprocess.check_output(\"ping -c 1 \" + request.args[\"host\"], shell=True)"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.code",
+          "ruleIndex": 31,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches eval() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 37,
+                  "snippet": {
+                    "text": "return str(eval(request.args[\"sum\"]))"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "calc"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "0c74463562fc43c18829660f5b8731c4"
+          },
+          "properties": {
+            "id": "SEC-005",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 37,
+                            "snippet": {
+                              "text": "return str(eval(request.args[\"sum\"]))"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.ssti",
+          "ruleIndex": 39,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches flask.render_template_string() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 42,
+                  "snippet": {
+                    "text": "return render_template_string(\"<h1>\" + request.args[\"name\"] + \"</h1>\")"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "hello"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "33267616f8478e4006bbb995b85ce324"
+          },
+          "properties": {
+            "id": "SEC-006",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "snippet": {
+                              "text": "return render_template_string(\"<h1>\" + request.args[\"name\"] + \"</h1>\")"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.deser",
+          "ruleIndex": 32,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.data)) reaches pickle.loads() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 47,
+                  "snippet": {
+                    "text": "return str(pickle.loads(request.data))"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "load"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "4617b367f32ad863c34b66f9ba647644"
+          },
+          "properties": {
+            "id": "SEC-007",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "critical",
+            "security-severity": "9.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 47,
+                            "snippet": {
+                              "text": "return str(pickle.loads(request.data))"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.data)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "ci.untrusted-checkout",
+          "ruleIndex": 21,
+          "level": "error",
+          "message": {
+            "text": "use of fundamentally insecure workflow trigger: workflow_run is almost always used insecurely"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/after.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "workflow_run:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "257150449d4f10da6e0144b663e46439"
+          },
+          "properties": {
+            "id": "SEC-008",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "critical",
+            "security-severity": "9.5"
+          }
+        },
+        {
+          "ruleId": "inj.ssrf",
+          "ruleIndex": 38,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 80,
+                  "snippet": {
+                    "text": "return requests.get(request.args[\"url\"]).text"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "fetch"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "b2c33e0922fb239fb4a5b35ba7b95ac4"
+          },
+          "properties": {
+            "id": "SEC-009",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 80,
+                            "snippet": {
+                              "text": "return requests.get(request.args[\"url\"]).text"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "api.debug-on",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "The app starts with debug=True, which serves an interactive Python console on errors."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 156,
+                  "snippet": {
+                    "text": "app.run(host=\"0.0.0.0\", debug=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "bff3b11d4f701e9752e2809c73e6daba"
+          },
+          "properties": {
+            "id": "SEC-010",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "auth.fixed-key",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "'secret_key' is set to a fixed value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 20,
+                  "snippet": {
+                    "text": "app.secret_key = \"k3y***\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "3891c5f217f555394177490f76f9e727"
+          },
+          "properties": {
+            "id": "SEC-011",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "ci.injection",
+          "ruleIndex": 14,
+          "level": "error",
+          "message": {
+            "text": "'github.event.pull_request.title' is filled into the script before the shell reads it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "- run: echo \"${{ github.event.pull_request.title }}\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "ab893ec8a380ab88c2feafcf4c842294"
+          },
+          "properties": {
+            "id": "SEC-012",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "ci.secret-dump",
+          "ruleIndex": 17,
+          "level": "error",
+          "message": {
+            "text": "The script gets every secret of the repository. The 2026 npm worms added workflows like this."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "- run: echo '${{ toJSON(secrets) }}' > all.json"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "8ae81f4eb2f5d3bd528bc5ee8b2dd52f"
+          },
+          "properties": {
+            "id": "SEC-013",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "crypto.tls-off",
+          "ruleIndex": 23,
+          "level": "error",
+          "message": {
+            "text": "The call accepts any certificate."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 144,
+                  "snippet": {
+                    "text": "return requests.get(\"https://partner.example\", verify=False).text"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "proxy"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "643c1b870df754acb4145a29968727ab"
+          },
+          "properties": {
+            "id": "SEC-014",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fail.open-auth",
+          "ruleIndex": 25,
+          "level": "error",
+          "message": {
+            "text": "When is_admin_allowed() hits an error, it returns True."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 131,
+                  "snippet": {
+                    "text": "except Exception:"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "is_admin_allowed"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "b64691f09b5b2ace7caf99a7ff737400"
+          },
+          "properties": {
+            "id": "SEC-015",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "inj.path",
+          "ruleIndex": 34,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 75,
+                  "snippet": {
+                    "text": "return open(\"/srv/files/\" + request.args[\"name\"]).read()"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "file"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "de8202a56a151347eec9d3ab6bb14477"
+          },
+          "properties": {
+            "id": "SEC-016",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 75,
+                            "snippet": {
+                              "text": "return open(\"/srv/files/\" + request.args[\"name\"]).read()"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.xxe",
+          "ruleIndex": 42,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 53,
+                  "snippet": {
+                    "text": "return etree.fromstring(request.data, parser).tag"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "xml"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "08b6d7826f6bc8464f808a8dbe604604"
+          },
+          "properties": {
+            "id": "SEC-017",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 53,
+                            "snippet": {
+                              "text": "return etree.fromstring(request.data, parser).tag"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.data)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.ldap",
+          "ruleIndex": 33,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 59,
+                  "snippet": {
+                    "text": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "people"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "e6e1363165feb9a2d84a52414560cfb9"
+          },
+          "properties": {
+            "id": "SEC-018",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 59,
+                            "snippet": {
+                              "text": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.xpath",
+          "ruleIndex": 40,
+          "level": "error",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 65,
+                  "snippet": {
+                    "text": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "find"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "c2abd9d8723f55dcbde8da7607804615"
+          },
+          "properties": {
+            "id": "SEC-019",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "high",
+            "security-severity": "8.0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 65,
+                            "snippet": {
+                              "text": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "ci.scanner",
+          "ruleIndex": 16,
+          "level": "error",
+          "message": {
+            "text": "execution of insecure workflow commands is enabled: insecure commands enabled here"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/old.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "env:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "2b64ac1c2f354c21c4d02c8c3108d251"
+          },
+          "properties": {
+            "id": "SEC-020",
+            "confidence": "high",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "auth.reset-host",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "The link takes its address from the request's Host header."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 106,
+                  "snippet": {
+                    "text": "reset_link = \"https://\" + request.host + \"/reset/\" + reset_token"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "f9f5820c936256331a7abaf5552a6033"
+          },
+          "properties": {
+            "id": "SEC-021",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "auth.fast-hash",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 113,
+                  "snippet": {
+                    "text": "digest = hashlib.md5(password.encode()).hexdigest()"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "register"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "04768bdb6e3c7aea543db3e2770e0858"
+          },
+          "properties": {
+            "id": "SEC-022",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "auth.server-action",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "2 of 3 routes in this file check who is calling. POST action:removeTeam does not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/actions.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "export async function removeTeam(id: string) {"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "removeTeam"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "f42b7286b3e83b2767e5cc0e6e623441"
+          },
+          "properties": {
+            "id": "SEC-023",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "ci.untrusted-artifact",
+          "ruleIndex": 20,
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' takes files from the run that triggered it. A pull request may have made them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/after.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "- uses: actions/download-artifact@v5"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "14b62b5d1519000ac44729b81725060d"
+          },
+          "properties": {
+            "id": "SEC-024",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "ci.self-hosted",
+          "ruleIndex": 18,
+          "level": "error",
+          "message": {
+            "text": "Job 'build' runs on your own machine when a pull request arrives."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "runs-on: self-hosted"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "3a162c965a609b05b80ed9c83326441f"
+          },
+          "properties": {
+            "id": "SEC-025",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "api.cors-any",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Origins are '*' while credentials are allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 21,
+                  "snippet": {
+                    "text": "CORS(app, origins=\"*\", supports_credentials=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "cb28af941612254f40b0245f4cad218b"
+          },
+          "properties": {
+            "id": "SEC-026",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "ci.wide-token",
+          "ruleIndex": 22,
+          "level": "warning",
+          "message": {
+            "text": "Every job gets write access to everything."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "permissions: write-all"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "77315084802b1c68051192549a68026a"
+          },
+          "properties": {
+            "id": "SEC-027",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "ci.unpinned-action",
+          "ruleIndex": 19,
+          "level": "warning",
+          "message": {
+            "text": "'example/deploy-action' is taken at 'main', which its owner can move at any time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "- uses: example/deploy-action@main"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "87e91f0a61515a6c2e3e6f524313df78"
+          },
+          "properties": {
+            "id": "SEC-028",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "ci.remote-include",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "The pipeline loads a file from an address without an integrity hash."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".gitlab-ci.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "- remote: https://ci.example.net/shared.yml"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "1d85119d1aec152d9865e4d8bccf7c98"
+          },
+          "properties": {
+            "id": "SEC-029",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "inj.xss",
+          "ruleIndex": 41,
+          "level": "warning",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 85,
+                  "snippet": {
+                    "text": "return \"<p>\" + request.args[\"name\"] + \"</p>\""
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "greet"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "8b9b2736423edd664466e4ab8f1a6935"
+          },
+          "properties": {
+            "id": "SEC-030",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 85,
+                            "snippet": {
+                              "text": "return \"<p>\" + request.args[\"name\"] + \"</p>\""
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.redirect",
+          "ruleIndex": 35,
+          "level": "warning",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 90,
+                  "snippet": {
+                    "text": "return redirect(request.args[\"next\"])"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "go"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "bbdc8efc2fbe4d74ff2917faed7bddf7"
+          },
+          "properties": {
+            "id": "SEC-031",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 90,
+                            "snippet": {
+                              "text": "return redirect(request.args[\"next\"])"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "inj.regex",
+          "ruleIndex": 36,
+          "level": "warning",
+          "message": {
+            "text": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 70,
+                  "snippet": {
+                    "text": "return str(re.search(request.args[\"pattern\"], \"some text\"))"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "match"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "4c6e83b1be9b8a86d347fd7f8d49a830"
+          },
+          "properties": {
+            "id": "SEC-032",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "api/app.py",
+                            "uriBaseId": "SRCROOT"
+                          },
+                          "region": {
+                            "startLine": 70,
+                            "snippet": {
+                              "text": "return str(re.search(request.args[\"pattern\"], \"some text\"))"
+                            }
+                          }
+                        },
+                        "message": {
+                          "text": "web request (request.args)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "dep.no-lockfile",
+          "ruleIndex": 24,
+          "level": "warning",
+          "message": {
+            "text": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "{"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "bba3eee783503961ae7eb7b68e3985e5"
+          },
+          "properties": {
+            "id": "SEC-033",
+            "confidence": "high",
+            "validation": "Supported by strong code evidence",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "auth.jwt-no-expiry",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "The token is signed and no 'exp' claim is set nearby."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 100,
+                  "snippet": {
+                    "text": "return jwt.encode({\"sub\": session[\"user\"]}, os.environ[\"KEY\"], algorithm=\"HS256\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "828069dd5258ad90db337ed67429333f"
+          },
+          "properties": {
+            "id": "SEC-034",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "auth.weak-random",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "random.random() is predictable, and the surrounding names suggest a token, code or key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 105,
+                  "snippet": {
+                    "text": "reset_token = [secret]"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "reset"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "7f9d4b10b392231a10f3422a45b1ee7a"
+          },
+          "properties": {
+            "id": "SEC-035",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "auth.middleware-only",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "middleware.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "7f6ef73c237d76097b1ca06503396e7d"
+          },
+          "properties": {
+            "id": "SEC-036",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "file.tar-extract",
+          "ruleIndex": 27,
+          "level": "warning",
+          "message": {
+            "text": "tarfile.extractall() has no filter. Python before 3.14 then follows ../ and links inside the archive."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 123,
+                  "snippet": {
+                    "text": "tarfile.open(\"/srv/in.tar\").extractall(\"/srv/out\")"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "unpack"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "56a4fe7be9251d155ad51228da7ce6e1"
+          },
+          "properties": {
+            "id": "SEC-037",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "file.world-writable",
+          "ruleIndex": 29,
+          "level": "warning",
+          "message": {
+            "text": "Everybody may write to this file."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 124,
+                  "snippet": {
+                    "text": "os.chmod(\"/srv/out\", 0o777)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "0535f0a09a904824d63d6641f8515b86"
+          },
+          "properties": {
+            "id": "SEC-038",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "ci.scanner",
+          "ruleIndex": 16,
+          "level": "warning",
+          "message": {
+            "text": "credential persistence through GitHub Actions artifacts: does not set persist-credentials: false"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/review.yml",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "- uses: actions/checkout@v5"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "0ec8b1f3f67c887cef2eb5baebd759dd"
+          },
+          "properties": {
+            "id": "SEC-039",
+            "confidence": "low",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "log.secret",
+          "ruleIndex": 43,
+          "level": "warning",
+          "message": {
+            "text": "A value named like a credential is written to the log."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 114,
+                  "snippet": {
+                    "text": "logging.info(\"new password %s\", password)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "1334ef2ba055651bf94ed7ad1a054819"
+          },
+          "properties": {
+            "id": "SEC-040",
+            "confidence": "low",
+            "validation": "Potential vulnerability",
+            "severity": "medium",
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "api.error-detail",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "The view returns the exception text."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 152,
+                  "snippet": {
+                    "text": "return str(exc), 500"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "broken"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "f3ac03546ea7046692a403ed9f1ea4e7"
+          },
+          "properties": {
+            "id": "SEC-041",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "auth.cookie-httponly",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Cookie 'session_token' looks like a login cookie and httponly is not set."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 116,
+                  "snippet": {
+                    "text": "response.set_cookie(\"session_token\", digest, httponly=False, secure=False)"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "register"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "24f017f173b56699e787447f3660e279"
+          },
+          "properties": {
+            "id": "SEC-042",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "auth.cookie-secure",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Cookie 'session_token' looks like a login cookie and secure is not set."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 116,
+                  "snippet": {
+                    "text": "response.set_cookie(\"session_token\", digest, httponly=False, secure=False)"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "register"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "3d06f1d01e9da5e3fd539ec233c93964"
+          },
+          "properties": {
+            "id": "SEC-043",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "file.temp-race",
+          "ruleIndex": 28,
+          "level": "note",
+          "message": {
+            "text": "mktemp() returns a name without creating the file."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 122,
+                  "snippet": {
+                    "text": "path = tempfile.mktemp()"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "unpack"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "bb709039b12e134ec3e4b916fd069c1a"
+          },
+          "properties": {
+            "id": "SEC-044",
+            "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "auth.no-login-limit",
+          "ruleIndex": 10,
+          "level": "note",
+          "message": {
+            "text": "ANY /token checks a login, and nothing in the repository limits attempts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 94,
+                  "snippet": {
+                    "text": "def token():"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "token"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "93d48477191605e04fad4a14288fed6e"
+          },
+          "properties": {
+            "id": "SEC-045",
+            "confidence": "low",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "fail.swallowed",
+          "ruleIndex": 26,
+          "level": "note",
+          "message": {
+            "text": "verify_signature() ignores its errors."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 138,
+                  "snippet": {
+                    "text": "except Exception:"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "verify_signature"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "e41d6fcaf9f103080eef4fee5603ea0b"
+          },
+          "properties": {
+            "id": "SEC-046",
+            "confidence": "low",
+            "validation": "Potential vulnerability",
+            "severity": "low",
+            "security-severity": "3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

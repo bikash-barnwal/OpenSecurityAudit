@@ -1,0 +1,4 @@
+Dockerfile docker.floating-tag
+Dockerfile docker.secret-arg
+Dockerfile docker.add-remote
+Dockerfile docker.root

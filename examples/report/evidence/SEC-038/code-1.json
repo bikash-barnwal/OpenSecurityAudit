@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-038",
+  "rule": "file.world-writable",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 124,
+  "code": "os.chmod(\"/srv/out\", 0o777)",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}

@@ -1,0 +1,2 @@
+app.py sup.directive
+.semgrepignore sup.config

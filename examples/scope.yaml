@@ -1,0 +1,23 @@
+# Written permission for `--profile active-safe` or `active-staging`. Keep it outside the audited project.
+# Only list systems that you own, or whose owner has agreed in writing.
+version: 1
+authorized_by: "Name and role of the person who may allow this test"
+reference: "Ticket, mail or contract that holds the permission"
+valid_from: 2026-12-22T09:00:00+05:30
+valid_until: 2026-12-23T18:00:00+05:30     # 31 days at most
+environment: local                         # local, staging or production
+targets:
+  - url: http://127.0.0.1:8000             # one plain origin, no path and no wildcard
+    addresses: ["127.0.0.1"]               # every address the name may have. Any other ends the test
+paths: ["/", "/login"]                     # exactly these pages are asked for
+probes: [exposed-files, error-page]        # optional: /.env, /.git/HEAD, /.git/config and one page that doesn't exist
+excluded_paths: ["/admin"]                 # wins over everything above
+limits: {requests_per_second: 5, total_requests: 200, seconds: 300}
+
+# Only for active-staging: can one account read another account's record?
+# The tokens stay in environment variables. Their names go here, never the values.
+# identities:
+#   anna: {header: Authorization, env: AUDIT_ANNA}      # export AUDIT_ANNA="Bearer ..."
+#   ben: {header: Authorization, env: AUDIT_BEN}
+# objects:
+#   - {path: /orders/17, owner: anna, marker: "text that only this record holds"}

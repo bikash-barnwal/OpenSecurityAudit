@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-044",
+  "rule": "file.temp-race",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B306",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-patterns",
+      "rule": "py-mktemp",
+      "version": "1.0.0"
+    }
+  ]
+}

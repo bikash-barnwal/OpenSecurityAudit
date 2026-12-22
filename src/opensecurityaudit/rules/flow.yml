@@ -1,0 +1,401 @@
+# Data-flow rules for languages that the built-in engines don't follow. Written for this project.
+# They run on Opengrep or Semgrep and follow values inside one function only.
+rules:
+  # ---------- Go ----------
+  - &go
+    id: go.sql
+    languages: [go]
+    severity: ERROR
+    message: Request input is joined into SQL text
+    metadata: {rule: inj.sql}
+    mode: taint
+    pattern-sources: &go_in
+      - pattern-either:
+          - pattern: $R.URL.Query()
+          - pattern: $R.FormValue(...)
+          - pattern: $R.PostFormValue(...)
+          - pattern: $R.PathValue(...)
+          - pattern: $R.Header.Get(...)
+          - pattern: $R.Cookie(...)
+          - pattern: mux.Vars(...)
+          - pattern: chi.URLParam(...)
+          - patterns:
+              - pattern-either: [{pattern: $C.Query(...)}, {pattern: $C.Param(...)}, {pattern: $C.PostForm(...)}, {pattern: $C.DefaultQuery(...)}, {pattern: $C.QueryParam(...)}, {pattern: $C.FormValue(...)}]
+              - pattern-either:
+                  - pattern-inside: "func $F(..., $C *gin.Context, ...) { ... }"
+                  - pattern-inside: "func ($X $T) $F(..., $C *gin.Context, ...) { ... }"
+                  - pattern-inside: "func $F(..., $C echo.Context, ...) $E { ... }"
+                  - pattern-inside: "func ($X $T) $F(..., $C echo.Context, ...) $E { ... }"
+                  - pattern-inside: "func(..., $C *gin.Context, ...) { ... }"
+    pattern-sanitizers: &go_clean
+      - pattern: strconv.Atoi(...)
+      - pattern: strconv.ParseInt(...)
+      - pattern: strconv.ParseUint(...)
+      - pattern: strconv.ParseBool(...)
+      - pattern: strconv.ParseFloat(...)
+      - pattern: uuid.Parse(...)
+      - pattern: len(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "$DB.Query($Q, ...)"}, {pattern: "$DB.QueryRow($Q, ...)"}, {pattern: "$DB.Exec($Q, ...)"}, {pattern: "$DB.Raw($Q, ...)"}, {pattern: "$DB.QueryContext($_, $Q, ...)"}, {pattern: "$DB.QueryRowContext($_, $Q, ...)"}, {pattern: "$DB.ExecContext($_, $Q, ...)"}, {pattern: "$DB.Prepare($Q)"}]
+          - focus-metavariable: $Q
+  - <<: *go
+    id: go.cmd
+    message: Request input is part of a command
+    metadata: {rule: inj.cmd}
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: 'exec.Command("=~/^(.*\/)?(sh|bash|cmd|powershell)$/", ..., $A)'}, {pattern: "exec.Command($A, ...)"}, {pattern: 'exec.CommandContext($_, "=~/^(.*\/)?(sh|bash|cmd|powershell)$/", ..., $A)'}, {pattern: "exec.CommandContext($_, $A, ...)"}]
+          - focus-metavariable: $A
+  - <<: *go
+    id: go.path
+    message: Request input picks a file path
+    metadata: {rule: inj.path}
+    pattern-sanitizers:
+      - pattern: filepath.Base(...)
+      - pattern: path.Base(...)
+      - pattern: strconv.Atoi(...)
+      - pattern: strconv.ParseInt(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "os.Open($P)"}, {pattern: "os.OpenFile($P, ...)"}, {pattern: "os.ReadFile($P)"}, {pattern: "ioutil.ReadFile($P)"}, {pattern: "os.WriteFile($P, ...)"}, {pattern: "os.Create($P)"}, {pattern: "os.Remove($P)"}, {pattern: "http.ServeFile($_, $_, $P)"}, {pattern: "$C.File($P)"}]
+          - focus-metavariable: $P
+          - pattern-not-inside: |
+              if !strings.HasPrefix(...) { ... }
+              ...
+          - pattern-not-inside: "if strings.HasPrefix(...) { ... }"
+  - <<: *go
+    id: go.ssrf
+    message: Request input picks the address the server calls
+    metadata: {rule: inj.ssrf}
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "http.Get($U)"}, {pattern: "http.Post($U, ...)"}, {pattern: "http.Head($U)"}, {pattern: "$CL.Get($U)"}, {pattern: "http.NewRequest($_, $U, ...)"}, {pattern: "http.NewRequestWithContext($_, $_, $U, ...)"}, {pattern: "net.Dial($_, $U)"}]
+          - focus-metavariable: $U
+          - metavariable-regex: {metavariable: $U, regex: "^(?!\"https?://[^\"/]+/).*"}
+  - <<: *go
+    id: go.xss
+    message: Request input is written to a page as it is
+    metadata: {rule: inj.xss}
+    pattern-sanitizers:
+      - pattern: html.EscapeString(...)
+      - pattern: template.HTMLEscapeString(...)
+      - pattern: url.QueryEscape(...)
+      - pattern: json.Marshal(...)
+      - pattern: strconv.Atoi(...)
+      - pattern: strconv.ParseInt(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "fmt.Fprintf($W, $F, ..., $A, ...)"}, {pattern: "fmt.Fprint($W, ..., $A, ...)"}, {pattern: "fmt.Fprintln($W, ..., $A, ...)"}, {pattern: "$W.Write([]byte($A))"}, {pattern: "template.HTML($A)"}]
+          - pattern-not: "fmt.Fprintf(os.$X, ...)"
+          - pattern-not: "fmt.Fprintln(os.$X, ...)"
+          - pattern-not: "fmt.Fprint(os.$X, ...)"
+          - focus-metavariable: $A
+  - <<: *go
+    id: go.redirect
+    message: Request input picks the redirect address
+    metadata: {rule: inj.redirect}
+    pattern-sinks:
+      - patterns: [{pattern: "http.Redirect($_, $_, $U, ...)"}, {focus-metavariable: $U}]
+  # ---------- Java and Kotlin ----------
+  - &java
+    id: java.sql
+    languages: [java]
+    severity: ERROR
+    message: Request input is joined into SQL text
+    metadata: {rule: inj.sql}
+    mode: taint
+    pattern-sources: &java_in
+      - pattern-either: [{pattern: "(HttpServletRequest $R).getParameter(...)"}, {pattern: "(HttpServletRequest $R).getHeader(...)"}, {pattern: "(HttpServletRequest $R).getHeaders(...)"}, {pattern: "(HttpServletRequest $R).getQueryString()"}, {pattern: "(HttpServletRequest $R).getParameterValues(...)"}, {pattern: "(HttpServletRequest $R).getParameterMap()"}, {pattern: "(HttpServletRequest $R).getParameterNames()"}, {pattern: "(HttpServletRequest $R).getHeaderNames()"}, {pattern: "(HttpServletRequest $R).getInputStream()"}, {pattern: "(HttpServletRequest $R).getReader()"}, {pattern: "(Cookie $C).getValue()"}, {pattern: "(Cookie $C).getName()"}, {pattern: "request.getParameter(...)"}, {pattern: "request.getHeader(...)"}]
+      - patterns:
+          - pattern-either:
+              - pattern-inside: "$RET $M(..., @RequestParam(...) $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @RequestParam $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @PathVariable(...) $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @PathVariable $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @RequestBody $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @RequestHeader(...) $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @CookieValue(...) $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @QueryParam(...) $T $P, ...) { ... }"
+              - pattern-inside: "$RET $M(..., @PathParam(...) $T $P, ...) { ... }"
+          - metavariable-regex: {metavariable: $T, regex: "^(?!(int|long|Integer|Long|boolean|Boolean|UUID|double|Double|LocalDate)$).*"}
+          - focus-metavariable: $P
+    pattern-sanitizers: &java_clean
+      - pattern: Integer.parseInt(...)
+      - pattern: Integer.valueOf(...)
+      - pattern: Long.parseLong(...)
+      - pattern: Long.valueOf(...)
+      - pattern: UUID.fromString(...)
+      - pattern: $X.length()
+      - pattern: $X.equals(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "(Statement $S).executeQuery($Q, ...)"}, {pattern: "(Statement $S).execute($Q, ...)"}, {pattern: "(Statement $S).executeUpdate($Q, ...)"}, {pattern: "(Statement $S).executeLargeUpdate($Q, ...)"}, {pattern: "(Statement $S).addBatch($Q)"}, {pattern: "(Connection $S).prepareStatement($Q, ...)"}, {pattern: "(Connection $S).prepareCall($Q, ...)"}, {pattern: "$J.queryForObject($Q, ...)"}, {pattern: "$J.queryForList($Q, ...)"}, {pattern: "$J.queryForMap($Q, ...)"}, {pattern: "$J.queryForRowSet($Q, ...)"}, {pattern: "$J.queryForInt($Q, ...)"}, {pattern: "$J.queryForLong($Q, ...)"}, {pattern: "$J.batchUpdate($Q, ...)"}, {pattern: "(JdbcTemplate $J).query($Q, ...)"}, {pattern: "(JdbcTemplate $J).update($Q, ...)"}, {pattern: "(JdbcTemplate $J).execute($Q, ...)"}, {pattern: "$E.createNativeQuery($Q, ...)"}, {pattern: "$E.createQuery($Q, ...)"}]
+          - focus-metavariable: $Q
+  - <<: *java
+    id: java.cmd
+    message: Request input is part of a command
+    metadata: {rule: inj.cmd}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "$RT.exec($A, ...)"}, {pattern: "new ProcessBuilder($A, ...)"}, {pattern: "new ProcessBuilder(..., $A)"}, {pattern: "$PB.command($A)"}]}, {focus-metavariable: $A}]
+  - <<: *java
+    id: java.path
+    message: Request input picks a file path
+    metadata: {rule: inj.path}
+    pattern-sanitizers:
+      - pattern: FilenameUtils.getName(...)
+      - pattern: Integer.parseInt(...)
+      - pattern: Long.parseLong(...)
+      - pattern: "Paths.get(...).getFileName()"
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "new File($P)"}, {pattern: "new File($_, $P)"}, {pattern: "new FileInputStream($P)"}, {pattern: "new FileOutputStream($P, ...)"}, {pattern: "new FileReader($P)"}, {pattern: "new FileWriter($P, ...)"}, {pattern: "Paths.get($P)"}, {pattern: "Paths.get($_, $P)"}, {pattern: "$B.resolve($P)"}, {pattern: "new RandomAccessFile($P, ...)"}]
+          - pattern-not-inside: "$R $M(...) { ... if (!$X.startsWith(...)) { ... } ... }"
+          - pattern-not-inside: "$R $M(...) { ... if (!$X.getCanonicalPath().startsWith(...)) { ... } ... }"
+          - focus-metavariable: $P
+  - <<: *java
+    id: java.ssrf
+    message: Request input picks the address the server calls
+    metadata: {rule: inj.ssrf}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "new URL($U)"}, {pattern: "(RestTemplate $T).getForObject($U, ...)"}, {pattern: "(RestTemplate $T).getForEntity($U, ...)"}, {pattern: "(RestTemplate $T).exchange($U, ...)"}, {pattern: "new HttpGet($U)"}, {pattern: "HttpRequest.newBuilder($U)"}, {pattern: "URI.create($U)"}]}, {metavariable-regex: {metavariable: $U, regex: "^(?!\"https?://[^\"/]+/).*"}}, {focus-metavariable: $U}]
+  - <<: *java
+    id: java.xss
+    message: Request input is written to a page as it is
+    metadata: {rule: inj.xss}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "$E.encodeForHTML(...)"}, {pattern: "$E.encodeForHTMLAttribute(...)"}, {pattern: "HtmlUtils.htmlEscape(...)"}, {pattern: "StringEscapeUtils.escapeHtml4(...)"}, {pattern: "StringEscapeUtils.escapeHtml(...)"}, {pattern: "Encode.forHtml(...)"}, {pattern: "Integer.parseInt(...)"}, {pattern: "$X.length()"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "(HttpServletResponse $R).getWriter().println($A)"}, {pattern: "(HttpServletResponse $R).getWriter().print($A)"}, {pattern: "(HttpServletResponse $R).getWriter().write($A, ...)"}, {pattern: "(HttpServletResponse $R).getWriter().format(..., $A, ...)"}, {pattern: "(HttpServletResponse $R).getWriter().printf(..., $A, ...)"}, {pattern: "(HttpServletResponse $R).getWriter().append($A)"}, {pattern: "(PrintWriter $W).println($A)"}, {pattern: "(PrintWriter $W).print($A)"}, {pattern: "(PrintWriter $W).write($A, ...)"}, {pattern: "(PrintWriter $W).format(..., $A, ...)"}, {pattern: "(PrintWriter $W).printf(..., $A, ...)"}]}, {focus-metavariable: $A}]
+  - <<: *java
+    id: java.deser
+    message: Request data is turned into live objects
+    metadata: {rule: inj.deser}
+    pattern-sinks:
+      - pattern-either: [{pattern: "new ObjectInputStream(...)"}, {pattern: "new XMLDecoder(...)"}, {pattern: "$X.fromXML(...)"}, {pattern: "(Yaml $Y).load(...)"}]
+  - <<: *java
+    id: java.ldap
+    message: Request input is part of an LDAP filter
+    metadata: {rule: inj.ldap}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "(DirContext $C).search($_, $F, ...)"}, {pattern: "(InitialDirContext $C).search($_, $F, ...)"}, {pattern: "$C.search($_, $F, ...)"}]}, {focus-metavariable: $F}]
+  - <<: *java
+    id: java.xpath
+    message: Request input is part of an XPath query
+    metadata: {rule: inj.xpath}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "(XPath $X).evaluate($Q, ...)"}, {pattern: "(XPath $X).compile($Q)"}]}, {focus-metavariable: $Q}]
+  - <<: *java
+    id: java.redirect
+    message: Request input picks the redirect address
+    metadata: {rule: inj.redirect}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "(HttpServletResponse $R).sendRedirect($U)"}, {pattern: "new RedirectView($U, ...)"}, {pattern: 'return "redirect:" + $U;'}]}, {focus-metavariable: $U}]
+  - id: java.xxe
+    languages: [java]
+    severity: ERROR
+    message: This XML parser follows external entities by default
+    metadata: {rule: inj.xxe, confidence: medium}
+    patterns:
+      - pattern-either: [{pattern: "$F = DocumentBuilderFactory.newInstance();"}, {pattern: "$T $F = DocumentBuilderFactory.newInstance();"}, {pattern: "$T $F = SAXParserFactory.newInstance();"}, {pattern: "$T $F = XMLInputFactory.newInstance();"}, {pattern: "$T $F = XMLInputFactory.newFactory();"}]
+      - pattern-not-inside: "$R $M(...) { ... $F.setFeature(...); ... }"
+      - pattern-not-inside: "$R $M(...) { ... $F.setProperty(...); ... }"
+      - pattern-not-inside: "$R $M(...) { ... $F.setExpandEntityReferences(false); ... }"
+  # ---------- PHP ----------
+  - &php
+    id: php.sql
+    languages: [php]
+    severity: ERROR
+    message: Request input is joined into SQL text
+    metadata: {rule: inj.sql}
+    mode: taint
+    pattern-sources: &php_in
+      - pattern-either: [{pattern: "$_GET"}, {pattern: "$_POST"}, {pattern: "$_REQUEST"}, {pattern: "$_COOKIE"}, {pattern: "$_SERVER['HTTP_USER_AGENT']"}, {pattern: "$_SERVER['HTTP_REFERER']"}, {pattern: "$_SERVER['HTTP_X_FORWARDED_FOR']"}, {pattern: "$_SERVER['QUERY_STRING']"}, {pattern: "$_SERVER['REQUEST_URI']"}, {pattern: "file_get_contents('php://input')"}, {pattern: "$REQ->input(...)"}, {pattern: "$REQ->query(...)"}, {pattern: "request(...)"}]
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "mysqli_real_escape_string(...)"}, {pattern: "$DB->real_escape_string(...)"}, {pattern: "$DB->quote(...)"}, {pattern: "intval(...)"}, {pattern: "(int) $X"}, {pattern: "(float) $X"}, {pattern: "is_numeric(...)"}, {pattern: "md5(...)"}, {pattern: "sha1(...)"}, {pattern: "count(...)"}, {pattern: "strlen(...)"}, {pattern: "isset(...)"}, {pattern: "$WPDB->prepare(...)"}, {pattern: "absint(...)"}, {pattern: "esc_sql(...)"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "mysqli_query($_, $Q, ...)"}, {pattern: "mysql_query($Q, ...)"}, {pattern: "pg_query($_, $Q)"}, {pattern: "$DB->query($Q, ...)"}, {pattern: "$DB->exec($Q)"}, {pattern: "$DB->prepare($Q, ...)"}, {pattern: "$DB->multi_query($Q)"}, {pattern: "$DB->get_results($Q, ...)"}, {pattern: "$DB->get_row($Q, ...)"}, {pattern: "$DB->get_var($Q, ...)"}, {pattern: "DB::raw($Q)"}, {pattern: "DB::select($Q, ...)"}, {pattern: "$M->whereRaw($Q, ...)"}]}, {focus-metavariable: $Q}]
+  - <<: *php
+    id: php.cmd
+    message: Request input is part of a shell command
+    metadata: {rule: inj.cmd}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "escapeshellarg(...)"}, {pattern: "intval(...)"}, {pattern: "(int) $X"}, {pattern: "isset(...)"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "exec($A, ...)"}, {pattern: "shell_exec($A)"}, {pattern: "system($A, ...)"}, {pattern: "passthru($A, ...)"}, {pattern: "popen($A, ...)"}, {pattern: "proc_open($A, ...)"}, {pattern: "`...`"}]}]
+  - <<: *php
+    id: php.code
+    message: Request input is run as code or loaded as a file of code
+    metadata: {rule: inj.code}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "basename(...)"}, {pattern: "intval(...)"}, {pattern: "(int) $X"}, {pattern: "isset(...)"}]
+    pattern-sinks:
+      - pattern-either: [{pattern: "eval($A)"}, {pattern: "assert($A)"}, {pattern: "create_function(...)"}, {pattern: "include($A)"}, {pattern: "include_once($A)"}, {pattern: "require($A)"}, {pattern: "require_once($A)"}]
+  - <<: *php
+    id: php.path
+    message: Request input picks a file path
+    metadata: {rule: inj.path}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "basename(...)"}, {pattern: "realpath(...)"}, {pattern: "intval(...)"}, {pattern: "(int) $X"}, {pattern: "isset(...)"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "file_get_contents($P, ...)"}, {pattern: "fopen($P, ...)"}, {pattern: "readfile($P)"}, {pattern: "unlink($P)"}, {pattern: "file_put_contents($P, ...)"}, {pattern: "move_uploaded_file($_, $P)"}, {pattern: "file($P, ...)"}]}, {focus-metavariable: $P}]
+  - <<: *php
+    id: php.ssrf
+    message: Request input picks the address the server calls
+    metadata: {rule: inj.ssrf}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "curl_init($U)"}, {pattern: "curl_setopt($_, CURLOPT_URL, $U)"}, {pattern: "Http::get($U, ...)"}, {pattern: "Http::post($U, ...)"}, {pattern: "wp_remote_get($U, ...)"}]}, {focus-metavariable: $U}]
+  - <<: *php
+    id: php.xss
+    message: Request input is printed in the page as it is
+    metadata: {rule: inj.xss}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "htmlspecialchars(...)"}, {pattern: "htmlentities(...)"}, {pattern: "strip_tags(...)"}, {pattern: "esc_html(...)"}, {pattern: "esc_attr(...)"}, {pattern: "esc_url(...)"}, {pattern: "e(...)"}, {pattern: "intval(...)"}, {pattern: "(int) $X"}, {pattern: "json_encode(...)"}, {pattern: "urlencode(...)"}, {pattern: "md5(...)"}, {pattern: "count(...)"}, {pattern: "strlen(...)"}, {pattern: "isset(...)"}, {pattern: "is_numeric(...)"}, {pattern: "$DB->query(...)"}, {pattern: "mysqli_query(...)"}, {pattern: "$ST->execute(...)"}]
+    pattern-sinks:
+      - pattern-either: [{pattern: "echo $A;"}, {pattern: "print($A);"}, {pattern: "printf(..., $A, ...)"}]
+  - <<: *php
+    id: php.deser
+    message: Request data is turned into live objects
+    metadata: {rule: inj.deser}
+    pattern-sinks:
+      - patterns: [{pattern: "unserialize($A)"}]
+  - <<: *php
+    id: php.redirect
+    message: Request input picks the redirect address
+    metadata: {rule: inj.redirect}
+    pattern-sinks:
+      - patterns: [{pattern: "header($A, ...)"}, {metavariable-regex: {metavariable: $A, regex: "(?i)^[\"']location:\\s*([\"']|\\$|\\{).*"}}]
+  # ---------- Ruby ----------
+  - &ruby
+    id: ruby.sql
+    languages: [ruby]
+    severity: ERROR
+    message: Request input is joined into SQL text
+    metadata: {rule: inj.sql}
+    mode: taint
+    pattern-sources: &ruby_in
+      - pattern-either: [{pattern: params}, {pattern: cookies}, {pattern: "request.headers"}, {pattern: "request.query_string"}, {pattern: "request.referer"}]
+    pattern-sanitizers: &ruby_clean
+      - pattern-either: [{pattern: "$X.to_i"}, {pattern: "$X.to_f"}, {pattern: "Integer(...)"}, {pattern: "$X.quote(...)"}, {pattern: "sanitize_sql(...)"}, {pattern: "sanitize_sql_like(...)"}, {pattern: "$X.present?"}, {pattern: "$X.length"}]
+    pattern-sinks:
+      - patterns:
+          - pattern-either: [{pattern: "$M.where(\"...#{$A}...\", ...)"}, {pattern: "$M.where(\"...\" + $A, ...)"}, {pattern: "$M.find_by_sql($A)"}, {pattern: "$C.execute($A)"}, {pattern: "$C.exec_query($A)"}, {pattern: "$M.order($A)"}, {pattern: "$M.pluck($A)"}, {pattern: "$M.group($A)"}, {pattern: "$M.having($A)"}, {pattern: "$M.joins($A)"}, {pattern: "$M.select(\"...#{$A}...\")"}, {pattern: "$M.delete_all(\"...#{$A}...\")"}, {pattern: "$M.update_all(\"...#{$A}...\")"}]
+          - focus-metavariable: $A
+  - <<: *ruby
+    id: ruby.cmd
+    message: Request input is part of a command
+    metadata: {rule: inj.cmd}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "Shellwords.escape(...)"}, {pattern: "$X.shellescape"}, {pattern: "$X.to_i"}]
+    pattern-sinks:
+      - pattern-either: [{pattern: "system($A)"}, {pattern: "exec($A)"}, {pattern: "`...`"}, {pattern: "Open3.capture2($A)"}, {pattern: "Open3.capture3($A)"}, {pattern: "IO.popen($A, ...)"}, {pattern: "Kernel.open($A, ...)"}]
+  - <<: *ruby
+    id: ruby.code
+    message: Request input is run as code, or picks a class or method
+    metadata: {rule: inj.code}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "eval($A, ...)"}, {pattern: "$X.instance_eval($A)"}, {pattern: "$X.class_eval($A)"}, {pattern: "$A.constantize"}, {pattern: "$X.send($A, ...)"}, {pattern: "$X.public_send($A, ...)"}]}, {focus-metavariable: $A}]
+  - <<: *ruby
+    id: ruby.path
+    message: Request input picks a file path
+    metadata: {rule: inj.path}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "File.basename(...)"}, {pattern: "$X.to_i"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "File.read($P, ...)"}, {pattern: "File.open($P, ...)"}, {pattern: "File.new($P, ...)"}, {pattern: "File.delete($P)"}, {pattern: "IO.read($P)"}, {pattern: "send_file($P, ...)"}, {pattern: "send_file $P"}]}, {focus-metavariable: $P}]
+  - <<: *ruby
+    id: ruby.ssrf
+    message: Request input picks the address the server calls
+    metadata: {rule: inj.ssrf}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "URI.open($U, ...)"}, {pattern: "Net::HTTP.get($U, ...)"}, {pattern: "Net::HTTP.get_response($U, ...)"}, {pattern: "HTTParty.get($U, ...)"}, {pattern: "Faraday.get($U, ...)"}, {pattern: "RestClient.get($U, ...)"}]}, {focus-metavariable: $U}]
+  - <<: *ruby
+    id: ruby.xss
+    message: Request input is marked as safe HTML
+    metadata: {rule: inj.xss}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "sanitize(...)"}, {pattern: "h(...)"}, {pattern: "ERB::Util.html_escape(...)"}, {pattern: "$X.to_i"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "raw($A)"}, {pattern: "$A.html_safe"}, {pattern: "render html: $A"}, {pattern: "render inline: $A"}]}, {focus-metavariable: $A}]
+  - <<: *ruby
+    id: ruby.redirect
+    message: Request input picks the redirect address
+    metadata: {rule: inj.redirect}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "redirect_to $U"}, {pattern: "redirect_to($U, ...)"}]}, {pattern-not: "redirect_to(..., allow_other_host: false, ...)"}, {focus-metavariable: $U}]
+  - <<: *ruby
+    id: ruby.deser
+    message: Request data is turned into live objects
+    metadata: {rule: inj.deser}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "Marshal.load($A)"}, {pattern: "YAML.load($A)"}, {pattern: "YAML.unsafe_load($A)"}]}, {focus-metavariable: $A}]
+  - <<: *ruby
+    id: ruby.massassign
+    message: Every parameter is accepted
+    metadata: {rule: inj.massassign}
+    mode: search
+    pattern-sources: null
+    pattern-sanitizers: null
+    pattern-sinks: null
+    pattern-either: [{pattern: "params.permit!"}, {pattern: "params[...].permit!"}, {pattern: "params.require(...).permit!"}]
+  # ---------- C# ----------
+  - &cs
+    id: csharp.sql
+    languages: [csharp]
+    severity: ERROR
+    message: Request input is joined into SQL text
+    metadata: {rule: inj.sql}
+    mode: taint
+    pattern-sources: &cs_in
+      - pattern-either: [{pattern: "Request.Query[...]"}, {pattern: "Request.Form[...]"}, {pattern: "Request.Headers[...]"}, {pattern: "Request.Cookies[...]"}, {pattern: "Request.QueryString[...]"}, {pattern: "Request.Params[...]"}, {pattern: "Request[...]"}]
+      - patterns:
+          - pattern-either:
+              - pattern-inside: "[HttpGet(...)] public $R $M(..., string $P, ...) { ... }"
+              - pattern-inside: "[HttpPost(...)] public $R $M(..., string $P, ...) { ... }"
+              - pattern-inside: "[HttpGet] public $R $M(..., string $P, ...) { ... }"
+              - pattern-inside: "[HttpPost] public $R $M(..., string $P, ...) { ... }"
+              - pattern-inside: "public IActionResult $M(..., string $P, ...) { ... }"
+              - pattern-inside: "public ActionResult $M(..., string $P, ...) { ... }"
+          - focus-metavariable: $P
+    pattern-sanitizers: &cs_clean
+      - pattern-either: [{pattern: "int.Parse(...)"}, {pattern: "Convert.ToInt32(...)"}, {pattern: "Guid.Parse(...)"}, {pattern: "$X.Length"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "new SqlCommand($Q, ...)"}, {pattern: "new SqliteCommand($Q, ...)"}, {pattern: "new MySqlCommand($Q, ...)"}, {pattern: "new NpgsqlCommand($Q, ...)"}, {pattern: "$C.CommandText = $Q"}, {pattern: "$D.FromSqlRaw($Q, ...)"}, {pattern: "$D.ExecuteSqlRaw($Q, ...)"}, {pattern: "$D.ExecuteSqlRawAsync($Q, ...)"}]}, {focus-metavariable: $Q}]
+  - <<: *cs
+    id: csharp.cmd
+    message: Request input is part of a command
+    metadata: {rule: inj.cmd}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "Process.Start($A)"}, {pattern: "Process.Start($_, $A)"}, {pattern: "new ProcessStartInfo($A)"}, {pattern: "new ProcessStartInfo($_, $A)"}, {pattern: "$P.Arguments = $A"}, {pattern: "$P.StartInfo.Arguments = $A"}]}, {focus-metavariable: $A}]
+  - <<: *cs
+    id: csharp.path
+    message: Request input picks a file path
+    metadata: {rule: inj.path}
+    pattern-sanitizers:
+      - pattern-either: [{pattern: "Path.GetFileName(...)"}, {pattern: "int.Parse(...)"}]
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "System.IO.File.ReadAllText($P)"}, {pattern: "System.IO.File.ReadAllBytes($P)"}, {pattern: "File.ReadAllText($P)"}, {pattern: "File.ReadAllBytes($P)"}, {pattern: "File.OpenRead($P)"}, {pattern: "File.Delete($P)"}, {pattern: "new FileStream($P, ...)"}, {pattern: "PhysicalFile($P, ...)"}]}, {focus-metavariable: $P}]
+  - <<: *cs
+    id: csharp.ssrf
+    message: Request input picks the address the server calls
+    metadata: {rule: inj.ssrf}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "$C.GetAsync($U, ...)"}, {pattern: "$C.GetStringAsync($U, ...)"}, {pattern: "WebRequest.Create($U)"}, {pattern: "$C.DownloadString($U)"}]}, {focus-metavariable: $U}]
+  - <<: *cs
+    id: csharp.xss
+    message: Request input is placed in the page as raw HTML
+    metadata: {rule: inj.xss}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "new HtmlString($A)"}, {pattern: "Html.Raw($A)"}, {pattern: "Response.Write($A)"}, {pattern: 'Content($A, "text/html", ...)'}]}, {focus-metavariable: $A}]
+  - <<: *cs
+    id: csharp.redirect
+    message: Request input picks the redirect address
+    metadata: {rule: inj.redirect}
+    pattern-sinks:
+      - patterns: [{pattern-either: [{pattern: "Redirect($U)"}, {pattern: "Response.Redirect($U, ...)"}]}, {focus-metavariable: $U}, {pattern-not-inside: "if (Url.IsLocalUrl(...)) { ... }"}]
+  - id: csharp.deser
+    languages: [csharp]
+    severity: ERROR
+    message: This format can create any object while it is read
+    metadata: {rule: inj.deser, confidence: medium}
+    pattern-either: [{pattern: "new BinaryFormatter()"}, {pattern: "new NetDataContractSerializer(...)"}, {pattern: "new LosFormatter(...)"}, {pattern: "new SoapFormatter(...)"}]

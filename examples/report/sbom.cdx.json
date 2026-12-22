@@ -1,0 +1,34 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:da5688c3-412e-5661-b7e9-4250d8a98a5d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T13:16:27+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "opensecurityaudit",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "shop",
+      "bom-ref": "audited-project"
+    }
+  },
+  "components": [],
+  "vulnerabilities": [],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "audited-project"
+      ]
+    }
+  ]
+}

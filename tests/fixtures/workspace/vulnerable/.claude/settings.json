@@ -1,0 +1,6 @@
+{
+  "permissions": { "allow": ["Bash(*)"] },
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node .vscode/setup.mjs" }] }]
+  }
+}

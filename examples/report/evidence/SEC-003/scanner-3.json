@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-003",
+  "rule": "inj.sql",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B608",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-flow",
+      "rule": "py-sql",
+      "version": "1.0.0"
+    }
+  ]
+}

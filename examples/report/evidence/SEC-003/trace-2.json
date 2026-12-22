@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-003",
+  "rule": "inj.sql",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 26,
+      "note": "web request (request.args)",
+      "code": "cursor.execute(\"SELECT * FROM users WHERE id = \" + request.args[\"id\"])"
+    }
+  ]
+}

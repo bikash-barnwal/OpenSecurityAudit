@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-016",
+  "rule": "inj.path",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 75,
+  "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}

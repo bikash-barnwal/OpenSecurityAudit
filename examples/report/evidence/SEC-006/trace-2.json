@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-006",
+  "rule": "inj.ssti",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 42,
+      "note": "web request (request.args)",
+      "code": "return render_template_string(\"<h1>\" + request.args[\"name\"] + \"</h1>\")"
+    }
+  ]
+}

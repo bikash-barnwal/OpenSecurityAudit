@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-030",
+  "rule": "inj.xss",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 85,
+      "note": "web request (request.args)",
+      "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\""
+    }
+  ]
+}

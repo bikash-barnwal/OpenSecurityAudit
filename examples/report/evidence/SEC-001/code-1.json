@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-001",
+  "rule": "auth.jwt-unverified",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 95,
+  "code": "return jwt.decode(request.args[\"t\"], options={\"verify_signature\": False})",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}

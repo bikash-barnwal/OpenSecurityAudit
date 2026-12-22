@@ -1,0 +1,12 @@
+name: after
+on:
+  workflow_run:
+    workflows: [build]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5 # expect: ci.untrusted-artifact
+      - run: ./publish.sh

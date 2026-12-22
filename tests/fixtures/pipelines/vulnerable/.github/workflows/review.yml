@@ -1,0 +1,13 @@
+name: review
+on: pull_request_target
+permissions: write-all # expect: ci.wide-token
+jobs:
+  build:
+    runs-on: self-hosted # expect: ci.self-hosted
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }} # expect: ci.untrusted-checkout
+      - uses: example/deploy-action@main # expect: ci.unpinned-action
+      - run: echo "${{ github.event.pull_request.title }}" # expect: ci.injection
+      - run: echo '${{ toJSON(secrets) }}' > all.json # expect: ci.secret-dump

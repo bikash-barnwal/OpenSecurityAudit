@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "note": "SHA-256 over every file of the tool as installed from PyPI. 'any' means the package has no compiled parts.",
+  "engines": {
+    "bandit": {
+      "version": "1.9.4",
+      "sha256": {
+        "any": "6492844f20e0babdb80d2c9382e04606e770b98beac49e91bd34012d1f3e7947"
+      },
+      "files": 76
+    },
+    "semgrep": {
+      "version": "1.190.0",
+      "sha256": {
+        "linux-x86_64": "f8138539e220d86a5f7c6d7eddf06ba33eff0a557422ce49dc62b008f2932bd1"
+      },
+      "files": 191
+    },
+    "zizmor": {
+      "version": "1.33.1",
+      "sha256": {
+        "linux-x86_64": "9fb5d80166aaffc3e75b03151b3ea2cab09b34c2f16636dfac80842c1c43277d"
+      },
+      "files": 5
+    }
+  }
+}

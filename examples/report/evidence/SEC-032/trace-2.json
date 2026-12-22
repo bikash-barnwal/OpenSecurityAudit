@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-032",
+  "rule": "inj.regex",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 70,
+      "note": "web request (request.args)",
+      "code": "return str(re.search(request.args[\"pattern\"], \"some text\"))"
+    }
+  ]
+}

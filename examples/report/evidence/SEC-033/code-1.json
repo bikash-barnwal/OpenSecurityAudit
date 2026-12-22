@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-033",
+  "rule": "dep.no-lockfile",
+  "kind": "code",
+  "file": "package.json",
+  "line": 1,
+  "code": "{",
+  "file_digest": "sha256:4f75462d3231a5326fbef35182bfe4c06f4561c347acadbc5467375a0f54e0af"
+}

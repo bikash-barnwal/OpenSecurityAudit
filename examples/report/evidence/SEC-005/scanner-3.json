@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-005",
+  "rule": "inj.code",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B307",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-flow",
+      "rule": "py-code",
+      "version": "1.0.0"
+    }
+  ]
+}

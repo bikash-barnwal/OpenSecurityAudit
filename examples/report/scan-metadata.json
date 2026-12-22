@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "scan_id": "20261222131627-6766eeea",
+  "auditor_version": "1.0.0",
+  "started_at": "2026-12-22T13:16:27+00:00",
+  "finished_at": "2026-12-22T13:16:28+00:00",
+  "seconds": 1.3,
+  "target": "/tmp/shop",
+  "profile": "standard",
+  "revision": "",
+  "tree_digest": "2d256177f570ea59253262321b4a7f79239f3e835754d95f0c319bea8f702a19",
+  "tree_digest_after": "2d256177f570ea59253262321b4a7f79239f3e835754d95f0c319bea8f702a19",
+  "target_unchanged": true,
+  "ruleset_version": "1.0.0+b45469e5ea",
+  "ruleset_rules": 158,
+  "sandbox": {
+    "platform": "linux",
+    "layers": {
+      "limits": {
+        "RLIMIT_CORE": 0,
+        "RLIMIT_CPU": 1800,
+        "RLIMIT_FSIZE": 1073741824,
+        "RLIMIT_DATA": 6291456000,
+        "RLIMIT_NOFILE": 1024,
+        "RLIMIT_NPROC": 512
+      },
+      "namespaces": [
+        "user",
+        "network",
+        "mount",
+        "ipc",
+        "uts"
+      ],
+      "read_only_mount": "on",
+      "no_new_privileges": "on",
+      "landlock": "version 7",
+      "capabilities_dropped": "on",
+      "seccomp": "on"
+    },
+    "missing": {},
+    "proof": {
+      "network_blocked": true,
+      "target_read_only": true,
+      "secrets_hidden": true
+    },
+    "network_blocked": true,
+    "target_read_only": true,
+    "secrets_hidden": true,
+    "level": "enforced"
+  },
+  "tools": [
+    {
+      "name": "opengrep",
+      "version": "",
+      "state": "missing",
+      "sha256": "",
+      "note": "opengrep is not installed."
+    },
+    {
+      "name": "semgrep",
+      "version": "1.190.0",
+      "state": "ready",
+      "sha256": "f8138539e220d86a5f7c6d7eddf06ba33eff0a557422ce49dc62b008f2932bd1",
+      "note": "matches the shipped lock"
+    },
+    {
+      "name": "bandit",
+      "version": "1.9.4",
+      "state": "ready",
+      "sha256": "6492844f20e0babdb80d2c9382e04606e770b98beac49e91bd34012d1f3e7947",
+      "note": "matches the shipped lock"
+    },
+    {
+      "name": "zizmor",
+      "version": "1.33.1",
+      "state": "ready",
+      "sha256": "9fb5d80166aaffc3e75b03151b3ea2cab09b34c2f16636dfac80842c1c43277d",
+      "note": "matches the shipped lock"
+    }
+  ],
+  "advisories": {
+    "available": true,
+    "age_days": 0,
+    "stale": false,
+    "bundled": false,
+    "advisories": "37154",
+    "malicious_packages": "243463",
+    "exploited": "1861",
+    "epss": "0",
+    "built_at": "2026-12-22T12:19:09+00:00",
+    "newest_advisory": "2026-12-22",
+    "schema": "1",
+    "source": "github/advisory-database, ossf/malicious-packages, cisagov/kev-data"
+  },
+  "standards": {
+    "OWASP Top 10": "2025",
+    "OWASP API Security Top 10": "2023",
+    "OWASP Top 10 for LLM Applications": "2026",
+    "OWASP Top 10 for Agentic Applications": "2026 (published December 2025)",
+    "OWASP ASVS": "5.0.0",
+    "OWASP Top 10 CI/CD Security Risks": "1.0",
+    "CWE": "5.1",
+    "SARIF": "2.1.0",
+    "CycloneDX": "1.7",
+    "CVSS": "4.0"
+  },
+  "options": {
+    "categories": [],
+    "severity": "informational",
+    "history": false,
+    "hidden_by_filter": 0,
+    "left_out": 0,
+    "egress": "none during the code audit"
+  },
+  "failures": [],
+  "platform": "Linux 6.18 x86_64, Python 3.13.18",
+  "git_history": "skipped: ask for it with --include-git-history"
+}

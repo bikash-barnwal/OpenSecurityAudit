@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-014",
+  "rule": "crypto.tls-off",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "bandit",
+      "rule": "B501",
+      "version": "1.9.4"
+    },
+    {
+      "engine": "python-patterns",
+      "rule": "py-tls-off",
+      "version": "1.0.0"
+    }
+  ]
+}

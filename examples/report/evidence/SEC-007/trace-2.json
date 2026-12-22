@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-007",
+  "rule": "inj.deser",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 47,
+      "note": "web request (request.data)",
+      "code": "return str(pickle.loads(request.data))"
+    }
+  ]
+}

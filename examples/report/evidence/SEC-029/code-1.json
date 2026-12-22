@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-029",
+  "rule": "ci.remote-include",
+  "kind": "code",
+  "file": ".gitlab-ci.yml",
+  "line": 2,
+  "code": "- remote: https://ci.example.net/shared.yml",
+  "file_digest": "sha256:6ed35b004cc74dd64677531fb179d86328a4d2b1550253ba2269243d9052d9ca"
+}

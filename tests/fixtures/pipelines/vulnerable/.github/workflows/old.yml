@@ -1,0 +1,11 @@
+name: old
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_UNSECURE_COMMANDS: true # expect: ci.scanner
+    steps:
+      - run: make

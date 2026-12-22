@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-002",
+  "rule": "ci.untrusted-checkout",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "opensecurityaudit rules",
+      "rule": "ci.untrusted-checkout",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "zizmor",
+      "rule": "dangerous-triggers",
+      "version": "1.33.1"
+    }
+  ]
+}

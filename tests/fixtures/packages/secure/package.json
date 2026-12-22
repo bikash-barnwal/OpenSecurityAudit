@@ -1,0 +1,6 @@
+{
+  "name": "sample",
+  "private": true,
+  "scripts": { "postinstall": "husky" },
+  "dependencies": { "left-pad": "1.3.0" }
+}

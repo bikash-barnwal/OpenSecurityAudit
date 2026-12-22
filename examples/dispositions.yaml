@@ -1,0 +1,9 @@
+# Your decisions on earlier findings. Keep this file outside the audited project.
+# The fingerprint is in findings.json. A decision marks a finding and never removes it from the report.
+version: 1
+findings:
+  - fingerprint: 0123456789abcdef0123456789abcdef
+    status: false-positive        # false-positive, accepted-risk, not-applicable or confirmed
+    reason: The value comes from a fixed list two calls earlier.
+    owner: your name
+    expires: 2027-06-30           # after this day the finding counts again

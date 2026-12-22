@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-009",
+  "rule": "inj.ssrf",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 80,
+      "note": "web request (request.args)",
+      "code": "return requests.get(request.args[\"url\"]).text"
+    }
+  ]
+}

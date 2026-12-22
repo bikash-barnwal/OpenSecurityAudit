@@ -1,0 +1,13 @@
+{
+  "finding": "SEC-005",
+  "rule": "inj.code",
+  "kind": "trace",
+  "steps": [
+    {
+      "file": "api/app.py",
+      "line": 37,
+      "note": "web request (request.args)",
+      "code": "return str(eval(request.args[\"sum\"]))"
+    }
+  ]
+}

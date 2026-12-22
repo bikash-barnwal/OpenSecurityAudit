@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-022",
+  "rule": "auth.fast-hash",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 113,
+  "code": "digest = hashlib.md5(password.encode()).hexdigest()",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}

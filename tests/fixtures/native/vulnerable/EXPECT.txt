@@ -1,0 +1,3 @@
+AndroidManifest.xml mobile.debuggable
+AndroidManifest.xml mobile.cleartext
+AndroidManifest.xml mobile.exported

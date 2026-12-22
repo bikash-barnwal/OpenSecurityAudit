@@ -1,0 +1,416 @@
+[
+  {
+    "kind": "domain",
+    "name": "authentication",
+    "status": "CompletedWithFindings",
+    "explanation": "Password policy, multi-factor login and session behaviour at run time are not checked.",
+    "files": 0,
+    "rules": 15,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "authorization",
+    "status": "CompletedNoFindings",
+    "explanation": "Business rules can't be known from code. Object ownership needs a test with two accounts.",
+    "files": 0,
+    "rules": 4,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "injection",
+    "status": "CompletedWithFindings",
+    "explanation": "Reflection, generated code and calls into unknown packages are not followed.",
+    "files": 0,
+    "rules": 11,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "api",
+    "status": "CompletedWithFindings",
+    "explanation": "Rate limits and resource limits in gateways are not visible.",
+    "files": 0,
+    "rules": 7,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "client-side",
+    "status": "CompletedWithFindings",
+    "explanation": "Pages were not opened in a browser.",
+    "files": 0,
+    "rules": 11,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "proxy-cache",
+    "status": "CompletedNoFindings",
+    "explanation": "Only nginx files are read. Request smuggling and live cache behaviour are not tested.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "input-validation",
+    "status": "CompletedNoFindings",
+    "explanation": "Covered as part of injection. There is no separate check for missing schemas.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "secrets",
+    "status": "CompletedNoFindings",
+    "explanation": "Found values were not tried against any service.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "database",
+    "status": "CompletedNoFindings",
+    "explanation": "Only what migrations and settings show. The live database was not looked at.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "files",
+    "status": "CompletedWithFindings",
+    "explanation": "File type checks at run time are not tested.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "cryptography",
+    "status": "CompletedWithFindings",
+    "explanation": "Key handling and random quality at run time are not checked.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "supply-chain",
+    "status": "CompletedWithFindings",
+    "explanation": "Images and system packages are not scanned. Release signatures are not verified.",
+    "files": 0,
+    "rules": 11,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "malware-indicators",
+    "status": "CompletedNoFindings",
+    "explanation": "Signs only. No clean result can be promised for hostile code.",
+    "files": 0,
+    "rules": 9,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "infrastructure",
+    "status": "CompletedNoFindings",
+    "explanation": "Helm templates and Terraform modules are not expanded. The live cloud was not looked at.",
+    "files": 0,
+    "rules": 18,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "ci-cd",
+    "status": "CompletedWithFindings",
+    "explanation": "GitHub Actions and GitLab only. Organisation settings are not visible.",
+    "files": 0,
+    "rules": 9,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "business-logic",
+    "status": "CompletedNoFindings",
+    "explanation": "Leads only. Needs a person who knows the business rules.",
+    "files": 0,
+    "rules": 3,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "fail-open",
+    "status": "CompletedWithFindings",
+    "explanation": "Python and JavaScript only.",
+    "files": 0,
+    "rules": 2,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "ai-llm",
+    "status": "CompletedNoFindings",
+    "explanation": "Prompt injection was not tried against a live model.",
+    "files": 0,
+    "rules": 7,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "native-code",
+    "status": "NotRun",
+    "explanation": "No C, C++, Rust code.",
+    "files": 0,
+    "rules": 3,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "mobile-desktop",
+    "status": "CompletedNoFindings",
+    "explanation": "Manifest and Electron settings only. App packages are not opened.",
+    "files": 0,
+    "rules": 6,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "logging-privacy",
+    "status": "CompletedWithFindings",
+    "explanation": "Retention, access and alerting are not visible.",
+    "files": 0,
+    "rules": 2,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "suppression",
+    "status": "CompletedNoFindings",
+    "explanation": "",
+    "files": 0,
+    "rules": 2,
+    "version": ""
+  },
+  {
+    "kind": "domain",
+    "name": "workspace-autorun",
+    "status": "CompletedNoFindings",
+    "explanation": "Settings in a developer's own home folder are not visible.",
+    "files": 0,
+    "rules": 8,
+    "version": ""
+  },
+  {
+    "kind": "language",
+    "name": "TypeScript",
+    "status": "CompletedNoFindings",
+    "explanation": "Data flow across files, routes and access checks.",
+    "files": 3,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "language",
+    "name": "Python",
+    "status": "CompletedWithFindings",
+    "explanation": "Data flow across files, routes and access checks.",
+    "files": 1,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "read the files",
+    "status": "CompletedNoFindings",
+    "explanation": "This step finished.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "package files",
+    "status": "CompletedNoFindings",
+    "explanation": "This step finished.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "declared packages",
+    "status": "CompletedNoFindings",
+    "explanation": "This step finished.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "inventory",
+    "status": "CompletedNoFindings",
+    "explanation": "This step finished.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "suppressions",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "Python data flow",
+    "status": "CompletedWithFindings",
+    "explanation": "25 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "JavaScript data flow",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "access rules",
+    "status": "CompletedWithFindings",
+    "explanation": "2 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "code patterns",
+    "status": "CompletedWithFindings",
+    "explanation": "8 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "templates",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "cloud and container files",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "pipelines",
+    "status": "CompletedWithFindings",
+    "explanation": "8 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "workspace files",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "malware signs",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "data and AI services",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "secrets",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "package hygiene",
+    "status": "CompletedWithFindings",
+    "explanation": "1 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "known flaws in packages",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "adapter",
+    "name": "semgrep",
+    "status": "SkippedByPolicy",
+    "explanation": "No Go, Java, PHP, Ruby or C# files.",
+    "files": 0,
+    "rules": 0,
+    "version": "1.190.0"
+  },
+  {
+    "kind": "adapter",
+    "name": "bandit",
+    "status": "CompletedWithFindings",
+    "explanation": "Used as a second opinion.",
+    "files": 1,
+    "rules": 0,
+    "version": "1.9.4"
+  },
+  {
+    "kind": "adapter",
+    "name": "zizmor",
+    "status": "CompletedWithFindings",
+    "explanation": "Offline checks only.",
+    "files": 3,
+    "rules": 0,
+    "version": "1.33.1"
+  }
+]

@@ -1,0 +1,12 @@
+package.json dep.install-script
+package.json dep.vcs-source
+package.json dep.unpinned
+package.json dep.lookalike
+package-lock.json dep.known-flaw
+package-lock.json dep.malicious
+package-lock.json dep.lock-host
+package-lock.json dep.lock-hash
+api/requirements.txt dep.confusion
+api/requirements.txt dep.unpinned
+crate/Cargo.toml dep.no-lockfile
+java/pom.xml dep.known-exploited

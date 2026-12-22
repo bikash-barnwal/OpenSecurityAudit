@@ -1,0 +1,17 @@
+{
+  "finding": "SEC-013",
+  "rule": "ci.secret-dump",
+  "kind": "scanner",
+  "sources": [
+    {
+      "engine": "opensecurityaudit rules",
+      "rule": "ci.secret-dump",
+      "version": "1.0.0"
+    },
+    {
+      "engine": "zizmor",
+      "rule": "overprovisioned-secrets",
+      "version": "1.33.1"
+    }
+  ]
+}

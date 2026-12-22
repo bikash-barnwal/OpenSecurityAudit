@@ -1,0 +1,9 @@
+{
+  "finding": "SEC-040",
+  "rule": "log.secret",
+  "kind": "code",
+  "file": "api/app.py",
+  "line": 114,
+  "code": "logging.info(\"new password %s\", password)",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+}
