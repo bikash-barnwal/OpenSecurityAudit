@@ -1,3 +1,8 @@
+---
+import { planned } from "../data/commands";
+import Command from "./Command.astro";
+---
+
 <section class="band" id="package">
   <div class="split">
     <div>
@@ -17,15 +22,11 @@
       </dl>
     </div>
     <div class="terminal">
-      <p>Planned commands</p>
-      <pre translate="no" tabindex="0" aria-label="Planned commands"><code>{`# open the interface
-npx opensecurityaudit
-
-# scan this folder
-npx opensecurityaudit scan .
-
-# stop a build on serious findings
-npx opensecurityaudit scan . --fail-on high`}</code></pre>
+      <p>Coming with the npm package</p>
+      <ul>
+        {planned.map((command) => <Command {...command} copyable={false} />)}
+      </ul>
+      <p class="note">Don’t run these yet. The package isn’t ours on npm until we publish it.</p>
     </div>
   </div>
 </section>
@@ -35,7 +36,8 @@ npx opensecurityaudit scan . --fail-on high`}</code></pre>
   dl { margin-top: 1.75rem; }
   dt { margin-top: 1.1rem; font-weight: 680; }
   .terminal { padding: 1.5rem; border-radius: var(--round-large); background: var(--solid); box-shadow: var(--shadow); }
-  .terminal p { padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); font-weight: 620; }
-  pre { overflow-x: auto; padding-top: 1rem; font-size: 0.95rem; line-height: 1.8; }
+  .terminal > p:first-child { padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); font-weight: 620; }
+  ul { display: grid; gap: 1.15rem; padding-block: 1.15rem; }
+  .note { color: var(--ink-soft); font-size: 0.95rem; }
   @media (max-width: 58rem) { .split { grid-template-columns: minmax(0, 1fr); } }
 </style>

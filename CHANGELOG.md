@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The README explains why the tool can be trusted, how good it is and how it works.
+- The website has the install and scan commands with copy buttons.
+
 ## 1.1.0
 
 - Added the Apache License 2.0, notices for third-party data, and a security contact.

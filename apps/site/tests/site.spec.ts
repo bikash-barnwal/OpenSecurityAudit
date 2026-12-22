@@ -44,3 +44,26 @@ test("links lead somewhere", async ({ page }) => {
     else expect((await page.request.get(target)).ok(), target).toBe(true);
   }
 });
+
+test("each copy button copies its command", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const rows = page.locator("[data-command]").filter({ has: page.getByRole("button") });
+  await expect(rows).toHaveCount(5);
+  for (const row of await rows.all()) {
+    await row.getByRole("button").click();
+    await expect(row.getByRole("status")).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await row.locator("code").innerText());
+  }
+});
+
+test("a refused copy marks the text instead", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("refused")) } });
+  });
+  await page.goto("/");
+  const row = page.locator("[data-command]").first();
+  await row.getByRole("button").click();
+  await expect(row.getByRole("status")).toHaveText("Press Ctrl+C");
+  expect(await page.evaluate(() => getSelection()?.toString().trim())).toBe(await row.locator("code").innerText());
+});

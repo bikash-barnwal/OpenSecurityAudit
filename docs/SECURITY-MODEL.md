@@ -37,7 +37,7 @@ The tool can't check that the named person really agreed. That stays your respon
 
 - A flaw in the Linux kernel could break the sandbox. For code that you believe is hostile, use a throwaway machine as well.
 - macOS uses `sandbox-exec`, which blocks the network and writes but not reading your home folder. It was never run there.
-- Windows works only through WSL 2. That wasn't tested either.
+- Windows works only through WSL 2. All tests pass there on Ubuntu, but other distributions weren't tried.
 - `--allow-weak-sandbox` removes the promise.
 - Reports hold file names, code lines and weaknesses. Treat them as confidential.
 - The data folder (`~/.local/share/opensecurityaudit`) holds earlier results and the key for secret fingerprints.

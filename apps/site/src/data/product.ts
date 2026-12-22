@@ -4,6 +4,7 @@ export const product = {
   description:
     "Scans your code for security flaws on your own machine. The code is never uploaded, changed or run.",
   owner: "Bikash Prasad Barnwal",
+  repository: "https://github.com/bikash-barnwal/OpenSecurityAudit",
   email: "bikashprasadbarnwal@gmail.com",
 } as const;
 
@@ -11,6 +12,7 @@ export const accessLink = `mailto:${product.email}?subject=${encodeURIComponent(
 
 export const sections = [
   { id: "how", label: "How it works" },
+  { id: "start", label: "Start" },
   { id: "package", label: "npm package" },
   { id: "checks", label: "Checks" },
   { id: "results", label: "Results" },

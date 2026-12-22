@@ -1,0 +1,37 @@
+---
+interface Props {
+  task: string;
+  line: string;
+  copyable?: boolean;
+}
+const { task, line, copyable = true } = Astro.props;
+---
+
+<li data-command>
+  <p>{task}<span role="status"></span></p>
+  <div class="row">
+    <code translate="no">{line}</code>
+    {copyable && (
+      <button type="button" data-copy hidden aria-label={`Copy command: ${task}`} title="Copy">
+        <svg class="copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="3" /><path d="M15.5 5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" /></svg>
+        <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </button>
+    )}
+  </div>
+</li>
+
+<style>
+  p { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.98rem; font-weight: 620; }
+  p span { color: var(--sure); }
+  .row { display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border: 1px solid var(--line); border-radius: var(--round); }
+  code { flex: 1; padding-block: 0.5rem; line-height: 1.55; overflow-wrap: anywhere; }
+  button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 0.75rem; background: none; color: var(--action); cursor: pointer; touch-action: manipulation; }
+  button[hidden], .check, [data-state="done"] .copy { display: none; }
+  [data-state="done"] .check { display: block; }
+  button:hover { background: var(--line); }
+  svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+
+<script>
+  import "../lib/copy";
+</script>

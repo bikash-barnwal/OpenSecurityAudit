@@ -73,4 +73,4 @@ PHP, Go, Ruby and C# have no labelled test here. They were run on DVWA, govwa an
 
 ## Not tested
 
-macOS, Windows with WSL 2, Docker, ARM computers, Opengrep, repositories above 40,000 files, and live tests against anything but a small local app.
+macOS, WSL 2 with anything but Ubuntu, Docker, ARM computers, Opengrep, repositories above 40,000 files, and live tests against anything but a small local app.

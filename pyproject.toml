@@ -31,6 +31,11 @@ test = ["pytest>=8", "markdown-it-py>=3"]
 [project.scripts]
 opensecurityaudit = "opensecurityaudit.cli:main"
 
+[project.urls]
+Homepage = "https://opensecurityaudit.vercel.app"
+Repository = "https://github.com/bikash-barnwal/OpenSecurityAudit"
+Changelog = "https://github.com/bikash-barnwal/OpenSecurityAudit/blob/main/CHANGELOG.md"
+
 [tool.hatch.version]
 path = "src/opensecurityaudit/__init__.py"
 
