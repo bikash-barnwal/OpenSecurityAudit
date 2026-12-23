@@ -6,8 +6,10 @@ import ast
 import math
 import re
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 
+from ..core.prefilter import possible
 from .models import Category, Finding, Severity, Verdict
 
 # Vendor formats are specific enough that a match is a real key shape.
@@ -35,7 +37,7 @@ LOCAL_HOST = re.compile(r"^(localhost|127\.|0\.0\.0\.0|\[?::1|[\w-]+$)", re.I)  
 DEMO_VALUE = re.compile(r"^(demo|test|admin|user|passw(or|0r)d|secret|welcome|change-?me)[\w-]*[!@#$]*$", re.I)
 SIGNING = re.compile(r"^(secret|.*(jwt|session|cookie|app|token|signing)[_-]?secret.*|secret[_-]?key)$", re.I)
 WORDY = re.compile(r"^[A-Za-z]+([ _.-][A-Za-z]+)*$")
-CODE_LIKE = re.compile(r"^[\^~<>=v]{0,2}\d+(\.[\dx*]+)+([-+][\w.]+)?$|^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+(\(.*)?$|^/|^https?://|^\w+://")
+CODE_LIKE = re.compile(r"^(?:workspace|catalog|npm|file|link|portal|patch|git\+\w+|github):|^[\^~<>=v]{0,2}\d+(\.[\dx*]+)+([-+][\w.]+)?$|^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+(\(.*)?$|^/|^https?://|^\w+://")
 TRANSLATIONS = re.compile(r"(^|/)(i18n|l10n|locales?|lang|languages?|translations?|messages)(/|\.)", re.I)
 SKIP_NAMES = ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock", "Cargo.lock", "go.sum")
 CODE_SUFFIXES = {".js", ".ts", ".tsx", ".jsx", ".mjs", ".cjs", ".vue", ".java", ".go", ".rb", ".php", ".cs", ".kt", ".scala", ".sh"}
@@ -104,6 +106,10 @@ def redact(text: str) -> str:
     return text
 
 
+def _all(pattern: re.Pattern[str], text: str, folded: str) -> Iterator[re.Match[str]]:
+    return pattern.finditer(text) if possible(pattern.pattern, pattern.flags, text, folded) else iter(())
+
+
 def _scan_text(rel: str, text: str, path: Path) -> list[Finding]:
     text = short_lines(text)
     found: list[Finding] = []
@@ -122,8 +128,9 @@ def _scan_text(rel: str, text: str, path: Path) -> list[Finding]:
             fix="Revoke it now, issue a new one, and load it from the environment or a secret manager.", engine="secrets",
         ))
 
+    folded = text.casefold()
     for kind, pattern in FORMATS:
-        for m in pattern.finditer(text):
+        for m in _all(pattern, text, folded):
             if not PLACEHOLDER.search(m.group(1)):
                 add(kind, m.start(), m.group(1), f"The text matches the exact format of a {kind}.", Severity.CRITICAL)
                 if kind == "Private key":
@@ -131,7 +138,7 @@ def _scan_text(rel: str, text: str, path: Path) -> list[Finding]:
     name = path.name.lower()
     sample = bool(re.search(r"\.(example|sample|template|dist)$|^(example|sample)", name))
     prose = _prose_lines(text) if path.suffix == ".py" else set()
-    for m in URL_LOGIN.finditer(text):
+    for m in _all(URL_LOGIN, text, folded):
         if PLACEHOLDER.search(m.group(0)) or m.group(1).lower() in ("password", "pass") or "[" in m.group(0) or text.count("\n", 0, m.start()) + 1 in prose:
             continue
         if sample or LOCAL_HOST.match(m.group(2)):
@@ -140,12 +147,12 @@ def _scan_text(rel: str, text: str, path: Path) -> list[Finding]:
             add("database password", m.start(), m.group(1), "A database address contains its password.", Severity.HIGH)
     is_env = name.startswith(".env") and not sample
     if is_env or path.suffix.lower() in (".yml", ".yaml"):
-        for m in ENV_LINE.finditer(text):
+        for m in _all(ENV_LINE, text, folded):
             if is_real_secret(m.group(2), named=True):
                 add("Secret", m.start(1), m.group(2), f"'{m.group(1)}' has a value in a committed settings file.", Severity.HIGH)
     if path.suffix.lower() in CODE_SUFFIXES | CONFIG_SUFFIXES and path.suffix != ".py" and not VENDORED.search(rel) and not TRANSLATIONS.search(rel):
         strict = path.suffix.lower() in CODE_SUFFIXES
-        for m in NAMED.finditer(text):
+        for m in _all(NAMED, text, folded):
             value = m.group(2)
             line_start = text.rfind("\n", 0, m.start()) + 1
             if not value.isascii() or text[line_start : m.start()].lstrip().startswith(("#", "//")):

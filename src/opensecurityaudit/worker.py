@@ -8,6 +8,7 @@ import signal
 import sys
 import time
 from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ from .core.models import Confidence, CoverageRow, CoverageStatus, Raw
 from .core.text import clean, line, sha
 from .discover import githist, suppress, tech, walk
 from .engines import python as py_engine
+from .engines.js import routers
 from .engines.js.flow import Flow
 from .engines.js.parse import SUFFIXES as JS_FILES
 from .engines.js.parse import Project as JsProject
@@ -96,6 +98,7 @@ def scan(root: Path, scratch: Path, options: dict) -> dict:
     ctx = Context(repo, tech.Inventory())
     parts, gaps = stages.run("package files", lambda: manifests.components(repo), ([], []))
     ctx.gaps += gaps
+    others = Outside(ctx, {} if fast else options, scratch, stages.step_s)
     ctx.packages = stages.run("declared packages", lambda: tech.declared(repo), set()) | {p.name for p in parts if p.direct}
     ctx.inventory = stages.run("inventory", lambda: tech.inventory(repo, parts, ctx.packages), tech.Inventory())
     suppressions = stages.run("suppressions", lambda: suppress.inventory(repo), [])
@@ -112,7 +115,7 @@ def scan(root: Path, scratch: Path, options: dict) -> dict:
     secrets = stages.run("secrets", lambda: credentials.scan(ctx, key), [])
     history = _history(root, stages, options, {r.key for r in secrets}, key)
     found += secrets + history[0] + _packages(ctx, parts, stages, options)
-    adapters = _adapters(ctx, stages, options, scratch, found, fast)
+    adapters = others.collect(found)
     found += _suppressed(suppressions)
     _attach_routes(ctx, found)
     touched = {r.file for r in found} | {s.file for r in found for s in r.trace}
@@ -157,8 +160,14 @@ def _javascript(ctx: Context, stages: Stages, found: list[Raw], dropped: list[Ra
 
     answer = stages.run("JavaScript data flow", work, None)
     if answer:
-        project, good, ruled_out, routes, bodies = answer
+        project, good, ruled_out, routes, bodies, unread = answer
         stages.result(good)
+        if project.failed:
+            stages.rows[-1].status = CoverageStatus.PARTIAL
+            stages.rows[-1].explanation += f" {len(project.failed)} functions or files weren't followed. See the gaps."
+        if unread:
+            stages.note("JavaScript routes", CoverageStatus.PARTIAL, routers.unread_note(unread, len(routes)))
+            ctx.gaps.append(f"JavaScript routes: {routers.unread_note(unread, len(routes))}")
         found += good
         dropped += ruled_out
         ctx.routes += routes
@@ -181,20 +190,29 @@ def _packages(ctx: Context, parts: list, stages: Stages, options: dict) -> list[
     return out + stages.run("known flaws in packages", lambda: flaws.scan(ctx, parts, Advisories(Path(options["db"]))), [])
 
 
-def _adapters(ctx: Context, stages: Stages, options: dict, scratch: Path, found: list[Raw], fast: bool) -> list[CoverageRow]:
-    rows = []
-    for name, work in (("flow", outside.flow), ("bandit", outside.bandit), ("zizmor", outside.zizmor)):
-        engine = options.get("engines", {}).get(name)
-        if not engine or fast:
-            continue
-        result = stages.run(engine["name"], lambda work=work, engine=engine: work(ctx, scratch, stages.step_s, engine["binary"]), None, stages.step_s + 20)
-        stages.rows.pop()
-        if result is None:
-            rows.append(CoverageRow(kind="adapter", name=engine["name"], status=CoverageStatus.FAILED, explanation="The adapter itself failed.", version=engine["version"]))
-            continue
-        found += result.found
-        rows.append(CoverageRow(kind="adapter", name=engine["name"], status=result.status, explanation=result.note, files=result.files, version=engine["version"]))
-    return rows
+class Outside:
+    """The outside scanners. They are separate programs, so they work at the same time as this audit's own checks."""
+
+    def __init__(self, ctx: Context, options: dict, scratch: Path, seconds: float) -> None:
+        self.pool = ThreadPoolExecutor(3)
+        self.jobs: list[tuple[dict, Future]] = []
+        for name, work in (("flow", outside.flow), ("bandit", outside.bandit), ("zizmor", outside.zizmor)):
+            engine = options.get("engines", {}).get(name)
+            if engine:
+                self.jobs.append((engine, self.pool.submit(work, ctx, scratch, seconds, engine["binary"])))
+
+    def collect(self, found: list[Raw]) -> list[CoverageRow]:
+        rows = []
+        for engine, job in self.jobs:
+            try:
+                result = job.result()
+            except Exception as exc:  # one broken adapter must not end the scan, and must be reported
+                rows.append(CoverageRow(kind="adapter", name=engine["name"], status=CoverageStatus.FAILED, explanation=f"The adapter itself failed: {type(exc).__name__} ({_where(exc)}).", version=engine["version"]))
+                continue
+            found += result.found
+            rows.append(CoverageRow(kind="adapter", name=engine["name"], status=result.status, explanation=result.note, files=result.files, version=engine["version"]))
+        self.pool.shutdown()
+        return rows
 
 
 def _suppressed(rows: list) -> list[Raw]:

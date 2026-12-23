@@ -26,7 +26,7 @@ BANDIT = {  # checks that add something to the built-in Python engine
     "B320": "inj.xxe", "B324": "", "B413": "", "B501": "crypto.tls-off", "B502": "proxy.weak-tls", "B505": "crypto.short-key", "B506": "inj.deser", "B507": "crypto.tls-off", "B602": "inj.cmd", "B605": "inj.cmd", "B608": "inj.sql", "B614": "ai.unsafe-model-load", "B701": "client.raw-html", "B702": "client.raw-html", "B703": "client.raw-html",
 }
 ALONE = {"B202", "B304", "B305", "B501", "B502", "B505", "B507", "B614"}  # reported without a second engine agreeing
-ZIZMOR = {"template-injection": "ci.injection", "dangerous-triggers": "ci.untrusted-checkout", "unpinned-uses": "ci.unpinned-action", "excessive-permissions": "ci.wide-token", "overprovisioned-secrets": "ci.secret-dump", "self-hosted-runner": "ci.self-hosted", "artipacked": "ci.scanner", "cache-poisoning": "ci.scanner", "github-env": "ci.scanner", "insecure-commands": "ci.scanner",
+ZIZMOR = {"template-injection": "ci.injection", "dangerous-triggers": "ci.risky-trigger", "unpinned-uses": "ci.unpinned-action", "excessive-permissions": "ci.wide-token", "overprovisioned-secrets": "ci.secret-dump", "self-hosted-runner": "ci.self-hosted", "artipacked": "ci.scanner", "cache-poisoning": "ci.scanner", "github-env": "ci.scanner", "insecure-commands": "ci.scanner",
           "bot-conditions": "ci.scanner", "unsound-contains": "ci.scanner", "impostor-commit": "ci.scanner", "known-vulnerable-actions": "ci.scanner", "secrets-inherit": "ci.scanner", "hardcoded-container-credentials": "infra.secret-literal", "unredacted-secrets": "ci.secret-dump", "use-trusted-publishing": "", "ref-confusion": "ci.scanner", "ref-version-mismatch": "", "archived-uses": "ci.scanner", "obfuscation": "ci.scanner"}
 
 
@@ -162,8 +162,10 @@ def zizmor(ctx: Context, scratch: Path, seconds: float, binary: str = "zizmor") 
         if item["ident"] == "unpinned-uses" and re.search(r"uses:\s*['\"]?(actions|github)/", file.lines[line - 1]):
             continue  # GitHub's own actions: listed by the built-in check as a lesser matter
         level = item["determinations"]["severity"].lower()
+        inside = re.findall(r"\$\{\{\s*(.*?)\s*\}\}", file.lines[line - 1]) if rule == "ci.injection" else []
+        own_branch = bool(inside) and all(re.fullmatch(r"github\.(event\.pull_request\.base\.ref|base_ref)", x) for x in inside)
         found.append(Raw(
-            rule=rule, file=file.path, line=line, code=file.lines[line - 1].strip()[:240], what=safe(f"{item['desc']}: {place['symbolic']['annotation']}", 300), severity=None if rule != "ci.scanner" else {"high": Severity.HIGH, "medium": Severity.MEDIUM}.get(level, Severity.LOW),
+            rule=rule, file=file.path, line=line, code=file.lines[line - 1].strip()[:240], what=safe(f"{item['desc']}: {place['symbolic']['annotation']}", 300) + (". The value names a branch of this repository, so only someone who can create branches here controls it." if own_branch else ""), severity=Severity.LOW if own_branch else None if rule != "ci.scanner" else {"high": Severity.HIGH, "medium": Severity.MEDIUM}.get(level, Severity.LOW),
             confidence=Confidence(item["determinations"]["confidence"].lower()) if item["determinations"]["confidence"].lower() in ("low", "medium", "high") else Confidence.LOW, validation=Validation.POTENTIAL, engine="zizmor", engine_rule=item["ident"], key=item["ident"] if rule == "ci.scanner" else "",
             extra={"second_opinion": True} if item["ident"] == "excessive-permissions" else {},
         ))

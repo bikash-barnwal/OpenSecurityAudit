@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from ..core.models import Confidence, Inventory, Raw, Route, Validation
+from ..core.prefilter import possible
 from ..discover.walk import File, Repo
 
 
@@ -48,10 +49,11 @@ def line_at(text: str, position: int) -> int:
 
 
 def search(file: File, pattern: str, flags: int = 0):
-    """Matches with their line numbers. Long lines are cut, so that no pattern can run for minutes."""
-    rx = re.compile(pattern, flags)
-    text = "\n".join(row[:3000] for row in file.lines) if any(len(row) > 3000 for row in file.lines) else file.text or ""
-    for m in rx.finditer(text):
+    """Matches with their line numbers."""
+    text = file.searchable
+    if not possible(pattern, flags, text, file.folded):
+        return
+    for m in re.compile(pattern, flags).finditer(text):
         yield line_at(text, m.start()), m
 
 

@@ -48,8 +48,8 @@ def _join_neighbours(groups: dict[tuple, list[Raw]]) -> None:
                 groups[other] += groups.pop(key)
                 break
         else:
-            if key[0] == "ci.untrusted-checkout":  # zizmor points at the trigger, the built-in check at the checkout
-                own = next((k for k in groups if k != key and k[:2] == key[:2] and any(r.engine != "zizmor" for r in groups[k])), None)
+            if key[0] == "ci.risky-trigger":  # zizmor points at the trigger, the built-in check at the checkout, which is worse
+                own = next((k for k in groups if k[0] == "ci.untrusted-checkout" and k[1] == key[1] and any(r.engine != "zizmor" for r in groups[k])), None)
                 if own:
                     groups[own] += groups.pop(key)
 

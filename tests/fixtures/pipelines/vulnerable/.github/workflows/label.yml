@@ -1,0 +1,11 @@
+name: label
+on: pull_request_target # expect: ci.risky-trigger
+permissions:
+  contents: read
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./tools/label.sh
+        env:
+          KEY: ${{ secrets.LABEL_KEY }}

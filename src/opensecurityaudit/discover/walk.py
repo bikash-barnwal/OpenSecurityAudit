@@ -41,6 +41,9 @@ class File:
     copied: bool = False  # vendored, built or minified: not this project's own source
     test: bool = False
     sample: bool = False
+    _rows: list[str] | None = field(default=None, repr=False, compare=False)
+    _short: str | None = field(default=None, repr=False, compare=False)
+    _folded: str | None = field(default=None, repr=False, compare=False)
 
     @property
     def name(self) -> str:
@@ -52,7 +55,24 @@ class File:
 
     @property
     def lines(self) -> list[str]:
-        return (self.text or "").split("\n")
+        if self._rows is None:
+            self._rows = (self.text or "").split("\n")
+        return self._rows
+
+    @property
+    def searchable(self) -> str:
+        """The text with very long lines cut, so that no pattern can run for minutes on one hostile line."""
+        if self._short is None:
+            text = self.text or ""
+            self._short = "\n".join(row[:3000] for row in self.lines) if len(text) > 3000 and any(len(row) > 3000 for row in self.lines) else text
+        return self._short
+
+    @property
+    def folded(self) -> str:
+        """Without upper case, for a quick look whether a word is there at all."""
+        if self._folded is None:
+            self._folded = self.searchable.casefold()
+        return self._folded
 
 
 @dataclass(slots=True)

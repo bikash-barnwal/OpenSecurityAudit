@@ -35,6 +35,22 @@ def read_guards(flow, node: Node | None, truth: bool, env: Env) -> list[Guard]:
     return []
 
 
+def read_assertion(flow, statement: Node, env: Env) -> list[Guard]:
+    """`await assertAllowedHost(url);` on its own line: it throws, or the value is fine. Its body has to show that it looks at the address."""
+    node = statement.named_children[0] if statement.named_children else None
+    if node is not None and node.type == "await_expression" and node.named_children:
+        node = node.named_children[0]
+    if node is None or node.type != "call_expression":
+        return []
+    callee, args = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+    if callee is None or args is None or not re.match(r"^(assert|ensure|require|validate|check|verify|guard|reject)[A-Z_]", flow.module.text(callee).rpartition(".")[2]):
+        return []
+    names = [flow.module.text(a) for a in args.named_children if a.type in ("identifier", "member_expression")]
+    bodies = [f.module.text(f.node) for f in flow.ev(callee, env).funcs]
+    proven = any(re.search(r"\bthrow\b", b) and re.search(r"hostname|\blookup\b|\bresolve[46]?\(|private|loopback|169\.254|allow_?(?:list|ed)|\begress", b, re.I) for b in bodies)
+    return [g for n in names for g in _named(flow, n, ADDRESS, env)] if proven else []
+
+
 def _binary(flow, node: Node, truth: bool, env: Env) -> list[Guard]:
     m = flow.module
     op = m.text(node.child_by_field_name("operator"))

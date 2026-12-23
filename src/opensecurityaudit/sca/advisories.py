@@ -16,19 +16,35 @@ from .versions import affected, key
 
 ECOSYSTEMS = {"pypi": "PyPI", "npm": "npm", "go": "Go", "crates.io": "crates.io", "rubygems": "RubyGems", "packagist": "Packagist", "maven": "Maven", "nuget": "NuGet"}
 STALE_DAYS = 7
+CODES = {name: number for number, name in enumerate(ECOSYSTEMS.values(), 1)}  # never renumber: the files on people's machines use these
+# Rows live inside their own index (WITHOUT ROWID), and names that repeat are numbers. That makes the file 40% smaller.
 SCHEMA = """
-CREATE TABLE meta(name TEXT PRIMARY KEY, value TEXT);
-CREATE TABLE advisory(id TEXT PRIMARY KEY, cve TEXT, summary TEXT, severity TEXT, vector TEXT, cwe TEXT, published TEXT, modified TEXT);
-CREATE TABLE package(ecosystem TEXT, name TEXT, advisory TEXT, ranges TEXT, exact TEXT);
-CREATE TABLE malicious(ecosystem TEXT, name TEXT, id TEXT, ranges TEXT, exact TEXT);
-CREATE TABLE exploited(cve TEXT PRIMARY KEY, added TEXT, name TEXT);
-CREATE TABLE epss(cve TEXT PRIMARY KEY, score REAL, day TEXT);
+CREATE TABLE meta(name TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID;
+CREATE TABLE advisory(num INTEGER PRIMARY KEY, id TEXT, cve TEXT, summary TEXT, severity TEXT, vector TEXT, cwe TEXT, published TEXT);
+CREATE TABLE package(ecosystem INT, name TEXT, advisory INT, ranges TEXT, exact TEXT, PRIMARY KEY(ecosystem, name, advisory, ranges, exact)) WITHOUT ROWID;
+CREATE TABLE malicious(ecosystem INT, name TEXT, id, ranges TEXT, exact TEXT, PRIMARY KEY(ecosystem, name, id, ranges, exact)) WITHOUT ROWID;
+CREATE TABLE exploited(cve TEXT PRIMARY KEY, added TEXT, name TEXT) WITHOUT ROWID;
+CREATE TABLE epss(cve TEXT PRIMARY KEY, score REAL, day TEXT) WITHOUT ROWID;
 """
-INDEXES = "CREATE INDEX package_name ON package(ecosystem, name); CREATE INDEX malicious_name ON malicious(ecosystem, name);"
 
 
 class DatabaseMissing(RuntimeError):
     pass
+
+
+def short_id(given: str) -> int | str:
+    """MAL-2025-192884 as the number 2025192884, if the text can be written again from it."""
+    _, _, rest = given.partition("MAL-")
+    year, _, number = rest.partition("-")
+    if len(year) == 4 and rest.replace("-", "", 1).isascii() and year.isdigit() and number.isdigit():
+        packed = int(year) * 10_000_000 + int(number)
+        if long_id(packed) == given:
+            return packed
+    return given
+
+
+def long_id(stored: int | str) -> str:
+    return stored if isinstance(stored, str) else f"MAL-{stored // 10_000_000}-{stored % 10_000_000}"
 
 
 def plain_name(ecosystem: str, name: str) -> str:
@@ -65,7 +81,7 @@ def parse(raw: bytes) -> dict | None:
     vectors = {s["type"]: s["score"] for s in data.get("severity", []) if "score" in s}
     return {
         "id": data["id"], "cve": next((a for a in data.get("aliases", []) if a.startswith("CVE-")), ""), "summary": (data.get("summary") or data.get("details", ""))[:300], "severity": str(special.get("severity", "")).lower(),
-        "vector": vectors.get("CVSS_V4") or vectors.get("CVSS_V3", ""), "cwe": (special.get("cwe_ids") or [""])[0], "published": data.get("published", "")[:10], "modified": data.get("modified", "")[:10], "packages": packages,
+        "vector": vectors.get("CVSS_V4") or vectors.get("CVSS_V3", ""), "cwe": (special.get("cwe_ids") or [""])[0], "published": data.get("published", "")[:10], "packages": packages,
     }
 
 
@@ -86,14 +102,15 @@ def build(target: Path, advisories: Path | None, malicious: Path | None = None, 
         for a in pool.map(_parse, _files(advisories), chunksize=400) if advisories else ():
             if not a or not a["packages"]:
                 continue
-            db.execute("INSERT OR REPLACE INTO advisory VALUES (?,?,?,?,?,?,?,?)", [a[k] for k in ("id", "cve", "summary", "severity", "vector", "cwe", "published", "modified")])
-            db.executemany("INSERT INTO package VALUES (?,?,?,?,?)", [(e, n, a["id"], json.dumps(r, separators=(",", ":")), json.dumps(v) if v else "") for e, n, r, v in a["packages"]])
-            counts["advisories"] += 1
+            number = counts["advisories"] + 1
+            db.execute("INSERT INTO advisory VALUES (?,?,?,?,?,?,?,?)", [number, *(a[k] for k in ("id", "cve", "summary", "severity", "vector", "cwe", "published"))])
+            db.executemany("INSERT OR IGNORE INTO package VALUES (?,?,?,?,?)", [(CODES[e], n, number, json.dumps(r, separators=(",", ":")), json.dumps(v) if v else "") for e, n, r, v in a["packages"]])
+            counts["advisories"] = number
             newest = max(newest, a["published"])
         for a in pool.map(_parse, _files(malicious), chunksize=1000) if malicious else ():
             for e, n, r, v in (a or {"packages": []})["packages"]:
                 whole = any(ev.get("introduced") == "0" for rng in r for ev in rng) and not any("fixed" in ev or "last_affected" in ev for rng in r for ev in rng)
-                db.execute("INSERT INTO malicious VALUES (?,?,?,?,?)", (e, n, a["id"], "" if whole else json.dumps(r, separators=(",", ":")), "" if whole else json.dumps(v)))
+                db.execute("INSERT OR IGNORE INTO malicious VALUES (?,?,?,?,?)", (CODES[e], n, short_id(a["id"]), "" if whole else json.dumps(r, separators=(",", ":")), "" if whole else json.dumps(v)))
                 counts["malicious_packages"] += 1
     for given, name in ((advisories, "advisories"), (malicious, "malicious_packages")):
         if given and not counts[name]:
@@ -106,9 +123,8 @@ def build(target: Path, advisories: Path | None, malicious: Path | None = None, 
         counts["exploited"] = len(rows)
     if epss:
         counts["epss"] = _load_epss(db, epss)
-    meta = {**{k: str(v) for k, v in counts.items()}, "built_at": datetime.now(UTC).isoformat(timespec="seconds"), "newest_advisory": newest, "schema": "1", **(notes or {})}
+    meta = {**{k: str(v) for k, v in counts.items()}, "built_at": datetime.now(UTC).isoformat(timespec="seconds"), "newest_advisory": newest, "schema": "2", **(notes or {})}
     db.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
-    db.executescript(INDEXES)
     db.commit()
     db.execute("VACUUM")
     db.close()
@@ -134,15 +150,20 @@ class Advisories:
             raise DatabaseMissing(str(path))
         self.db = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro&immutable=1", uri=True)
         self.meta = dict(self.db.execute("SELECT name, value FROM meta"))
+        self.old = self.meta.get("schema") == "1"  # a copy that db-update made before version 1.2
+        self.link = "a.id = p.advisory" if self.old else "a.num = p.advisory"
 
     @property
     def age_days(self) -> int:
         return (datetime.now(UTC) - datetime.fromisoformat(self.meta["built_at"])).days
 
+    def _code(self, part: Component) -> int | str:
+        return part.ecosystem if self.old else CODES.get(part.ecosystem, 0)
+
     def flaws(self, part: Component) -> list[dict]:
         name = plain_name(part.ecosystem, part.name)
         out: dict[str, dict] = {}
-        rows = self.db.execute("SELECT a.id, a.cve, a.summary, a.severity, a.vector, a.cwe, a.published, p.ranges, p.exact FROM package p JOIN advisory a ON a.id = p.advisory WHERE p.ecosystem = ? AND p.name = ?", (part.ecosystem, name))
+        rows = self.db.execute(f"SELECT a.id, a.cve, a.summary, a.severity, a.vector, a.cwe, a.published, p.ranges, p.exact FROM package p JOIN advisory a ON {self.link} WHERE p.ecosystem = ? AND p.name = ?", (self._code(part), name))
         for aid, cve, summary, severity, vector, cwe, published, ranges, exact in rows:
             hit, fixed = affected(part.ecosystem, part.version, json.loads(ranges), json.loads(exact) if exact else [])
             if hit and aid not in out:
@@ -152,9 +173,9 @@ class Advisories:
         return list(out.values())
 
     def malicious(self, part: Component) -> str:
-        for mid, ranges, exact in self.db.execute("SELECT id, ranges, exact FROM malicious WHERE ecosystem = ? AND name = ?", (part.ecosystem, plain_name(part.ecosystem, part.name))):
+        for mid, ranges, exact in self.db.execute("SELECT id, ranges, exact FROM malicious WHERE ecosystem = ? AND name = ?", (self._code(part), plain_name(part.ecosystem, part.name))):
             if not ranges and not exact or affected(part.ecosystem, part.version, json.loads(ranges or "[]"), json.loads(exact or "[]"))[0]:
-                return mid
+                return long_id(mid)
         return ""
 
     def readable(self, part: Component) -> bool:

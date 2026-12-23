@@ -109,7 +109,7 @@ def _owner(ctx: Context, route: Route, body: str) -> list[Raw]:
     if any(ROLE.search(a) for a in route.auth):
         return []
     code = re.sub(r"//[^\n]*|#[^\n]*|/\*[\s\S]*?\*/", "", body)
-    code = code.partition("\n")[2] if route.framework not in ("express-style", "next.js") else code
+    code = code.partition("\n")[2] if route.file.endswith(".py") else code
     for mark in route.auth:
         code = code.replace(mark, "")
     if not LOOKUP.search(code) or OWNER.search(re.sub(r"requireAuth|requireUser|requireLogin|login_required|authMiddleware", "", code)):

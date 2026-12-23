@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from ..core.models import Confidence, Raw, Severity, Validation
+from ..core.prefilter import possible
 from ..core.text import keyed
 from ..discover.walk import File
 from ..engines import secrets as base
@@ -29,7 +30,6 @@ SERVICE_JWT = re.compile(r"\b(eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{20,}\.[A-Z
 RX = [(name, re.compile(rx)) for name, rx in KEYS]
 FAKE = re.compile(r"example|sample|placeholder|your[_-]?|dummy|fake|redacted|xxxx|\.\.\.|\*\*\*|1234567890|abcdefgh|test[_-]?key|(.)\1{7,}", re.I)
 SAMPLE = re.compile(r"\.(example|sample|template|dist|tpl)$|(^|[./])(example|sample)", re.I)
-ANYTHING = re.compile(r"AKIA|ASIA|gh[pousr]_|github_pat_|gl\w+-|xox|xapp-|hooks\.slack|/webhooks/|k_live_|whsec_|sk-|hf_|gsk_|GOCSPX|private_key_id|SG\.|\bSK|npm_|pypi-|dckr_pat|_v1_|shp|sb_secret|sbp_|:AA|key-|lin_api|ntn_|secret_|hvs\.|atlasv1|AGE-SECRET|AccountKey|rzp_live|AIza|PRIVATE KEY|eyJ")
 
 
 @dataclass(slots=True)
@@ -46,9 +46,9 @@ class Secret:
 
 def exact(text: str) -> Iterator[Secret]:
     """Values whose shape belongs to one vendor."""
-    if not ANYTHING.search(text):
-        return
     for kind, rx in RX:
+        if not possible(rx.pattern, rx.flags, text, ""):  # none of them ignores case
+            continue
         for m in rx.finditer(text):
             value = m.group(1)
             if FAKE.search(value) or base.entropy(value) < 3:
@@ -126,6 +126,8 @@ def _raw(file: File, s: Secret, key: bytes) -> Raw:
         s.dropped = "It stands next to a demo mail address, so it looks like a sample login. Check that the account doesn't exist in production."
     where = ""
     severity, confidence, dropped = s.severity, s.confidence, s.dropped
+    if s.rule == "auth.fixed-key" and _names_itself(row, s.value):
+        severity, confidence, where = Severity.LOW, LOW, " The value repeats the words of its own name, so it may be the name of a setting and not the key."
     if file.test or SAMPLE.search(file.name):
         where = " The file looks like a test, an example or documentation."
         if s.rule in ("secret.named", "auth.fixed-key", "secret.database"):
@@ -137,6 +139,13 @@ def _raw(file: File, s: Secret, key: bytes) -> Raw:
         rule=s.rule, file=file.path, line=s.line, code=mask(row, s.value), what=s.what + where, key="secret:" + keyed(key, s.value)[:32], severity=severity, confidence=confidence,
         validation=Validation.STRONG if confidence is HIGH else Validation.POTENTIAL, engine="OpenSecurityAudit secrets", engine_rule=s.kind, extra={"kind": s.kind, "length": len(s.value), "secret_file": True}, dropped=dropped,
     )
+
+
+def _names_itself(row: str, value: str) -> bool:
+    """`SIGNING_SECRET_KEY = "signing_secret"` is a label. `SECRET = "secret"` stays a weak key."""
+    said = {w.lower() for w in re.findall(r"[A-Za-z]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", value))}
+    named = {w.lower() for w in re.findall(r"[A-Za-z]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", row.partition(value)[0]))}
+    return len(said) > 1 and bool(re.fullmatch(r"[A-Za-z]+(?:[_.:-][A-Za-z]+)*", value)) and said <= named
 
 
 def history(rows: list[tuple[str, str, Secret]], current: set[str], key: bytes) -> list[Raw]:

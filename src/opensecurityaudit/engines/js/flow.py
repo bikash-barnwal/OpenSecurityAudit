@@ -15,7 +15,7 @@ from tree_sitter import Node
 
 from . import know
 from .calls import Calls
-from .guards import read_guards
+from .guards import read_assertion, read_guards
 from .parse import FUNCTIONS, Func, Module, Project, string, walk
 from .values import Env, Hit, Origin, Taint, Val, join, merge_taints
 
@@ -45,14 +45,15 @@ class Flow(Calls):
         self.queue: deque[tuple[Func, Env, dict[int, Val]]] = deque()
         self.envs: dict[str, Env] = {}
         self.handlers: set[int] = set()
+        self.schemas: dict[tuple[str, int], dict[str, Val]] = {}  # what a validator allows, by the handler behind it
         self.depth = 0
         self.module: Module | None = None
         self.func: Func | None = None
         self.members: dict[tuple[str, str], Val] = {}  # (class, field) -> value
         self.classes: dict[str, list[tuple[Module, Node]]] = {}
         for module in project.modules.values():
-            for node in walk(module.root):
-                if node.type in ("class_declaration", "abstract_class_declaration", "class") and node.child_by_field_name("name") is not None:
+            for node in module.classes:
+                if node.child_by_field_name("name") is not None:
                     self.classes.setdefault(module.text(node.child_by_field_name("name")), []).append((module, node))
         self._injected()
         self.uses_mongo = any(re.match(r"mongo(ose|db)$|@nestjs/mongoose|@typegoose", s) for s in project.packages)
@@ -214,6 +215,7 @@ class Flow(Calls):
             return
         if kind == "expression_statement":
             self.ev(node.named_children[0], env) if node.named_children else None
+            self.apply(read_assertion(self, node, env), env)
         elif kind in ("lexical_declaration", "variable_declaration"):
             for decl in node.named_children:
                 if decl.type == "variable_declarator":
@@ -467,7 +469,7 @@ class Flow(Calls):
         if base.kind == "request":
             if prop in know.REQUEST_FIELDS:
                 label = f"{base.ext or 'req'}.{prop}"
-                neutral = frozenset({"nosql"}) if prop in know.PATH_PARAM_FIELDS else frozenset()
+                neutral = frozenset({"nosql", "massassign", "proto"}) if prop == "valid" else frozenset({"nosql"}) if prop in know.PATH_PARAM_FIELDS else frozenset()
                 if prop in ("ip", "path"):
                     return Val()
                 return Val((Taint(Origin("remote", label), ((path, line, f"outside input arrives in {label}"),), neutral, whole=prop in ("body", "query", "json", "formData")),))

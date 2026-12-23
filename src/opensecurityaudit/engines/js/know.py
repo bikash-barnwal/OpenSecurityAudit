@@ -6,7 +6,7 @@ import re
 
 ALL = frozenset({"cmd", "code", "sql", "nosql", "path", "ssrf", "xss", "redirect", "ssti", "deser", "xxe", "regex", "proto", "massassign", "system"})
 REQUEST_NAMES = re.compile(r"^_?(req|request|ctx|nextRequest)$")
-REQUEST_FIELDS = {"query", "body", "params", "cookies", "headers", "param", "files", "file", "rawBody", "url", "originalUrl", "hostname", "nextUrl", "searchParams", "formData", "json", "text", "header", "get", "host", "path", "ip"}
+REQUEST_FIELDS = {"query", "body", "params", "cookies", "headers", "param", "files", "file", "rawBody", "url", "originalUrl", "hostname", "nextUrl", "searchParams", "formData", "json", "text", "header", "get", "host", "path", "ip", "valid", "parseBody", "queries"}
 PATH_PARAM_FIELDS = {"params", "param", "headers", "header", "cookies", "get", "url", "originalUrl", "hostname", "host", "path", "nextUrl", "searchParams", "formData"}  # always text, so no query operators
 BROWSER_SOURCES = re.compile(r"^(window\.|document\.|self\.)?location\.(hash|search|href|pathname)$|^document\.(URL|documentURI|referrer)$|^window\.name$")
 VERBS = {"get", "post", "put", "patch", "delete", "del", "options", "head", "all"}

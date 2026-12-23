@@ -23,7 +23,7 @@ def scan(ctx: Context, parts: list[Component], db: Advisories) -> list[Raw]:
         if not db.readable(part):
             unread[part.ecosystem] += 1
             continue
-        flaws = sorted(db.flaws(part), key=lambda f: (not f["kev"], RANK.get(f["severity"], Severity.MEDIUM).rank))
+        flaws = sorted(db.flaws(part), key=lambda f: (not f["kev"], RANK.get(f["severity"], Severity.MEDIUM).rank, -int(f["published"].replace("-", "") or 0), f["id"]))
         if flaws:
             out.append(_known(ctx, part, flaws))
     ctx.gaps += [f"{eco}: {count} package versions could not be compared, because the version text isn't a plain version." for eco, count in unread.items()]

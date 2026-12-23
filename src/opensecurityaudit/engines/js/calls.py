@@ -8,6 +8,7 @@ from dataclasses import replace
 from tree_sitter import Node
 
 from . import know
+from .parse import string
 from .values import Env, Hit, Origin, Taint, Val, join, merge_taints
 
 
@@ -103,9 +104,38 @@ class Calls:
         self.report("code", node, "import()", value.all())
         return Val()
 
+    def note_schemas(self, arg_nodes: list[Node], env: Env) -> None:
+        """`validator('json', Schema)` in front of a handler limits what `req.valid('json')` can give it."""
+        found = {}
+        for arg in arg_nodes:
+            inner = arg.child_by_field_name("arguments") if arg.type == "call_expression" else None
+            if inner is None or not re.search(r"valid", self.module.text(arg.child_by_field_name("function")), re.I) or len(inner.named_children) < 2:
+                continue
+            kind, schema = string(self.module, inner.named_children[0]), self.ev(inner.named_children[1], env)
+            if kind and schema.kind == "schema" and schema.fields:
+                found[kind] = schema
+        for arg in arg_nodes if found else []:
+            if arg.type in ("arrow_function", "function_expression"):
+                self.schemas[(self.module.path, arg.start_byte)] = found
+
+    def schema_in_front(self, node: Node, arg_nodes: list[Node]) -> Val | None:
+        kind = string(self.module, arg_nodes[0]) if arg_nodes else None
+        up = node.parent
+        while up is not None and kind:
+            if found := self.schemas.get((self.module.path, up.start_byte)):
+                return found.get(kind)
+            up = up.parent
+        return None
+
     def note_handlers(self, text: str, method: str, arg_nodes: list[Node], env: Env) -> None:
         """Functions handed to a router get the request as their first argument."""
         base = text.rpartition(".")[0]
+        method = method or (text if text == "createHandlers" else "")
+        if method == "createHandlers" or method in know.VERBS:
+            self.note_schemas(arg_nodes, env)
+        if method == "createHandlers":  # Hono's factory: the same functions, bundled in another place
+            self.handlers |= {id(f) for a in arg_nodes if (f := self.module.funcs.get(a.start_byte)) and a.type in ("arrow_function", "function_expression")}
+            return
         if not (method in know.VERBS | {"use", "route", "param"} and know.ROUTERS.search(base) and arg_nodes):
             return
         first = arg_nodes[0].type
@@ -172,6 +202,8 @@ class Calls:
         given = merge_taints(t for a in args for t in a.all())
         if base.kind == "schema" and method in ("parse", "parseAsync", "safeParse", "safeParseAsync", "validate", "validateAsync", "validateSync", "cast"):
             return self.checked_by_schema(base, given)
+        if base.kind == "request" and method == "valid" and (schema := self.schema_in_front(node, arg_nodes)):
+            return self.checked_by_schema(schema, self.member(base, method, node, env).all())
         if base.kind == "request" and method in know.REQUEST_FIELDS:
             return self.member(base, method, node, env)
         if re.search(r"(^|\.)(z|yup|Joi|joi|v|t|s)\.(object|strictObject|looseObject)$", text) and arg_nodes and arg_nodes[0].type == "object":

@@ -323,6 +323,7 @@ _add(D.INFRASTRUCTURE, CONFIG, [
     ("infra.oidc-trust", "Cloud role trusts any GitHub repository", C, 863, "A01:2025 CICD-SEC-2", "10.3.1", "Any GitHub user can take this cloud role from their own workflow.", "Limit the subject to your repository and branch."),
 ])
 _add(D.CICD, PIPELINE, [
+    ("ci.risky-trigger", "Workflow runs with secrets when an outsider acts", M, 829, "A08:2025 CICD-SEC-4", "", "The job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text.", "Use pull_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions."),
     ("ci.untrusted-checkout", "Privileged workflow runs a stranger's code", C, 829, "A08:2025 CICD-SEC-4", "", "A pull request from anyone can steal the secrets and change the repository."),
     ("ci.injection", "Text from outsiders is placed in a script", H, 94, "A05:2025 CICD-SEC-4", "", "A crafted title, branch name or comment runs commands in the job.", "Pass the value through an environment variable and quote it."),
     ("ci.unpinned-action", "Third-party action isn't fixed to a commit", M, 829, "A03:2025 CICD-SEC-3", "", "A moved tag runs new code with your secrets, as in the 2026 Trivy incident.", "Pin the full commit id."),

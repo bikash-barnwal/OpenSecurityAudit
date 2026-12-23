@@ -15,6 +15,7 @@ _JS = Language(tree_sitter_javascript.language())
 _TS = Language(tree_sitter_typescript.language_typescript())
 _TSX = Language(tree_sitter_typescript.language_tsx())
 FUNCTIONS = {"function_declaration", "function_expression", "arrow_function", "method_definition", "generator_function", "generator_function_declaration"}
+CLASSES = {"class_declaration", "abstract_class_declaration", "class"}
 SCRIPT = re.compile(r"<script\b[^>]*>([\s\S]*?)</script>", re.I)
 MAX_DEPTH = 220
 
@@ -48,6 +49,9 @@ class Module:
     exports: dict[str, Node] = field(default_factory=dict)
     star: list[str] = field(default_factory=list)
     funcs: dict[int, Func] = field(default_factory=dict)  # by start byte
+    values: dict[str, Node] = field(default_factory=dict)  # names given a value at the top of the file
+    calls: list[Node] = field(default_factory=list)
+    classes: list[Node] = field(default_factory=list)
     use_server: bool = False
     use_client: bool = False
     broken: int = 0
@@ -107,6 +111,10 @@ def _index(m: Module) -> None:
         kind = node.type
         if kind == "ERROR":
             m.broken += 1
+        elif kind == "call_expression":
+            m.calls.append(node)
+        elif kind in CLASSES:
+            m.classes.append(node)
         elif kind in FUNCTIONS:
             _function(m, node)
         elif kind == "import_statement":
@@ -115,6 +123,7 @@ def _index(m: Module) -> None:
             _export(m, node)
         elif kind == "variable_declarator":
             _require(m, node)
+            _value(m, node)
         elif kind == "assignment_expression":
             _commonjs(m, node)
 
@@ -185,6 +194,12 @@ def _export(m: Module, node: Node) -> None:
         value = decl.child_by_field_name("value")
         if value is not None:
             m.exports[m.text(decl.child_by_field_name("name"))] = value
+
+
+def _value(m: Module, node: Node) -> None:
+    name, value, up = node.child_by_field_name("name"), node.child_by_field_name("value"), node.parent.parent if node.parent is not None else None
+    if name is not None and value is not None and name.type == "identifier" and up is not None and up.type in ("program", "export_statement"):
+        m.values.setdefault(m.text(name), value)
 
 
 def _require(m: Module, node: Node) -> None:
