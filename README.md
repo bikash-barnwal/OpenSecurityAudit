@@ -82,7 +82,7 @@ opensecurityaudit doctor
 
 The last command must end with "Ready." A copy of the flaw lists from December 22, 2026 comes with it, so a scan downloads nothing.
 
-While the repository is private, Git asks for an account that has access. To install a certain version, see [versions and releases](docs/RELEASING.md).
+To install a certain version, see [versions and releases](docs/RELEASING.md).
 
 ## Scan your project
 
@@ -173,8 +173,8 @@ OpenSecurityAudit/
 ├── tests/                   # tests, with flawed and safe samples
 ├── apps/site/               # the website
 ├── docs/                    # design, security model, results, releases
-├── examples/                # an example report and settings
-└── prompts/                 # the plan, one folder for each step
+├── packages/npm/            # the npm starter
+└── examples/                # an example report and settings
 ```
 
 ## Work on it

@@ -1,0 +1,43 @@
+name: Report or suggest something
+description: A bug, a missed or wrong finding, a fix, a suggestion or a new feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the documentation here first. The owner reads it and sets the label `approved`. Only then open a pull request.
+        **A weakness that someone could use against users of this tool?** Report it in private, see SECURITY.md.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [Bug or fix, Flaw that the scanner misses, False alarm, New feature, Suggestion, Security improvement, Documentation]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing, and who is affected? How can we see it?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: What will be different afterwards? The pull request must do this, and nothing else.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How we check it
+      description: Which tests, samples or steps prove that it works?
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risks and limits
+      description: What could break, get slower or become less secure?
+    validations:
+      required: true

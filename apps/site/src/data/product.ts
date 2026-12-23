@@ -9,8 +9,6 @@ export const product = {
   email: "bikashprasadbarnwal@gmail.com",
 } as const;
 
-export const accessLink = `mailto:${product.email}?subject=${encodeURIComponent("Early access to OpenSecurityAudit")}`;
-
 export const sections = [
   { id: "how", label: "How it works" },
   { id: "start", label: "Start" },
