@@ -5,7 +5,7 @@ test("each copy button copies its command", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   const rows = page.locator("[data-command]").filter({ has: page.getByRole("button") });
-  await expect(rows).toHaveCount(5);
+  await expect(rows).toHaveCount(6);
   for (const row of await rows.all()) {
     await row.getByRole("button").click();
     await expect(row.getByRole("status")).toHaveText("Copied");
@@ -30,7 +30,7 @@ test("code in the docs can be copied", async ({ page, context }) => {
   const block = page.locator(".code-frame").first();
   await block.getByRole("button").click();
   await expect(block.getByRole("status")).toHaveText("Copied");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("python3 -m venv ~/osa && . ~/osa/bin/activate");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx opensecurityaudit scan .");
 });
 
 test("the dock works with the arrow keys", async ({ page }) => {
