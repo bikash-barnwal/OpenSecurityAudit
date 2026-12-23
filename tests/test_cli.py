@@ -15,7 +15,7 @@ from opensecurityaudit.cli import main
 from opensecurityaudit.core.registry import RULES
 
 FIXTURES = HERE / "fixtures"
-FILES = {"OpenSecurityAudit.md", "findings.json", "findings.sarif", "coverage.json", "sbom.cdx.json", "scan-metadata.json", "suppression-inventory.json", "security-graph.json"}
+FILES = {"OpenSecurityAudit.md", "FIX-FIRST.md", "findings.json", "findings.sarif", "coverage.json", "sbom.cdx.json", "scan-metadata.json", "suppression-inventory.json", "security-graph.json"}
 
 
 @pytest.fixture

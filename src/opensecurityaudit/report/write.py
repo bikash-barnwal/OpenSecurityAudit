@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ..core.models import Finding, ScanResult
 from ..core.text import sha
-from . import markdown, sarif, sbom
+from . import first, markdown, sarif, sbom
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -62,6 +62,7 @@ def write(result: ScanResult, folder: Path) -> Path:
         result.metadata.failures += problems
     data = result.model_dump(mode="json")
     _save(folder, "OpenSecurityAudit.md", markdown.render(result))
+    _save(folder, "FIX-FIRST.md", first.render(result, markdown.posture(result)))
     _save(folder, "findings.json", _json({"schema_version": result.metadata.schema_version, "scan_id": result.metadata.scan_id, "findings": data["findings"], "ruled_out": data["ruled_out"]}))
     _save(folder, "findings.sarif", _json(report))
     _save(folder, "coverage.json", _json(data["coverage"]))

@@ -22,7 +22,7 @@ def main() -> None:
         out[product] = {r["name"]: r[field] for r in releases if re.fullmatch(r"\d{4}-\d\d-\d\d", r.get(field) or "")}
         if not out[product]:
             raise SystemExit(f"{product}: no dates in the answer")
-    TARGET.write_text(json.dumps({"source": "https://endoflife.date", "fetched": date.today().isoformat(), "products": out}, separators=(",", ":"), sort_keys=True) + "\n", "utf-8")
+    TARGET.write_text(json.dumps({"source": "https://endoflife.date", "fetched": date.today().isoformat(), "products": out}, separators=(",", ":"), sort_keys=True) + "\n", "utf-8", newline="\n")
     print(f"{TARGET.name}: {len(out)} products, {TARGET.stat().st_size} bytes")
 
 

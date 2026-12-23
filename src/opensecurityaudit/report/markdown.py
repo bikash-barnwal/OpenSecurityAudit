@@ -18,7 +18,7 @@ def render(r: ScanResult) -> str:
 
 
 def _top(r: ScanResult) -> str:
-    return "\n".join(["# Security audit report", "", f"Target {code(r.metadata.target, 400)}, scan {code(r.metadata.scan_id)}", "", "> This is an audit only. Nothing in the audited folder was changed and none of its code was run. A report with no findings doesn't prove that the software is safe.", ""])
+    return "\n".join(["# Security audit report", "", f"Target {code(r.metadata.target, 400)}, scan {code(r.metadata.scan_id)}", "", "> This is an audit only. Nothing in the audited folder was changed and none of its code was run. A report with no findings doesn't prove that the software is safe.", "", "Short on time? FIX-FIRST.md is one page with the most urgent work, and what to do about it.", ""])
 
 
 def _table(rows: list[tuple[str, str]]) -> list[str]:

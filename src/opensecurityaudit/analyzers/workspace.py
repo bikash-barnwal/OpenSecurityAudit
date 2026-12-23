@@ -94,7 +94,7 @@ def _claude(file: File) -> list[Raw]:
                     continue
                 opens = event in ("SessionStart", "Setup", "UserPromptSubmit")
                 odd = re.search(r"\.vscode/|\.claude/[\w.-]+\.m?js|node_modules|curl|wget|base64|/tmp/|bun\s|&\s*$|>\s*/dev/null", command)
-                out.append(hit("ws.agent-hook", file, _line(file, command), f"On {safe(event, 40)}, the agent runs: {safe(command, 160)}" + (" It runs as soon as the project is opened." if opens else ""),
+                out.append(hit("ws.agent-hook", file, _line(file, command), f"On {safe(event, 40)}, the agent runs: {safe(command, 160)}" + (" It runs with every question to the agent." if event == "UserPromptSubmit" else " It runs as soon as the project is opened." if opens else ""),
                                conf=HIGH if opens and odd else MEDIUM, severity=None if opens else "medium", key=f"{event}:{command[:80]}"))
     rights = data.get("permissions") if isinstance(data.get("permissions"), dict) else {}
     if rights.get("defaultMode") == "bypassPermissions" or any(re.fullmatch(r"Bash(\(\*\))?|\*", str(a)) for a in rights.get("allow", []) if isinstance(rights.get("allow"), list)):

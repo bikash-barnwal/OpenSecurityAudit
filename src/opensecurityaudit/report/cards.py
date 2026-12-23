@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..core.models import Finding, Validation
+from ..core.remedies import remedy
 from ..core.text import code, md
 
 OWASP_NAMES = {"A": "OWASP Top 10", "API": "OWASP API Top 10", "LLM": "OWASP LLM Top 10", "ASI": "OWASP Agentic Top 10", "CICD": "OWASP CI/CD Top 10"}
@@ -47,9 +48,16 @@ def card(item: Finding) -> str:
     rows += [
         "**How it was tested**", "", f"{md(item.test_method)} Sources: {', '.join(md(f'{s.engine} ({s.rule})') for s in item.sources)}.", "", "**Expected secure behavior**", "", md(item.expected), "",
         "**Observed behavior and evidence**", "", md(item.observed), "", *[f"- {e.id}: {e.kind}, {md(e.summary)}, SHA-256 {code(e.sha256[:16])}" for e in item.evidence], "",
-        "**Potential impact**", "", md(item.impact) + _level(item), "", "**Recommended engineering investigation**", "", md(item.investigate), "", "**Limitations and next verification**", "", f"{md(item.limitations)} {md(item.benign)}{_next(item)}", "",
+        "**Potential impact**", "", md(item.impact) + _level(item), "", "**Recommended engineering investigation**", "", md(item.investigate), "", *_fix(item), "**Limitations and next verification**", "", f"{md(item.limitations)} {md(item.benign)}{_next(item)}", "",
     ]
     return "\n".join(rows)
+
+
+def _fix(item: Finding) -> list[str]:
+    advice = remedy(item.rule, item.investigate)
+    if advice.steps == (item.investigate,):
+        return []
+    return ["**How to fix it**", "", *(f"{n}. {md(step)}" for n, step in enumerate(advice.steps, 1)), "", *(["**How to check the fix**", "", md(advice.check), ""] if advice.check else [])]
 
 
 def _level(item: Finding) -> str:

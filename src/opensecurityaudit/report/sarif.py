@@ -5,6 +5,7 @@ from __future__ import annotations
 from urllib.parse import quote
 
 from ..core.models import Finding, ScanResult, Severity, Validation
+from ..core.remedies import remedy
 from ..core.registry import RULES
 
 LEVEL = {Severity.CRITICAL: "error", Severity.HIGH: "error", Severity.MEDIUM: "warning", Severity.LOW: "note", Severity.INFO: "note"}
@@ -37,7 +38,7 @@ def _result(f: Finding, index: dict[str, int]) -> dict:
 def render(r: ScanResult) -> dict:
     used = sorted({f.rule for f in r.findings})
     rules = [{
-        "id": x, "name": "".join(w.capitalize() for w in x.replace(".", "-").split("-")), "shortDescription": {"text": RULES[x].title}, "fullDescription": {"text": RULES[x].impact}, "help": {"text": RULES[x].fix or RULES[x].family.investigate}, "defaultConfiguration": {"level": LEVEL[RULES[x].severity]},
+        "id": x, "name": "".join(w.capitalize() for w in x.replace(".", "-").split("-")), "shortDescription": {"text": RULES[x].title}, "fullDescription": {"text": RULES[x].impact}, "help": {"text": " ".join(remedy(x, RULES[x].family.investigate).steps)}, "defaultConfiguration": {"level": LEVEL[RULES[x].severity]},
         "properties": {"tags": ["security", RULES[x].domain.value, RULES[x].cwe, *RULES[x].refs], "security-severity": SCORE[RULES[x].severity]},
     } for x in used]
     index = {x: n for n, x in enumerate(used)}

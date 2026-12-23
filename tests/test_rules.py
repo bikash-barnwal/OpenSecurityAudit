@@ -10,6 +10,7 @@ from opensecurityaudit import settings
 from opensecurityaudit.adapters import pins
 from opensecurityaudit.bench import measure, wanted
 from opensecurityaudit.core.registry import RULES
+from opensecurityaudit.core.remedies import REMEDIES
 from opensecurityaudit.core.scenarios import HOW
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -41,3 +42,9 @@ def test_rule_records_are_complete():
     for rule in RULES.values():
         assert rule.title and rule.impact and rule.cwe.startswith("CWE-") and rule.refs, rule.id
     assert set(HOW) <= set(RULES)
+
+
+def test_every_remedy_belongs_to_a_rule_and_reads_well():
+    assert set(REMEDIES) <= set(RULES)
+    for name, advice in REMEDIES.items():
+        assert advice.steps and all(isinstance(s, str) and s.endswith((".", ";", ")")) and len(s) > 15 for s in advice.steps), name
