@@ -16,7 +16,9 @@ for (const { path, width } of layouts) {
       page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
       page.on("pageerror", (error) => problems.push(error.message));
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme });
+      // Windows can switch see-through surfaces off. Most visitors see them, so the test always does too.
+      const session = await page.context().newCDPSession(page);
+      await session.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value: "no-preference" }, { name: "prefers-color-scheme", value: colorScheme }] });
       await page.goto(path, { waitUntil: "networkidle" });
 
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

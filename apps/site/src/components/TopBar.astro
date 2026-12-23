@@ -15,9 +15,9 @@ import Links from "./Links.astro";
   .inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding-block: 0.75rem; padding-inline: var(--gutter); }
   .brand { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
   img { border-radius: 9px; box-shadow: 0 0 0 1px var(--band-line); }
-  button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
+  button { --fill: var(--glass-solid); min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
   button[hidden] { display: none; }
-  kbd { margin-left: 0.4rem; color: var(--ink-soft); font: 0.8rem var(--mono); }
+  kbd { margin-left: 0.4rem; font: 0.8rem var(--mono); }
   .right { display: flex; align-items: center; gap: 0.5rem; }
   @media (max-width: 48rem) { .right :global(.links) { display: none; } }
   @media (max-width: 30rem) { kbd { display: none; } }
