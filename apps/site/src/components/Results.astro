@@ -1,47 +1,63 @@
 ---
 import { limits, results } from "../data/results";
+import Glyph from "./Glyph.astro";
+
+const ten = Array.from({ length: 10 }, (_, at) => at);
+const sets = results.map((result, at) => {
+  const [language = "", apps = ""] = result.set.split(", ");
+  return { ...result, id: `set-${at}`, language, apps };
+});
 ---
 
 <section class="band" id="results">
-  <h2>How good it is, and where it isn’t</h2>
-  <p class="lead">
-    Measured on test apps with known flaws. “Right” is the share of strong-evidence findings that were real. “Found” is the share
-    of all known flaws that it caught this way.
-  </p>
-  <div class="board">
-    <div class="glass dense sheet">
-      {results.map(({ set, right, found }) => (
-        <div class="set">
-          <h3>{set}</h3>
-          {[{ name: "Right", value: right }, { name: "Found", value: found }].map(({ name, value }) => (
-            <p class:list={["bar", name.toLowerCase()]}>
-              <span>{name}</span>
-              <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="8" /><rect class="value" width={value} height="8" /></svg>
-              <b>{value}%</b>
-            </p>
-          ))}
-        </div>
+  <h2>Measured, with the weak side shown</h2>
+  <div class="surface box" data-tabs>
+    <div class="tab-row" role="tablist" aria-label="Apps it was measured on">
+      {sets.map(({ id, language, apps }, at) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}><b>{language}</b> <span>{apps}</span></button>
       ))}
-      <p class="source">Real-Vuln-Benchmark, December 22, 2026. Parts of the Python engine had seen the Python apps before, so read those numbers as kind.</p>
     </div>
-    <div>
-      <h3>What you should know</h3>
-      <ul>{limits.map((limit) => <li>{limit}</li>)}</ul>
-    </div>
+    {sets.map(({ id, right, found }, at) => (
+      <div class="pair" role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={at !== 0}>
+        {[{ kind: "right", value: right, of: "of 100 alerts are right" }, { kind: "found", value: found, of: "of 100 known flaws are found" }].map(({ kind, value, of }) => (
+          <div class={kind}>
+            <svg viewBox="0 0 100 25" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((row) => <g>{[...ten, ...ten].map((_, column) => <circle class:list={{ on: row * 20 + column < value }} cx={column * 5 + 2.5} cy={row * 5 + 2.5} r="1.9" />)}</g>)}
+            </svg>
+            <p><b>{value}</b> {of}</p>
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
+  <p class="source">Strong evidence only. Public Real-Vuln-Benchmark, December 23, 2026. The tool had seen some of the Python apps before. <a href="https://github.com/bikash-barnwal/OpenSecurityAudit/blob/main/docs/RESULTS.md">Method</a></p>
+  <ul>{limits.map(({ icon, title, text }) => <li><Glyph name={icon} /><span><b>{title}</b> {text}</span></li>)}</ul>
 </section>
 
 <style>
-  .board { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); margin-top: 2rem; }
-  .sheet { padding: clamp(1.25rem, 3vw, 2rem); }
-  .set + .set { margin-top: 1.4rem; }
-  .bar { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 3rem; gap: 0.75rem; align-items: center; margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
-  .bar b { text-align: right; }
-  svg { width: 100%; height: 0.7rem; border-radius: 0.35rem; }
-  .track { fill: var(--line); }
-  .right .value { fill: var(--sure); }
-  .found .value { fill: var(--flaw); }
-  .source { margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.92rem; }
-  li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
-  @media (max-width: 58rem) { .board { grid-template-columns: minmax(0, 1fr); } }
+  .box { overflow: hidden; margin-top: 0.8rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 5vw, 4rem); padding: 1.1rem 1.4rem; }
+  .pair svg { display: block; width: 100%; max-height: 6rem; margin-bottom: 0.6rem; }
+  circle { fill: var(--line); }
+  .right .on { fill: light-dark(#1d9a58, #6fdd9c); }
+  .found .on { fill: var(--low-fill); }
+  .pair p { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; max-width: none; }
+  .pair p b { font-size: 1.7rem; font-weight: 720; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .right p b { color: var(--good); }
+  .found p b { color: var(--low); }
+  .source { max-width: var(--page); margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.8125rem; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.8rem; font-size: 0.875rem; }
+  li { display: flex; gap: 0.6rem; }
+  li :global(svg) { color: var(--medium); }
+  li b { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .on { animation: light 420ms backwards; }
+    g:nth-child(2) .on { animation-delay: 110ms; }
+    g:nth-child(3) .on { animation-delay: 220ms; }
+    g:nth-child(4) .on { animation-delay: 330ms; }
+    g:nth-child(5) .on { animation-delay: 440ms; }
+  }
+  @keyframes light { from { fill: var(--line); } }
+  @media (max-width: 58rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .pair, ul { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -1,20 +1,59 @@
 ---
 import { checks, languages } from "../data/checks";
+import { areaTips } from "../data/tips";
+import Glyph from "./Glyph.astro";
+import type { Shape } from "./Glyph.astro";
+
+const icons: readonly Shape[] = ["code", "box", "key", "pipe", "cloud", "spark"];
+const areas = checks.map((check, at) => {
+  const story = areaTips[at];
+  const icon = icons[at];
+  if (!story || !icon) throw new Error(`${check.title} has no picture`);
+  return { ...check, story, icon, id: `area-${at}` };
+});
 ---
 
 <section class="band" id="checks">
-  <h2>What it looks at</h2>
-  <ul>
-    {checks.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
-  </ul>
-  <p class="languages">
-    <b>Followed across files:</b> {languages.full.join(", ")}. <b>Followed inside one function:</b> {languages.partial.join(", ")}.
-  </p>
+  <h2>180 rules. Pick a place to look</h2>
+  <div class="surface box" data-tabs>
+    <div class="tab-row" role="tablist" aria-label="What is checked">
+      {areas.map(({ id, title, icon }, at) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}><Glyph name={icon} />{title}</button>
+      ))}
+    </div>
+    {areas.map(({ id, story, examples }, at) => (
+      <div class="area" role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={at !== 0}>
+        <ol class={story.end} aria-label={story.note}>{story.steps.map(({ icon, label }) => <li><span class="spot"><Glyph name={icon} /></span>{label}</li>)}</ol>
+        <ul aria-label="Examples">{examples.map(({ name, severity }) => <li class={severity}><b>{severity}</b>{name}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="languages">{languages.full.map((name) => <b>{name}</b>)}{languages.partial.map((name) => <span>{name}</span>)}<small>Filled: followed across files. Outline: inside one function.</small></p>
 </section>
 
 <style>
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(2rem, 4vw, 4rem); margin-top: 1.5rem; }
-  li { padding-block: 1.4rem; border-top: 2px solid var(--line); }
-  li p { margin-top: 0.4rem; }
-  .languages { max-width: 75rem; padding-top: 1.4rem; border-top: 2px solid var(--line); }
+  .box { overflow: hidden; margin-top: 0.8rem; }
+
+  .area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 3rem); align-items: center; padding: 1.1rem 1.4rem; }
+  ol { --end: var(--critical); --field: var(--flaw-field); position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+  ol.good { --end: var(--good); --field: var(--good-field); }
+  ol::before { content: ""; position: absolute; top: 1.45rem; left: 17%; right: 17%; border-top: 3px dotted var(--line); }
+  ol::after { content: ""; position: absolute; top: 1.1rem; left: 83%; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--end); opacity: 0; translate: -50% 0; }
+  ol li { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 620; text-align: center; }
+  .spot { position: relative; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1.5px solid var(--line); border-radius: 1rem; background: var(--solid); color: var(--action); }
+  .spot :global(svg) { width: 1.8rem; height: 1.8rem; }
+  ol li:last-child .spot { border-color: var(--end); background: var(--field); color: var(--end); }
+  ul { display: grid; gap: 0.6rem; }
+  ul li { display: flex; align-items: center; gap: 0.7rem; }
+  ul b { flex: none; width: 5.2rem; padding: 0.1rem 0; border: 1.5px solid var(--fill-tone); border-radius: 999px; color: var(--tone); font-size: 0.8125rem; font-weight: 660; text-align: center; }
+  .languages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; max-width: var(--page); margin-top: 0.7rem; font-size: 0.8125rem; }
+  .languages :is(b, span) { padding: 0.15rem 0.7rem; border: 1.5px solid var(--action); border-radius: 999px; }
+  .languages b { background: var(--action); color: var(--action-ink); font-weight: 620; }
+  small { margin-left: 0.4rem; color: var(--ink-soft); font-size: 0.8125rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ol::after { animation: travel 2.6s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+  }
+  @keyframes travel { 0% { left: 17%; opacity: 0; } 8% { opacity: 1; } 35%, 45% { left: 50%; } 72% { left: 83%; opacity: 1; } 80%, 100% { left: 83%; opacity: 0; } }
+  @media (max-width: 58rem) { .area { grid-template-columns: minmax(0, 1fr); } }
 </style>

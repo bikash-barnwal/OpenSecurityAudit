@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.900 --> 00:02.536
+This is one line of code.
+
+00:02.886 --> 00:05.102
+It looks up a customer by their ID.
+
+00:05.301 --> 00:07.852
+It works. The tests pass. It goes live.
+
+00:08.551 --> 00:11.423
+Then someone types this, instead of an ID.
+
+00:12.323 --> 00:15.074
+And the database hands over every customer.
+
+00:15.875 --> 00:20.187
+The flaw was there the whole time. It just looked like normal code.
+
+00:20.788 --> 00:25.382
+And some tools want your private code on their servers before they check it.
+
+00:26.182 --> 00:29.175
+OpenSecurityAudit checks it on your own machine.
+
+00:29.574 --> 00:32.628
+Open your project folder, and run one command.
+
+00:33.929 --> 00:36.758
+First, the scanner locks itself in a sandbox.
+
+00:37.057 --> 00:39.909
+No network. No way to change your files.
+
+00:40.310 --> 00:43.841
+Then it tries to break out. If it can, the scan stops.
+
+00:44.642 --> 00:47.345
+Now it reads your code. It never runs it.
+
+00:47.845 --> 00:53.323
+It follows outside input, step by step, from the web request to the database.
+
+00:53.823 --> 00:57.228
+Nothing on the way makes it safe. So that is a finding.
+
+00:58.128 --> 01:03.832
+It also checks packages, secrets, pipelines, cloud settings, and AI tools.
+
+01:04.132 --> 01:06.364
+180 rules in all.
+
+01:07.165 --> 01:10.468
+Seconds later, you get one page, called Fix First.
+
+01:10.868 --> 01:15.724
+Where the problem is. Why it matters. How to fix it. And how to check the fix.
+
+01:16.224 --> 01:20.960
+It even tells you how sure it is: strong evidence, or only possible.
+
+01:21.760 --> 01:26.843
+So you change one line. Now the input is a value, not part of the command.
+
+01:27.242 --> 01:29.239
+The same trick no longer works.
+
+01:30.138 --> 01:33.939
+It will not find every flaw, so keep a human review too.
+
+01:34.340 --> 01:37.581
+But it finds real ones, before someone else does.
+
+01:38.481 --> 01:43.448
+OpenSecurityAudit. Free, open source, and your code stays with you.
+
+01:43.849 --> 01:45.742
+Try it on your project today.

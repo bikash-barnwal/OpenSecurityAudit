@@ -1,0 +1,39 @@
+---
+import { findings, paths } from "../lib/sample";
+
+const SHOWN = 8;
+const named = new Map(findings.map((finding) => [finding.id, finding]));
+const chains = paths.slice(0, SHOWN).map((path) => {
+  const [who = "", rest = ""] = path.title.split(": ");
+  return { ...path, who, goal: rest.replace(/ through .*/, "").replace(/^./, (letter) => letter.toUpperCase()), links: path.findings.flatMap((id) => named.get(id) ?? []) };
+});
+---
+
+<p class="note">Small flaws can add up. A path shows how, and what has to be true for it. None of them was carried out. {chains.length} of {paths.length} are shown here.</p>
+<ul>
+  {chains.map(({ who, goal, links, impact, assumptions }) => (
+    <li class="surface">
+      <ol>
+        <li>{who}</li>
+        {links.map(({ id, title, severity }) => <li class={severity}><b>{title}</b> <span translate="no">{id}</span></li>)}
+        <li class="goal">{goal}</li>
+      </ol>
+      <p>{impact}</p>
+      <p class="if"><b>Only if:</b> {assumptions.join(". ")}.</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .note { max-width: none; margin-bottom: 0.7rem; color: var(--ink-soft); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  ul > li { padding: 0.8rem 1.1rem; font-size: 0.875rem; }
+  ol { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-bottom: 0.5rem; font-size: 0.8125rem; }
+  ol li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; padding: 0.3rem 0.7rem; border: 1.5px solid var(--fill-tone, var(--line)); border-radius: 0.6rem; background: var(--ground); }
+  ol li:not(:last-child)::after { content: "→" / ""; position: absolute; right: -1.35rem; color: var(--ink-soft); font-weight: 700; }
+  ol b { color: var(--tone); font-weight: 640; }
+  ol span { color: var(--ink-soft); font: 0.78rem var(--mono); }
+  ol .goal { border-color: var(--flaw); background: var(--flaw-field); color: var(--flaw); font-weight: 640; }
+  .if { margin-top: 0.2rem; color: var(--ink-soft); }
+  @media (max-width: 62rem) { ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

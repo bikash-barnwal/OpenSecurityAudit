@@ -1,27 +1,50 @@
 ---
-import { product } from "../data/product";
-import Inspection from "./Inspection.astro";
+import { npmCommands } from "../data/commands";
+import Check from "./Check.astro";
+import CopyButton from "./CopyButton.astro";
+import Links from "./Links.astro";
+import ReportViewer from "./ReportViewer.astro";
+
+const { line } = npmCommands[0];
 ---
 
-<section class="band">
-  <div class="hero">
-    <div>
-      <h1>Find the security flaws in your code first</h1>
-      <p class="lead">
-        A scanner that works on your own machine. Your code is never uploaded, never changed and never run. Each finding tells
-        you what is wrong, how to fix it, and how sure the tool is.
-      </p>
-      <p class="actions">
-        <a class="button main" href={product.repository}>View the code on GitHub</a>
-        <a class="button" href="#start">See the commands</a>
-      </p>
+<section class="hero on-band">
+  <div class="top">
+    <h1>Find the security flaws in your code first</h1>
+    <div class="side">
+      <p>One command reads your project and writes one report. Your code stays on your machine.</p>
+      <ul class="promises">{["Never uploaded", "Never changed", "Never run"].map((promise) => <li><Check />{promise}</li>)}</ul>
+      <div class="command field" data-command>
+        <code translate="no" tabindex="0">{line}</code>
+        <span class="said" role="status"></span>
+        <CopyButton label="Copy the scan command" />
+      </div>
+      <div class="needs"><Links /><a href="#start">More ways to install</a></div>
     </div>
-    <Inspection />
   </div>
+</section>
+<section class="stage" id="report" aria-label="The report">
+  <ReportViewer />
+  <p class="caption">
+    Real findings from a scan of our sample app, which has flaws on purpose.{" "}
+    <a href="/sample/">See the whole report</a>
+  </p>
 </section>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  @media (max-width: 62rem) { .hero { grid-template-columns: minmax(0, 1fr); } }
+  .hero { padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) 10.5rem; background: radial-gradient(60rem 26rem at 78% 100%, var(--band-light), transparent 75%), var(--band); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 4vw, 4rem); align-items: center; max-width: var(--page); margin-inline: auto; }
+  .side > p { color: var(--band-soft); }
+  .promises { --tick: #7be3a5; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 620; }
+  .promises li { display: flex; align-items: center; gap: 0.4rem; }
+  .command { margin-top: 0.8rem; border-color: transparent; background: var(--band-ink); color: #0a2a35; box-shadow: 0 0 0 3px rgb(200 236 240 / 14%); --action: #0b4a5c; --line: rgb(10 42 53 / 16%); }
+  .command code { font-weight: 600; }
+  .needs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.8rem; }
+  .needs > a { font-size: 0.875rem; }
+  .stage { margin-top: -9rem; padding-inline: var(--gutter); }
+  .stage > :global(*) { max-width: var(--page); margin-inline: auto; }
+  .caption { margin-top: 0.6rem; color: var(--ink-soft); font-size: 0.8125rem; }
+  /* The top bar shows them on wide screens. */
+  @media (min-width: 48.01rem) { .needs :global(.links) { display: none; } }
+  @media (max-width: 58rem) { .top { grid-template-columns: minmax(0, 1fr); } }
 </style>

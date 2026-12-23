@@ -7,8 +7,8 @@ export const results = [
 ] as const;
 
 export const limits = [
-  "Most flaws in a real application are not found. In Java it finds very few. Use it next to a review by a person.",
-  "Most findings marked “possible” didn’t match a known flaw: 6 of 10 in Python, 7 of 10 in JavaScript. That is why they are kept apart from strong evidence.",
-  "It can’t know your business rules, such as who may see which invoice.",
-  "It runs on Linux and on Windows with WSL 2. macOS hasn’t been tested.",
+  { icon: "hidden", title: "Misses most flaws", text: "Have a person review too." },
+  { icon: "alert", title: "“Possible” is a question", text: "6 to 7 of 10 don’t match a known flaw." },
+  { icon: "person", title: "Can’t know your rules", text: "Such as who may see which invoice." },
+  { icon: "laptop", title: "Linux and WSL 2", text: "Not tested on macOS. Finds little in Java." },
 ] as const;

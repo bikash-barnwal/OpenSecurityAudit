@@ -3,6 +3,8 @@ layout: ../../layouts/Docs.astro
 description: What a scan answers in the terminal, and the files that it writes.
 ---
 
+> **See one first:** The [sample report](/sample/) shows a real result, with every finding and what to do about it.
+
 ## The answer in the terminal
 
 This is the real answer for a small Python app with flaws on purpose:

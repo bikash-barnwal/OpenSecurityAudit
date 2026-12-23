@@ -1,0 +1,56 @@
+---
+import { findings, isStrong } from "../lib/sample";
+---
+
+<ul class="surface">
+  {findings.map((finding) => (
+    <li class={finding.severity}>
+      <details>
+        <summary>
+          <i class:list={{ sure: isStrong(finding) }}></i>
+          <b>{finding.title}</b>
+          <span class="level">{finding.severity}, {isStrong(finding) ? "strong evidence" : "possible"}</span>
+          <code translate="no">{finding.file}:{finding.line}</code>
+        </summary>
+        <div class="more">
+          <pre translate="no" tabindex="0"><code>{finding.code}</code></pre>
+          <dl>
+            <div><dt>What was seen</dt><dd>{finding.observed}</dd></div>
+            <div><dt>How it is attacked</dt><dd>{finding.exploitation}</dd></div>
+            <div><dt>What it leads to</dt><dd>{finding.impact}</dd></div>
+            <div><dt>When it is harmless</dt><dd>{finding.benign}</dd></div>
+            <div><dt>Next step</dt><dd>{finding.investigate}</dd></div>
+            <div><dt>Standards</dt><dd translate="no">{[finding.cwe, ...finding.owasp].filter(Boolean).join(", ")}</dd></div>
+          </dl>
+        </div>
+      </details>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { overflow: hidden; }
+  li + li { border-top: 1px solid var(--line); }
+  summary { display: grid; grid-template-columns: 0.7rem minmax(0, 1fr) 13rem 17rem; gap: 0.75rem; align-items: center; min-height: 2.6rem; padding: 0.35rem 1.1rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { background: var(--ground); }
+  summary:focus-visible { outline-offset: -3px; }
+  b { font-weight: 620; }
+  i { width: 0.7rem; height: 0.7rem; border: 2px solid var(--fill-tone); border-radius: 50%; }
+  i.sure { background: var(--fill-tone); }
+  .level { color: var(--tone); font-size: 0.8125rem; font-weight: 620; }
+  .level::first-letter { text-transform: uppercase; }
+  summary code { color: var(--ink-soft); font-size: 0.82rem; overflow-wrap: anywhere; }
+  .more { padding: 0.6rem 1.1rem 0.9rem 2.55rem; font-size: 0.875rem; }
+  pre { overflow-x: auto; padding: 0.5rem 0.8rem; border-radius: 0.55rem; background: var(--flaw-field); color: var(--flaw); }
+  dl { display: grid; gap: 0.3rem; margin-top: 0.6rem; }
+  dl div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.75rem; }
+  dt { font-weight: 640; }
+  dd { max-width: 80ch; }
+  @media (max-width: 56rem) {
+    summary { grid-template-columns: 0.7rem minmax(0, 1fr); gap: 0 0.75rem; padding-block: 0.5rem; }
+    .level, summary code { grid-column: 2; }
+    .more { padding-left: 1.1rem; }
+    dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+</style>

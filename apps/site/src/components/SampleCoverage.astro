@@ -1,0 +1,34 @@
+---
+import { areas } from "../lib/sample";
+
+const answers: Record<string, { text: string; look: string }> = {
+  CompletedWithFindings: { text: "Checked, something found", look: "found" },
+  CompletedNoFindings: { text: "Checked, nothing found", look: "clean" },
+  NotRun: { text: "Not needed here", look: "none" },
+};
+const name = (text: string): string => text.replace(/^./, (letter) => letter.toUpperCase()).replace("Api", "API").replace("Ai-llm", "AI and LLM").replace("Ci-cd", "CI/CD").replaceAll("-", " ");
+const rows = areas.map(({ name: id, status, explanation }) => {
+  const answer = answers[status];
+  if (!answer) throw new Error(`The sample report has a new state: ${status}`);
+  return { name: name(id), explanation, ...answer };
+});
+---
+
+<p class="note">Every report says what was looked at, and what it can’t see. “Nothing found” doesn’t mean that nothing is there.</p>
+<ul class="surface">
+  {rows.map(({ name: title, text, look, explanation }) => <li><b>{title}</b><span class={look}>{text}</span><p>{explanation}</p></li>)}
+</ul>
+
+<style>
+  .note { max-width: none; margin-bottom: 0.7rem; color: var(--ink-soft); }
+  ul { overflow: hidden; }
+  li { display: grid; grid-template-columns: 12rem 14rem minmax(0, 1fr); gap: 0.1rem 1rem; align-items: center; padding: 0.4rem 1.1rem; font-size: 0.875rem; }
+  li + li { border-top: 1px solid var(--line); }
+  b { font-weight: 640; }
+  span { font-size: 0.8125rem; font-weight: 620; }
+  .found { color: var(--high); }
+  .clean { color: var(--good); }
+  .none, li p { color: var(--ink-soft); }
+  li p { max-width: none; }
+  @media (max-width: 56rem) { li { grid-template-columns: minmax(0, 1fr) auto; } li p { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,31 @@
+---
+import { steps } from "../lib/sample";
+import Check from "./Check.astro";
+---
+
+<ol>
+  {steps.map(({ title, level, severity, place, why, todo, check }, at) => (
+    <li class:list={["surface", severity]}>
+      <h2><span aria-hidden="true">{at + 1}</span>{title}</h2>
+      <p class="level">{level} <code translate="no">{place}</code></p>
+      <p>{why}</p>
+      <h3>What to do</h3>
+      <ul>{todo.map((row) => <li>{row}</li>)}</ul>
+      <p class="proof"><Check /><span><b>How to check it.</b> {check}</span></p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  ol > li { padding: 0.85rem 1.1rem; font-size: 0.875rem; }
+  h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; line-height: 1.3; }
+  h2 span { display: grid; flex: none; place-items: center; width: 1.7rem; height: 1.7rem; border: 2px solid var(--fill-tone); border-radius: 50%; color: var(--tone); font-size: 0.8125rem; }
+  h3 { margin-top: 0.5rem; color: var(--low); font-size: 0.875rem; }
+  .level { margin-block: 0.3rem; color: var(--tone); font-weight: 620; }
+  code { margin-left: 0.4rem; color: var(--ink-soft); font-weight: 400; overflow-wrap: anywhere; }
+  ul { padding-left: 1.1rem; list-style: disc; }
+  .proof { display: flex; gap: 0.55rem; margin-top: 0.5rem; }
+  .proof b { color: var(--good); }
+  @media (max-width: 62rem) { ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

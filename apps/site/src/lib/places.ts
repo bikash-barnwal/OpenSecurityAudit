@@ -15,4 +15,4 @@ const pages = docs.flatMap(({ title, href, file }) => {
 });
 
 /** Everything the search can open: parts of the start page, docs pages and their headings. */
-export const places = [...sections.map(({ id, label }) => ({ title: label, page: "Start page", href: `/#${id}` })), ...pages];
+export const places = [...sections.map(({ id, label }) => ({ title: label, page: "Start page", href: `/#${id}` })), { title: "Sample report", page: "Real result of a scan", href: "/sample/" }, ...pages];

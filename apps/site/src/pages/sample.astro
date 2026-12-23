@@ -1,0 +1,32 @@
+---
+import SampleCoverage from "../components/SampleCoverage.astro";
+import SampleFindings from "../components/SampleFindings.astro";
+import SampleHead from "../components/SampleHead.astro";
+import SamplePaths from "../components/SamplePaths.astro";
+import SampleSteps from "../components/SampleSteps.astro";
+import Page from "../layouts/Page.astro";
+import { areas, findings, paths, steps } from "../lib/sample";
+
+const tabs = [
+  { id: "fix-first", label: "Fix first", count: steps.length, Part: SampleSteps },
+  { id: "all-findings", label: "All findings", count: findings.length, Part: SampleFindings },
+  { id: "attack-paths", label: "Attack paths", count: paths.length, Part: SamplePaths },
+  { id: "coverage", label: "What was checked", count: areas.length, Part: SampleCoverage },
+];
+---
+
+<Page title="Sample report: OpenSecurityAudit" description="A real security report of a sample app: what to fix first, all findings, attack paths and what was checked.">
+  <SampleHead />
+  <section class="report" data-tabs aria-label="The report">
+    <div class="tab-row" role="tablist" aria-label="Parts of the report">
+      {tabs.map(({ id, label, count }, at) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}>{label} <span>{count}</span></button>
+      ))}
+    </div>
+    {tabs.map(({ id, Part }, at) => <div role="tabpanel" id={id} aria-labelledby={`tab-${id}`} tabindex="0" hidden={at !== 0}><Part /></div>)}
+  </section>
+</Page>
+
+<style>
+  .report { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0.9rem auto 0; padding-inline: var(--gutter); }
+</style>

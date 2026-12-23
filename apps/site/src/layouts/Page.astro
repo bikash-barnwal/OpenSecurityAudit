@@ -4,9 +4,11 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/glass.css";
+import CookieNotice from "../components/CookieNotice.astro";
 import Dock from "../components/Dock.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import Toast from "../components/Toast.astro";
 import TopBar from "../components/TopBar.astro";
 import { product } from "../data/product";
 import { barColor } from "../data/theme";
@@ -41,6 +43,11 @@ const { title = product.title, description = product.description } = Astro.props
     <main id="main"><slot /></main>
     <SiteFooter />
     <Dock />
+    <CookieNotice />
     <SearchDialog />
+    <Toast />
+    <script>
+      import "../client/main";
+    </script>
   </body>
 </html>

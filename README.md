@@ -16,7 +16,11 @@ It never uploads your code, never changes it and never runs it.
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-0b4a5c.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12+-0b4a5c.svg)](pyproject.toml)
 
-[Website](https://opensecurityaudit.vercel.app) · [Docs](https://opensecurityaudit.vercel.app/docs/) · [Example report](examples/report/OpenSecurityAudit.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/bikash-barnwal/OpenSecurityAudit/releases)
+[Website](https://opensecurityaudit.vercel.app) · [Docs](https://opensecurityaudit.vercel.app/docs/) · [Sample report](https://opensecurityaudit.vercel.app/sample/) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/bikash-barnwal/OpenSecurityAudit/releases)
+
+<a href="https://opensecurityaudit.vercel.app/#video"><img src="https://opensecurityaudit.vercel.app/video/readme.jpg" width="720" alt="Play the video: how a scan finds an SQL injection and how one changed line fixes it" /></a>
+
+**[Watch how it works](https://opensecurityaudit.vercel.app/#video)** (1:49, with sound and captions)
 
 </div>
 

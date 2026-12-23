@@ -1,24 +1,24 @@
 ---
-import { history, version } from "../lib/release";
+import { product } from "../data/product";
+import { history } from "../lib/release";
 ---
 
 <section class="band" id="versions">
-  <h2>Version {version}</h2>
-  <p class="lead">Every version keeps its number, its files and its list of changes, so you can stay on the one you trust.</p>
-  <ul class="releases">
-    {history.slice(0, 5).map(({ version: number, changes }) => (
-      <li>
-        <h3>{number}</h3>
-        <ul>{changes.map((change) => <li>{change}</li>)}</ul>
-      </li>
-    ))}
-  </ul>
+  <div class="line">
+    <h2>Versions</h2>
+    <ol>{history.slice(0, 5).map(({ version }, at) => <li class:list={{ now: at === 0 }}>{version}</li>)}</ol>
+    <a class="all" href={`${product.repository}/blob/main/CHANGELOG.md`}>See all changes</a>
+  </div>
 </section>
 
 <style>
-  .releases { margin-top: 1.5rem; }
-  .releases > li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding-block: 1.4rem; border-top: 2px solid var(--line); }
-  .releases ul li + li { margin-top: 0.5rem; }
-  .releases ul li { max-width: 72ch; }
-  @media (max-width: 40rem) { .releases > li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2rem; }
+  ol { flex: 1 1 18rem; display: flex; align-items: center; }
+  li { position: relative; flex: 1; padding-top: 1.3rem; }
+  li::before { content: ""; position: absolute; top: 0.45rem; left: 0; right: 0; border-top: 3px solid var(--line); }
+  li::after { content: ""; position: absolute; top: 0; left: 0; width: 1rem; height: 1rem; border: 3px solid var(--low-fill); border-radius: 50%; background: var(--ground); }
+  li.now::after { border-color: var(--good); background: var(--good); }
+  li.now { color: var(--good); font-weight: 700; }
+  .all { display: inline-flex; align-items: center; min-height: 2rem; }
+  .all { color: var(--action); font-weight: 620; }
 </style>

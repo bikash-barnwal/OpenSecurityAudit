@@ -1,13 +1,22 @@
+/* Arial in the measures of Schibsted Grotesk, so that no line moves when the real font arrives. */
+@font-face { font-family: "Sans Stand-in"; src: local("Arial"), local("Liberation Sans"); font-weight: 400 599; size-adjust: 104.6%; ascent-override: 93.7%; descent-override: 24.9%; line-gap-override: 0%; }
+@font-face { font-family: "Sans Stand-in"; src: local("Arial Bold"), local("Liberation Sans Bold"); font-weight: 600 900; size-adjust: 100.3%; ascent-override: 97.7%; descent-override: 25.9%; line-gap-override: 0%; }
+
 /* Shared by the website and, later, the local interface. */
 :root {
   color-scheme: light dark;
-  --ground: light-dark(#cfe6ea, #0c2f3b);
-  --ground-deep: light-dark(#a9d3da, #071f29);
-  --glow-warm: light-dark(#ffc9ad, #8a4436);
-  --glow-light: light-dark(#fdf0c2, #1f6470);
-  --ink: light-dark(#0a2a35, #eef8f8);
+  --ground: light-dark(#f2f6f6, #071d25);
+  --surface: light-dark(#ffffff, #0d2b36);
+  --ink: light-dark(#0a2a35, #eaf5f5);
   --ink-soft: light-dark(#27505d, #bcd8dc);
-  --solid: light-dark(#ffffff, #0a2630);
+  --solid: light-dark(#ffffff, #0d2b36);
+  /* The dark petrol of the logo. The opening and the footer stand on it in both themes. */
+  --band: light-dark(#0b3946, #0a2933);
+  --band-light: light-dark(#15596a, #124352);
+  --band-ink: #f0f9f9;
+  --band-soft: #b5d3d8;
+  --band-line: rgb(200 236 240 / 22%);
+  --mark: #ffb9a6;
   --glass: light-dark(rgb(255 255 255 / 58%), rgb(18 60 73 / 58%));
   --glass-dense: light-dark(rgb(255 255 255 / 84%), rgb(8 34 44 / 82%));
   --glass-solid: light-dark(#f4fafb, #0f3642);
@@ -19,16 +28,29 @@
   --action-ink: light-dark(#ffffff, #06232d);
   --flaw: light-dark(#b3261e, #ffb3a4);
   --flaw-field: light-dark(#ffe1da, #5a2620);
+  /* Each color has one meaning: how bad a finding is, or that something is safe. */
+  --critical: light-dark(#c4201a, #ff8d82);
+  --high: light-dark(#b34700, #ffab66);
+  --medium: light-dark(#866000, #f3cf5e);
+  --low: light-dark(#1b62b8, #8fc1ff);
+  /* The same four for bars and dots, which may be brighter than text. */
+  --critical-fill: light-dark(#e0312a, #ff7a6e);
+  --high-fill: light-dark(#f27a1a, #ff9f4d);
+  --medium-fill: light-dark(#f5b800, #f3cf5e);
+  --low-fill: light-dark(#2f7de0, #6fb0ff);
+  --good: light-dark(#0f7340, #6fdd9c);
+  --good-field: light-dark(#e2f6e9, #0f3a28);
   --sure: light-dark(#0a5566, #a5e6ec);
   --shadow: 0 1.25rem 2.75rem -1.25rem light-dark(rgb(7 48 61 / 38%), rgb(0 0 0 / 70%));
   /* One recipe for every glass surface: bright rim on top, light pooling at the bottom, thin outline, soft shadow. */
   --glass-light: inset 0 1.5px 1px var(--rim), inset 0 0 0 1px var(--rim-soft), inset 0 -0.4rem 0.9rem -0.4rem var(--pool), 0 0 0 1px var(--line), var(--shadow);
-  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --sans: "Schibsted Grotesk Variable", "Sans Stand-in", system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --round-large: 1.75rem;
-  --round: 1rem;
+  --page: 70rem;
+  --round-large: 0.9rem;
+  --round: 0.75rem;
   --dock-space: 6.5rem;
-  --gutter: max(1rem, 5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --gutter: max(1rem, 3vw, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 :root[data-theme="light"] { color-scheme: light; }
