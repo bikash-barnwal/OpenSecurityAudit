@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.2.1
+
+- Fixed: on Windows, `npx opensecurityaudit scan .` in a folder below `\\wsl.localhost` scanned the Windows folder instead of the project. When the folder isn't known, the command stops and asks for the full path.
+- Fixed: on Windows, Linux paths such as `/home/me/app` were refused. A path that starts with `/` now always means the Linux folder.
 - The code is public. Every change needs an issue with documentation that the owner approved, and a pull request that the owner reviewed.
 - npm package: `npx opensecurityaudit scan .` installs the scanner on first use, with a fixed hash for every download. It has no install scripts and no npm dependencies.
 
