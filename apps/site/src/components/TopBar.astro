@@ -1,18 +1,24 @@
 ---
 import { product } from "../data/product";
+import Links from "./Links.astro";
 ---
 
-<header>
+<header class="on-band">
+  <div class="inner">
   <a class="brand" href="/" translate="no"><img src="/logo.svg" alt="" width="32" height="32" />{product.name}</a>
-  <button type="button" class="glass" data-open-search hidden aria-keyshortcuts="Control+K Meta+K">Search <kbd data-key aria-hidden="true">Ctrl K</kbd></button>
+  <div class="right"><Links />
+  <button type="button" class="glass" data-open-search hidden aria-keyshortcuts="Control+K Meta+K">Search <kbd data-key aria-hidden="true">Ctrl K</kbd></button></div>
+  </div>
 </header>
 
 <style>
-  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; max-width: calc(75rem + 2 * var(--gutter)); margin: 1rem auto 0; padding-inline: var(--gutter); }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding-block: 0.75rem; padding-inline: var(--gutter); }
   .brand { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
-  img { border-radius: 9px; }
-  button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; color: inherit; font: inherit; font-size: 0.95rem; cursor: pointer; }
+  img { border-radius: 9px; box-shadow: 0 0 0 1px var(--band-line); }
+  button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
   button[hidden] { display: none; }
   kbd { margin-left: 0.4rem; color: var(--ink-soft); font: 0.8rem var(--mono); }
+  .right { display: flex; align-items: center; gap: 0.5rem; }
+  @media (max-width: 48rem) { .right :global(.links) { display: none; } }
   @media (max-width: 30rem) { kbd { display: none; } }
 </style>

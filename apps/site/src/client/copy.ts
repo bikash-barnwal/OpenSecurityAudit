@@ -1,3 +1,5 @@
+import { showToast } from "./toast";
+
 const shown = 2000;
 
 async function copy(button: HTMLButtonElement): Promise<void> {
@@ -8,7 +10,7 @@ async function copy(button: HTMLButtonElement): Promise<void> {
   try {
     await navigator.clipboard.writeText(code.textContent.trim());
     button.dataset.state = "done";
-    status.textContent = "Copied";
+    showToast("copied", 5000);
   } catch {
     // The browser refused, so mark the text for Ctrl+C.
     getSelection()?.selectAllChildren(code);

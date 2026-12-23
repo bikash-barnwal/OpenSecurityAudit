@@ -1,10 +1,11 @@
+/** The examples are titles and severities of real rules, from src/opensecurityaudit/core/registry.py. */
 export const checks = [
-  { title: "Your own code", text: "Injection, unsafe file access, weak login checks, broken encryption. Python, JavaScript and TypeScript are followed across files." },
-  { title: "Packages", text: "Known flaws, hostile packages and unsafe lockfiles in eight package systems." },
-  { title: "Secrets", text: "Keys, passwords and tokens, also in old commits if you ask for it. They are masked in every report." },
-  { title: "Pipelines", text: "GitHub Actions and GitLab jobs that let strangers run code or read secrets." },
-  { title: "Cloud and containers", text: "Docker, Kubernetes, Terraform and nginx settings that open too much." },
-  { title: "AI tools", text: "Agent hooks, MCP servers and prompts that can turn an assistant against you." },
+  { title: "Your own code", examples: [{ name: "Outside input is part of the SQL text", severity: "critical" }, { name: "Token signature is not checked", severity: "critical" }] },
+  { title: "Packages", examples: [{ name: "Package version with a flaw that attackers use", severity: "critical" }, { name: "Package name looks like a popular one", severity: "high" }] },
+  { title: "Secrets", examples: [{ name: "Private key in the repository", severity: "critical" }, { name: "Secret in the Git history", severity: "high" }] },
+  { title: "Pipelines", examples: [{ name: "Privileged workflow runs a stranger’s code", severity: "critical" }, { name: "Job token can write to everything", severity: "medium" }] },
+  { title: "Cloud and containers", examples: [{ name: "Storage open to the public", severity: "high" }, { name: "Cloud role trusts any GitHub repository", severity: "critical" }] },
+  { title: "AI tools", examples: [{ name: "AI coding agent hook runs a command", severity: "high" }, { name: "Hidden or hostile instructions for an AI agent", severity: "high" }] },
 ] as const;
 
 export const languages = {

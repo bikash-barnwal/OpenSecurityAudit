@@ -1,0 +1,73 @@
+---
+import { trials } from "../data/trials";
+import Check from "./Check.astro";
+import Glyph from "./Glyph.astro";
+---
+
+<section class="band" id="how">
+  <h2>Go on, try to break it</h2>
+  <div class="surface box" data-tabs>
+    <div class="tab-row" role="tablist" aria-label="Attacks to try">
+      {trials.map(({ id, label, icon }, at) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}><Glyph name={icon} />{label}</button>
+      ))}
+    </div>
+    {trials.map(({ id, icon, side, why, proof, href }, at) => (
+      <div class:list={["trial", side]} role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={at !== 0}>
+        <div class="stage" aria-hidden="true">
+          <span class="node"><Glyph name="folder" />Your code</span>
+          <span class="way way-left"><i><Glyph name={icon} /></i><b><Glyph name="close" /></b></span>
+          <span class="sandbox"><em><Glyph name="lock" />Sandbox</em><span class="node scanner"><Glyph name="list" />Scanner</span></span>
+          <span class="way way-right"><i><Glyph name={icon} /></i><b><Glyph name="close" /></b></span>
+          <span class="node"><Glyph name="globe" />Internet</span>
+        </div>
+        <p><strong>Blocked.</strong> {why} <a href={href}><Check />{proof}</a></p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .box { overflow: hidden; margin-top: 0.8rem; }
+
+  .stage { display: grid; grid-template-columns: 7.5rem minmax(3rem, 1fr) minmax(9rem, 15rem) minmax(3rem, 1fr) 7.5rem; align-items: center; max-width: 62rem; margin-inline: auto; padding: 1.1rem 1.25rem 0.6rem; }
+  .node { display: grid; justify-items: center; gap: 0.35rem; padding: 0.8rem 0.4rem; border: 1.5px solid var(--line); border-radius: var(--round); background: var(--solid); font-size: 0.875rem; font-weight: 640; }
+  .node :global(svg) { width: 1.9rem; height: 1.9rem; color: var(--low); }
+  .sandbox { padding: 0.5rem 1.4rem 1.2rem; border: 3px solid var(--good); border-radius: var(--round-large); background: var(--good-field); }
+  em { display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-bottom: 0.4rem; color: var(--good); font-size: 0.8125rem; font-style: normal; font-weight: 660; }
+  em :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .scanner :global(svg) { color: var(--good); }
+
+  .way { position: relative; height: 3.25rem; }
+  .way::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 3px dotted var(--line); }
+  .way i, .way b { position: absolute; top: 50%; display: none; place-items: center; border-radius: 50%; translate: -50% -50%; }
+  .way i { left: 50%; width: 2.6rem; height: 2.6rem; background: var(--flaw-field); color: var(--flaw); }
+  .way b { width: 1.9rem; height: 1.9rem; background: var(--critical-fill); color: light-dark(#fff, #071d25); box-shadow: 0 0 0 0.3rem var(--flaw-field); }
+  .way b :global(svg) { width: 1.1rem; height: 1.1rem; stroke-width: 3; }
+  .way-left b { left: 100%; }
+  .way-right b { left: 0; }
+  .left .way-left :is(i, b), .right .way-right :is(i, b) { display: grid; }
+
+  .trial > p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem 0.6rem; max-width: none; padding: 0.3rem 1.1rem 0.9rem; }
+  strong { color: var(--critical); }
+  p a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; color: var(--good); font-weight: 640; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .right .way-right i { animation: out 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .left .way-left i { animation: in 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .way b { animation: stop 2.6s infinite; }
+    .trial:not([hidden]) .sandbox { animation: hold 2.6s infinite; }
+  }
+  /* Each thing starts at its own end and bounces off the wall of the sandbox. */
+  @keyframes in { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 42% { left: 82%; } 60%, 80% { left: 50%; opacity: 1; } 100% { left: 50%; opacity: 0; } }
+  @keyframes out { 0% { left: -45%; opacity: 0; } 10% { opacity: 1; } 42% { left: -12%; } 60%, 80% { left: -30%; opacity: 1; } 100% { left: -30%; opacity: 0; } }
+  @keyframes stop { 0%, 38% { scale: 0; } 48% { scale: 1.25; } 56%, 92% { scale: 1; } 100% { scale: 0; } }
+  @keyframes hold { 0%, 40%, 60%, 100% { box-shadow: 0 0 0 0 transparent; } 46% { box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--good) 28%, transparent); } }
+
+  @media (max-width: 40rem) {
+    .stage { grid-template-columns: 4.6rem minmax(1.6rem, 1fr) minmax(6.4rem, 8rem) minmax(1.6rem, 1fr) 4.6rem; padding-inline: 0.7rem; }
+    .node { font-size: 0.8rem; }
+    .sandbox { padding: 0.4rem 0.6rem 0.7rem; }
+    .way i { width: 2rem; height: 2rem; }
+  }
+</style>

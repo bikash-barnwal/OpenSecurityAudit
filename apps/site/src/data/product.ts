@@ -5,15 +5,18 @@ export const product = {
     "Scans your code for security flaws on your own machine. The code is never uploaded, changed or run.",
   owner: "Bikash Prasad Barnwal",
   repository: "https://github.com/bikash-barnwal/OpenSecurityAudit",
-  wordmark: "OPEN SECURITY CODE",
+  package: "https://www.npmjs.com/package/opensecurityaudit",
+  wordmark: "OpenSecurityAudit",
   email: "bikashprasadbarnwal@gmail.com",
 } as const;
 
 export const sections = [
-  { id: "how", label: "How it works" },
-  { id: "start", label: "Start" },
-  { id: "package", label: "npm package" },
+  { id: "report", label: "The report" },
+  { id: "how", label: "Try to break it" },
+  { id: "video", label: "Video" },
   { id: "checks", label: "Checks" },
   { id: "results", label: "Results" },
+  { id: "standards", label: "Standards" },
+  { id: "start", label: "Install" },
   { id: "versions", label: "Versions" },
 ] as const;

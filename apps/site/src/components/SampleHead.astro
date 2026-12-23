@@ -1,0 +1,63 @@
+---
+import { product } from "../data/product";
+import { facts, findings, isStrong, severities } from "../lib/sample";
+import Check from "./Check.astro";
+
+const rows = severities.map((severity) => {
+  const all = findings.filter((finding) => finding.severity === severity);
+  const strong = all.filter(isStrong).length;
+  return { severity, strong, possible: all.length - strong };
+});
+const files = [
+  { name: "FIX-FIRST.md", about: "one page to start with" },
+  { name: "OpenSecurityAudit.md", about: "everything, for people" },
+  { name: "findings.json", about: "for your own tools" },
+  { name: "findings.sarif", about: "for editors and GitHub" },
+];
+---
+
+<section class="head on-band">
+  <div class="inner">
+    <div>
+      <h1>This is what you get</h1>
+      <p>A real scan of our sample app, which has flaws on purpose.</p>
+      <ul class="facts">
+        <li><Check />{facts.ruleset_rules} rules in {facts.seconds} seconds</li>
+        {facts.sandbox.level === "enforced" && <li><Check />Ran in the sandbox</li>}
+        {facts.target_unchanged !== false && <li><Check />Code unchanged</li>}
+      </ul>
+      <ul class="files" aria-label="Files of the report">
+        {files.map(({ name, about }) => <li><a href={`${product.repository}/blob/main/examples/report/${name}`} translate="no">{name}</a> <span>{about}</span></li>)}
+      </ul>
+    </div>
+    <div class="surface verdict">
+      <p><b>Act now:</b> at least one critical weakness has strong evidence.</p>
+      <table>
+        <thead><tr><th scope="col">{findings.length} findings</th><th scope="col">Strong evidence</th><th scope="col">Possible</th></tr></thead>
+        <tbody>{rows.map(({ severity, strong, possible }) => <tr class={severity}><th scope="row"><i></i>{severity}</th><td>{strong}</td><td class="maybe">{possible}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { padding: clamp(1rem, 2.5vw, 1.75rem) var(--gutter) clamp(1.25rem, 2.5vw, 2rem); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 4vw, 4rem); align-items: center; max-width: var(--page); margin-inline: auto; }
+  .inner p { margin-top: 0.5rem; }
+  .facts { --tick: #7be3a5; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.6rem; font-size: 0.875rem; font-weight: 620; }
+  .facts li { display: flex; align-items: center; gap: 0.4rem; }
+  .files { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; margin-top: 0.7rem; color: var(--band-soft); font-size: 0.8125rem; }
+  .files a { display: inline-block; padding-block: 0.2rem; color: var(--band-ink); font: 0.8125rem var(--mono); }
+  .verdict { padding: 0.8rem 1.1rem 0.5rem; color: var(--ink); }
+  .verdict p { margin: 0; }
+  .verdict p b { color: var(--critical); }
+  table { width: 100%; margin-top: 0.4rem; border-collapse: collapse; }
+  th, td { padding: 0.35rem 0; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  thead th { border: 0; font-size: 0.8125rem; font-weight: 620; color: var(--ink-soft); }
+  th:first-child { text-align: left; }
+  tbody th, tbody td { color: var(--tone); font-weight: 680; }
+  tbody th::first-letter { text-transform: uppercase; }
+  td.maybe { font-weight: 480; }
+  i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.55rem; border-radius: 50%; background: var(--fill-tone); }
+  @media (max-width: 56rem) { .inner { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,52 @@
+---
+import type { TipStory } from "../data/tips";
+import Glyph from "./Glyph.astro";
+
+/** A question mark that opens a small moving picture. Hover, click, touch and keyboard all open it. Without a script a click still does. */
+interface Props {
+  id: string;
+  story: TipStory;
+}
+const { id, story } = Astro.props;
+---
+
+<button type="button" class="ask" popovertarget={`tip-${id}`} popovertargetaction="show" aria-label={`About: ${story.title}`} data-tip-for={`tip-${id}`}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 1.9M12 17v.1" /></svg></button>
+<div class:list={["tip", story.end]} id={`tip-${id}`} popover role="note">
+  <ol>
+    {story.steps.map(({ icon, label }) => <li><span class="spot"><Glyph name={icon} /></span>{label}</li>)}
+  </ol>
+  <p>{story.note}</p>
+</div>
+
+<style>
+  .ask { flex: none; margin-left: 0.2rem; display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); vertical-align: middle; cursor: pointer; transition: color 140ms, scale 180ms, background 140ms; }
+  .ask:hover, .ask[data-open] { background: var(--action); color: var(--action-ink); scale: 1.08; }
+  .ask svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tip { --end: var(--critical); --field: var(--flaw-field); width: min(18.5rem, calc(100vw - 2rem)); padding: 1rem 1rem 0.8rem; border: 1.5px solid var(--action); border-radius: 0.9rem; background: var(--solid); color: var(--ink); box-shadow: var(--shadow); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; overflow: visible; }
+  .tip.good { --end: var(--good); --field: var(--good-field); }
+  @supports (position-area: bottom) { .tip { inset: auto; margin: 0.7rem 0.6rem; position-area: bottom; position-try-fallbacks: flip-block, bottom span-right, bottom span-left, top span-right, top span-left; } }
+  /* The notch. The script tells it where the question mark is. */
+  .tip[data-side]::before { content: ""; position: absolute; left: var(--notch); width: 0.85rem; height: 0.85rem; border: solid var(--action); border-width: 1.5px 0 0 1.5px; border-radius: 0.2rem 0 0; background: var(--solid); translate: -50% 0; }
+  .tip[data-side="below"]::before { top: -0.5rem; rotate: 45deg; }
+  .tip[data-side="above"]::before { bottom: -0.5rem; rotate: 225deg; }
+
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+  ol::before { content: ""; position: absolute; top: 1.45rem; left: 17%; right: 17%; border-top: 2px dashed var(--line); }
+  ol::after { content: ""; position: absolute; top: 1.15rem; left: 17%; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--end); opacity: 0; translate: -50% 0; }
+  li { display: grid; justify-items: center; gap: 0.35rem; font-weight: 620; text-align: center; }
+  .spot { position: relative; z-index: 1; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--solid); color: var(--action); }
+  li:last-child .spot { border-color: var(--end); background: var(--field); color: var(--end); }
+  p { margin-top: 0.65rem; color: var(--ink-soft); text-align: center; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tip:popover-open { animation: arrive 200ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+    .tip:popover-open ol::after { animation: travel 2.4s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+    .tip:popover-open .spot { animation: beat 2.4s infinite; }
+    .tip:popover-open li:nth-child(2) .spot { animation-delay: 0.75s; }
+    .tip:popover-open li:nth-child(3) .spot { animation-delay: 1.5s; }
+  }
+  @keyframes arrive { from { opacity: 0; scale: 0.94; } }
+  @keyframes travel { 0% { left: 17%; opacity: 0; } 8% { opacity: 1; } 32%, 42% { left: 50%; } 70% { left: 83%; opacity: 1; } 78%, 100% { left: 83%; opacity: 0; } }
+  @keyframes beat { 0%, 24%, 100% { scale: 1; } 10% { scale: 1.12; } }
+</style>

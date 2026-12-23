@@ -1,0 +1,57 @@
+---
+import { lists, numbers, rulesOfOthers } from "../data/standards";
+import Glyph from "./Glyph.astro";
+---
+
+<section class="band" id="standards">
+  <h2>Mapped to the standards auditors use</h2>
+  <ul class="numbers">{numbers.map(({ value, label }) => <li><b>{value}</b> {label}</li>)}</ul>
+  <div class="split">
+    <div class="surface box">
+      <h3>Risks with at least one rule</h3>
+      <ul class="lists">
+        {lists.map(({ name, edition, about, covered }) => (
+          <li>
+            <span class="name"><b>{name}</b> <span>{edition}, {about.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())}</span></span>
+            <svg viewBox="0 0 119 8" aria-hidden="true">{Array.from({ length: 10 }, (_, at) => <rect class:list={{ on: at < covered, all: covered === 10 }} x={at * 12} width="11" height="8" rx="2" />)}</svg>
+            <b class:list={["score", { all: covered === 10 }]}>{covered} of 10</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="surface box">
+      <h3>Evidence for your audit</h3>
+      <ul class="others">
+        {rulesOfOthers.map(({ name, asks, where, gives, icon }) => (
+          <li><span><b>{name}</b> <span class="where">{where}</span><br /><span class="asks">{asks}</span></span><span class="gives"><Glyph name={icon} />{gives}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="honest"><Glyph name="alert" /><span>This helps with these steps. It isn’t a certificate, and no tool alone makes you compliant.</span></p>
+</section>
+
+<style>
+  .numbers { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; margin-top: 0.5rem; color: var(--ink-soft); }
+  .numbers b { color: var(--low); font-size: 1.5rem; font-weight: 720; letter-spacing: -0.03em; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.7rem; }
+  .box { padding: 0.9rem 1.1rem 0.4rem; }
+  .lists li, .others li { display: grid; align-items: center; gap: 0.3rem 1rem; min-height: 3.5rem; padding-block: 0.45rem; border-top: 1px solid var(--line); }
+  h3 { padding-bottom: 0.7rem; }
+  .lists li { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 4.2rem; }
+  .name span, .asks { color: var(--ink-soft); font-size: 0.8125rem; }
+  .name span { display: block; }
+  svg rect { fill: var(--line); }
+  svg rect.on { fill: var(--low-fill); }
+  svg rect.on.all { fill: light-dark(#1d9a58, #6fdd9c); }
+  .score { color: var(--low); text-align: right; font-variant-numeric: tabular-nums; }
+  .score.all { color: var(--good); }
+  .others li { grid-template-columns: minmax(0, 1fr) auto; min-height: 4.375rem; }
+  .where { color: var(--ink-soft); font: 0.82rem var(--mono); }
+  .gives { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--good-field); color: var(--good); font-size: 0.8125rem; font-weight: 640; white-space: nowrap; }
+  .gives :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .honest { display: flex; align-items: center; gap: 0.5rem; max-width: var(--page); margin-top: 0.7rem; font-size: 0.875rem; }
+  .honest :global(svg) { color: var(--medium); }
+  @media (max-width: 62rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) { .lists li { grid-template-columns: minmax(0, 1fr) 4.2rem; } .lists svg { grid-row: 2; grid-column: 1 / -1; } .others li { grid-template-columns: minmax(0, 1fr); } .gives { justify-self: start; } }
+</style>

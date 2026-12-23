@@ -4,22 +4,21 @@ import CopyButton from "./CopyButton.astro";
 interface Props {
   task: string;
   line: string;
-  copyable?: boolean;
 }
-const { task, line, copyable = true } = Astro.props;
+const { task, line } = Astro.props;
 ---
 
 <li data-command>
-  <p>{task}<span role="status"></span></p>
-  <div class="row">
-    <code translate="no">{line}</code>
-    {copyable && <CopyButton label={`Copy command: ${task}`} />}
+  <span class="task">{task}</span>
+  <div class="field">
+    <code translate="no" tabindex="0">{line}</code>
+    <span class="said" role="status"></span>
+    <CopyButton label={`Copy command: ${task}`} />
   </div>
 </li>
 
 <style>
-  p { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.98rem; font-weight: 620; }
-  p span { color: var(--sure); }
-  .row { display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border: 1px solid var(--line); border-radius: var(--round); }
-  code { flex: 1; padding-block: 0.5rem; line-height: 1.55; overflow-wrap: anywhere; }
+  li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 0.25rem 0.75rem; }
+  .task { font-size: 0.8125rem; line-height: 1.3; }
+  @media (max-width: 40rem) { li { grid-template-columns: minmax(0, 1fr); } }
 </style>

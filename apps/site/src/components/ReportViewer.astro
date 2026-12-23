@@ -1,0 +1,95 @@
+---
+import { findings, report } from "../data/findings";
+import Check from "./Check.astro";
+
+let start = 0;
+const parts = report.counts.map(({ name, value }) => {
+  const part = { name, x: start, width: start + value === report.total ? value : value - 0.25 };
+  start += value;
+  return part;
+});
+---
+
+<div class="frame" data-tabs>
+  <div class="summary">
+    <p><b>{report.total} findings</b> in {report.seconds} seconds</p>
+    <ul>{report.counts.map(({ name, value }) => <li class={name}><b>{value}</b> {name}</li>)}</ul>
+  </div>
+  <svg class="share" viewBox={`0 0 ${report.total} 1`} preserveAspectRatio="none" aria-hidden="true">{parts.map(({ name, x, width }) => <rect class={name} x={x} width={width} height="1" />)}</svg>
+  <div class="body">
+    <div class="list" role="tablist" aria-label="Findings" aria-orientation="vertical">
+      {findings.map(({ id, title, severity, certainty }, at) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}>
+          <b>{title}</b>
+          <span class="level"><i class:list={[severity.toLowerCase(), { sure: certainty === "Strong evidence" }]}></i>{severity}, {certainty.toLowerCase()}</span>
+        </button>
+      ))}
+    </div>
+    {findings.map((finding, at) => (
+      <div class="detail" role="tabpanel" id={finding.id} aria-labelledby={`tab-${finding.id}`} hidden={at !== 0}>
+        <p class="place" translate="no">{finding.file}:{finding.flawedLine}</p>
+        <div class="code" tabindex="0" role="region" aria-label={`Code of ${finding.id}`}>
+          <pre translate="no"><code>{finding.code.map((row, index) => {
+            const number = finding.firstLine + index;
+            return <span class:list={["row", { flawed: number === finding.flawedLine }]}><i aria-hidden="true">{number}</i>{row}{"\n"}</span>;
+          })}</code></pre>
+        </div>
+        <dl>
+          <div><dt class="why">Why it matters</dt><dd>{finding.impact}</dd></div>
+          <div><dt class="fix">{finding.certainty === "Possible" ? "What to look at" : "How to fix it"}</dt><dd>{finding.fix}</dd></div>
+          {finding.check && <div><dt class="proof"><Check />How to check</dt><dd>{finding.check}</dd></div>}
+        </dl>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--round-large); background: var(--surface); box-shadow: 0 2rem 4rem -2rem rgb(3 26 34 / 55%); }
+  .summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; padding: 0.55rem 1.1rem; font-size: 0.875rem; }
+  .share { display: block; width: 100%; height: 0.4rem; }
+  .share rect { fill: var(--fill-tone); }
+  .summary ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; color: var(--ink-soft); }
+  .summary li { color: var(--tone); font-weight: 560; }
+  .body { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); }
+  .list { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  button { display: block; flex: 1; padding: 0.45rem 1.1rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  button:last-child { border-bottom: 0; }
+  button:hover { background: var(--ground); }
+  button[aria-selected="true"] { background: var(--action); color: var(--action-ink); }
+  button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+  button b { display: block; font-size: 0.875rem; font-weight: 640; line-height: 1.3; }
+  button span { display: flex; align-items: center; gap: 0.45rem; color: var(--ink-soft); font-size: 0.8125rem; }
+  button[aria-selected="true"] span { color: inherit; }
+  button i { flex: none; width: 0.6rem; height: 0.6rem; border: 2px solid var(--fill-tone); border-radius: 50%; }
+  button i.sure { background: var(--fill-tone); }
+  button[aria-selected="true"] i { border-color: currentColor; }
+  button[aria-selected="true"] i.sure { background: currentColor; }
+  .detail { min-height: 19rem; padding: 0.7rem 0; }
+  .place { padding-inline: 1.75rem; color: var(--ink-soft); font: 0.8125rem var(--mono); overflow-wrap: anywhere; }
+  .code { overflow-x: auto; margin-top: 0.45rem; padding-block: 0.4rem; border-block: 1px solid var(--line); background: var(--ground); }
+  pre { width: max-content; min-width: 100%; line-height: 1.75; }
+  .row { display: block; padding-right: 1.75rem; }
+  .row i { display: inline-block; width: 4rem; padding-right: 1.25rem; color: var(--ink-soft); font-style: normal; text-align: right; }
+  .flawed, .flawed i { background: var(--flaw-field); color: var(--flaw); }
+  dl { display: grid; gap: 0.5rem; padding: 0.8rem 1.75rem 0; font-size: 0.875rem; }
+  dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; }
+  dt { display: flex; align-items: center; gap: 0.5rem; align-self: start; font-weight: 650; }
+  .why { color: var(--critical); }
+  .fix { color: var(--low); }
+  .proof { color: var(--good); }
+  dd { max-width: 72ch; }
+  @media (max-width: 62rem) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .list { border-right: 0; border-bottom: 1px solid var(--line); }
+    .detail { min-height: 0; }
+  }
+  @media (max-width: 40rem) {
+    .summary, button { padding-inline: 1.1rem; }
+    button { padding-block: 0.6rem; }
+    dl { padding-inline: 1.1rem; }
+    .place { padding-inline: 1.1rem; }
+    dl div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+    .row i { width: 3rem; padding-right: 0.9rem; }
+  }
+</style>

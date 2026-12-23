@@ -1,0 +1,48 @@
+---
+import { commands, npmCommands } from "../data/commands";
+import { installTips } from "../data/tips";
+import Check from "./Check.astro";
+import Command from "./Command.astro";
+import Tip from "./Tip.astro";
+
+const ways = [
+  { id: "package", label: "npm", needs: "Node.js 20, Python 3.12, and 460 MB of space.", list: npmCommands },
+  { id: "pip", label: "pip", needs: "Git and Python 3.12.", list: commands },
+] as const;
+---
+
+<section class="band" id="start">
+  <div class="split">
+    <div>
+      <h2>Scan your project now</h2>
+      <p class="lead">Linux, or Windows with WSL 2. No account, no key.</p>
+      <ul class="facts">
+        <li><Check />Every download is checked <Tip id="install" story={installTips.checked} /></li>
+        <li><Check />Your code stays offline <Tip id="online" story={installTips.offline} /></li>
+        <li><Check />You choose the version <Tip id="update" story={installTips.version} /></li>
+      </ul>
+    </div>
+    <div class="surface box" data-tabs>
+      <div class="tab-row" role="tablist" aria-label="Ways to install">
+        {ways.map(({ id, label }, at) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={id} aria-selected={at === 0 ? "true" : "false"} tabindex={at === 0 ? 0 : -1}>{label}</button>)}
+      </div>
+      {ways.map(({ id, needs, list }, at) => (
+        <div class="way" role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={at !== 0}>
+          <p>Needs {needs}</p>
+          <ul>{list.map((command) => <Command {...command} />)}</ul>
+          <p>Then open <code translate="no">FIX-FIRST.md</code> in the report folder. <a href="/docs/">Read the docs</a></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .facts { display: grid; margin-block: 0.6rem 0.8rem; }
+  .facts li { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; font-weight: 600; }
+  .way { padding: 0.8rem 1.1rem; }
+  .way > p { color: var(--ink-soft); font-size: 0.8125rem; }
+  .way > ul { display: grid; gap: 0.5rem; margin-block: 0.7rem; }
+  @media (max-width: 58rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+</style>

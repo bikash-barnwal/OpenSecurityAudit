@@ -1,0 +1,21 @@
+---
+import { product } from "../data/product";
+import BrandIcon from "./BrandIcon.astro";
+
+interface Props {
+  mail?: boolean;
+}
+const { mail = false } = Astro.props;
+---
+
+<ul class="links">
+  <li><a href={product.repository}><BrandIcon name="github" />GitHub</a></li>
+  <li><a href={product.package}><BrandIcon name="npm" />npm</a></li>
+  {mail && <li><a href={`mailto:${product.email}`} translate="no"><BrandIcon name="gmail" />{product.email}</a></li>}
+</ul>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.9rem; border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.875rem; font-weight: 620; text-decoration: none; overflow-wrap: anywhere; }
+  a:hover { text-decoration: underline; }
+</style>

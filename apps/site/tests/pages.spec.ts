@@ -5,6 +5,7 @@ import { test } from "./base";
 
 const layouts = [
   ...[320, 768, 1280, 1920].map((width) => ({ path: "/", width })),
+  ...[320, 768, 1440].map((width) => ({ path: "/sample/", width })),
   ...docs.flatMap(({ href }) => [320, 1440].map((width) => ({ path: href, width }))),
 ];
 
@@ -29,7 +30,7 @@ for (const { path, width } of layouts) {
 
 test("links lead somewhere", async ({ page }) => {
   const targets = new Set<string>();
-  for (const path of ["/", ...docs.map(({ href }) => href)]) {
+  for (const path of ["/", "/sample/", ...docs.map(({ href }) => href)]) {
     await page.goto(path);
     for (const link of await page.locator("a[href]").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))) targets.add(link);
   }
@@ -45,6 +46,7 @@ test("links lead somewhere", async ({ page }) => {
     }
     const answer = await page.request.get(pathname);
     expect(answer.ok(), target).toBe(true);
-    if (hash) expect(await answer.text(), target).toContain(`id="${hash.slice(1)}"`);
+    // "#t=33" is a time in a video, not a place on a page.
+    if (hash && !hash.startsWith("#t=")) expect(await answer.text(), target).toContain(`id="${hash.slice(1)}"`);
   }
 });
