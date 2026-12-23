@@ -14,19 +14,30 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: The pull request must close an issue
+      - name: The pull request must close an issue that the owner approved
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
           NAME: ${{ github.event.repository.name }}
           NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          count=$(gh api graphql -F owner="$OWNER" -F name="$NAME" -F number="$NUMBER" --jq .data.repository.pullRequest.closingIssuesReferences.totalCount -f query='
+          # The label counts only if the owner set it, and only for the text as it was then.
+          gh api graphql -F owner="$OWNER" -F name="$NAME" -F number="$NUMBER" -f query='
             query($owner: String!, $name: String!, $number: Int!) {
-              repository(owner: $owner, name: $name) { pullRequest(number: $number) { closingIssuesReferences { totalCount } } }
-            }')
-          if [ "$count" -eq 0 ]; then
-            echo "::error::No issue is linked. Create an issue and write 'Closes #12' with its number in the description."
-            exit 1
-          fi
-          echo "Linked issues: $count"
+              repository(owner: $owner, name: $name) { pullRequest(number: $number) { closingIssuesReferences(first: 20) { nodes {
+                number lastEditedAt
+                labels(first: 50) { nodes { name } }
+                timelineItems(last: 100, itemTypes: [LABELED_EVENT]) { nodes { ... on LabeledEvent { createdAt actor { login } label { name } } } }
+              } } } }
+            }' > answer.json
+          jq -r --arg owner "$OWNER" '
+            .data.repository.pullRequest.closingIssuesReferences.nodes
+            | if length == 0 then "No issue is linked. Create an issue, and write Closes #12 with its number in the description." else .[]
+              | ([.timelineItems.nodes[] | select(.label.name == "approved")] | last) as $set
+              | if ([.labels.nodes[].name] | index("approved")) == null or $set == null then "Issue #\(.number) is not approved yet. The owner reads the documentation in it and sets the label: approved."
+                elif $set.actor.login != $owner then "Issue #\(.number): only the owner can approve it."
+                elif .lastEditedAt != null and .lastEditedAt > $set.createdAt then "Issue #\(.number) was edited after the approval. The owner has to read it and approve it again."
+                else empty end
+              end' answer.json > problems.txt
+          if [ -s problems.txt ]; then sed 's/^/::error::/' problems.txt; exit 1; fi
+          echo "Every linked issue is approved."

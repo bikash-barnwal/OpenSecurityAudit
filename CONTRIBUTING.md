@@ -2,13 +2,17 @@
 
 ## How a change gets into `main`
 
-Nobody commits to `main` directly. GitHub refuses it.
+Nobody commits to `main` directly, not even the owner. GitHub refuses it.
 
-1. **Create an issue** that describes the problem or the idea. A weakness in the tool itself goes to the address in [Security](SECURITY.md), not into an issue.
-2. **Open a pull request** and write `Closes #12` with the number of your issue. Without a linked issue the check `linked-issue` fails.
-3. **All checks must pass.**
-4. **The owner, @bikash-barnwal, reviews it.** Weaknesses and questions are written as comments on the pull request. Every comment must be resolved. A new commit needs a new review.
-5. **The owner merges it.** Nobody else can approve a change.
+1. **Issue.** Found a flaw, or have a fix, a suggestion or a new feature? Create an issue first. A weakness that could be used against users of this tool goes to the address in [Security](SECURITY.md) instead.
+2. **Documentation.** Write in the issue what the problem is, what will change, how to check it and what the risks are.
+3. **The owner reads the documentation**, @bikash-barnwal, and sets the label `approved`. If the text changes later, it needs a new approval.
+4. **Pull request.** It does what the documentation says and nothing else. Write `Closes #12` with the number of the issue. The check `linked-issue` fails without an approved issue.
+5. **The owner reviews the pull request** and writes a comment for each problem.
+6. **The author fixes every comment** and answers it. A new commit needs a new review.
+7. **The owner reviews again and merges**, when all checks pass and all comments are resolved.
+
+If the issue was approved after the pull request was opened, run the check `linked-issue` again.
 
 ## Set up
 

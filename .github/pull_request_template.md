@@ -1,7 +1,9 @@
-<!-- Every pull request needs an issue. Create the issue first, then put its number here. -->
+<!-- The issue comes first. Its documentation must have the owner's label: approved. -->
 Closes #
 
-## What changes and why
+## What changes
+
+<!-- Is anything different from the documentation in the issue? Say it here. -->
 
 
 ## Security
