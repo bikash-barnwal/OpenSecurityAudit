@@ -10,8 +10,6 @@ export const commands = [
   { task: "Stop a build on serious findings", line: "opensecurityaudit scan --path . --fail-on high" },
 ] as const;
 
-/** Not published yet. No copy button: until we own the npm name, a stranger's package could answer. */
-export const planned = [
-  { task: "Open the interface", line: "npx opensecurityaudit" },
+export const npmCommands = [
   { task: "Scan this folder", line: "npx opensecurityaudit scan ." },
 ] as const;

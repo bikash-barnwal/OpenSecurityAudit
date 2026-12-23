@@ -1,5 +1,5 @@
 ---
-import { planned } from "../data/commands";
+import { npmCommands } from "../data/commands";
 import Command from "./Command.astro";
 ---
 
@@ -8,25 +8,25 @@ import Command from "./Command.astro";
     <div>
       <h2>One small package, one command</h2>
       <p class="lead">
-        The npm package isn’t published yet. This is how it is planned, so you can judge it before you install anything.
+        For Linux, or Windows with WSL 2, with Node.js 20 and Python 3.12 or newer. The first use needs the internet and about 460 MB of space.
       </p>
       <dl>
         <dt>What gets installed</dt>
-        <dd>A small starter. On first use it fetches the scanner and checks its signature.</dd>
+        <dd>A small starter with the scanner inside. On first use it downloads the Python packages that the scanner needs, and checks every file against a fixed SHA-256 hash.</dd>
         <dt>What goes online</dt>
-        <dd>Only downloads and updates that you start. Your code and your results stay on your machine.</dd>
+        <dd>Only the downloads from npm and PyPI, and new flaw lists when you ask for them. Your code and your results stay on your machine.</dd>
         <dt>How it updates</dt>
-        <dd>It shows what changes and asks first. You can pin a version and go back to an older one.</dd>
+        <dd>Every version has its own folder. To stay on one, write its number, such as <code translate="no">opensecurityaudit@1.2.0</code>.</dd>
         <dt>What it never does</dt>
         <dd>Run a script while it installs, or scan without the sandbox unless you say so.</dd>
       </dl>
     </div>
     <div class="glass dense terminal">
-      <p>Coming with the npm package</p>
+      <p>Run it in your project folder</p>
       <ul>
-        {planned.map((command) => <Command {...command} copyable={false} />)}
+        {npmCommands.map((command) => <Command {...command} />)}
       </ul>
-      <p class="note">Don’t run these yet. The package isn’t ours on npm until we publish it.</p>
+      <p class="note">Then open <code translate="no">FIX-FIRST.md</code> in the report folder that it prints.</p>
     </div>
   </div>
 </section>

@@ -29,7 +29,40 @@ sha256sum --check SHA256SUMS
 pip install "opensecurityaudit-1.1.0-py3-none-any.whl[scanners]"
 ```
 
-PyPI and npm come later.
+With npm, write the number: `npx opensecurityaudit@1.2.0 scan .`
+
+## Publish the version on npm
+
+Only the owner of the npm package can do the last step. You need Linux or WSL 2, Node.js, `uv` and `gh`.
+
+1. Do this right after the release, while `main` still is that version. Get the file of the release, so that npm and GitHub hold the same scanner:
+
+   ```bash
+   git fetch origin
+   git switch --detach origin/main
+   gh release download v1.2.0 --repo bikash-barnwal/OpenSecurityAudit --pattern "*.whl" --dir dist --clobber
+   ```
+
+2. Build the npm package. This runs its tests and publishes nothing:
+
+   ```bash
+   scripts/npm-package.sh
+   ```
+
+3. Try it on a project of yours:
+
+   ```bash
+   npx ./dist/npm/opensecurityaudit-1.2.0.tgz scan ~/my-project
+   ```
+
+4. Log in and publish. npm asks for your security key:
+
+   ```bash
+   npm login
+   npm publish ./dist/npm/opensecurityaudit-1.2.0.tgz
+   ```
+
+A version on npm can't be replaced. If it has a mistake, make the next one. PyPI comes later.
 
 ## Undo a bad website version
 

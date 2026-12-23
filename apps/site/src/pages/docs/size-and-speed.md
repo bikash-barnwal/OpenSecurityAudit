@@ -31,7 +31,7 @@ The last two include 16 MB for an empty Python environment.
 
 ## The npm package
 
-It isn't published, so it has no size yet. It is planned as a small starter that fetches the scanner on first use.
+The download from npm is 7.2 MB and holds the scanner itself. The first use downloads about 100 MB more from PyPI, Semgrep among it, and needs about 460 MB of space in `~/.local/share/opensecurityaudit-npm`. To remove it, delete that folder.
 
 ## Scan time
 

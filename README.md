@@ -68,6 +68,16 @@ A report with no findings doesn't prove that software is safe.
 
 You need Linux, or Windows with WSL 2, and Python 3.12 or newer. macOS has code for it but was never tested.
 
+**With npm.** This also needs Node.js 20 or newer, and on Ubuntu the package `python3-venv`. The first use needs the internet: it downloads about 100 MB and takes about 460 MB of space. Go to your project folder, then:
+
+```bash
+npx opensecurityaudit scan .
+```
+
+That installs the scanner and scans the folder. Put `npx` in front of the other commands on this page too.
+
+**With pip.** This also needs Git.
+
 ```bash
 python3 -m venv ~/osa && . ~/osa/bin/activate
 ```
