@@ -55,9 +55,9 @@ All codes are in [Commands and exit codes](/docs/commands/#exit-codes).
 
 ## What to do with a finding
 
-1. Start with the ones marked "strong evidence". In our tests on Python apps, 85 to 88% of them were real. On JavaScript apps it was 52 to 58%.
+1. Open `FIX-FIRST.md` and start with the ones marked "strong evidence". In our tests on Python apps, 86 to 89% of them were real. On JavaScript apps it was 63 to 64%.
 2. Read the place in the code, then the suggested fix.
-3. Treat "possible" findings as questions. About half of them are wrong.
+3. Treat "possible" findings as questions. Most of them didn't match a known flaw in our tests.
 4. Compare the number of routes in section 3 of the report with your project. The scanner misses routes in some frameworks, and it can't check what it doesn't see.
 
 > **Note:** The scanner misses most flaws in a real application. Use it next to a review by a person. A report with no findings doesn't prove that software is safe.

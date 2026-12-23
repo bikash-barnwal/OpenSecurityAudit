@@ -12,7 +12,7 @@ description: What happens to your code during a scan, and which walls stand arou
 
 ## The sandbox tests itself
 
-Before it reads your code, the locked process tries to go online, to write to your project and to read a file in your home folder. If it can reach the network or write to your project, the scan stops with exit code 3.
+Before it reads your code, the locked process tries to go online, to reach a local service, to write to your project and to read a file in your home folder. If it can reach the network or write to your project, the scan stops with exit code 3.
 
 You can see the result in section 1 of each report, and with:
 
@@ -27,7 +27,7 @@ opensecurityaudit doctor
 | Own network space | There is no network inside |
 | Read-only mount | Any write to your code |
 | Landlock | Reading anything but the project, the program and the flaw lists |
-| seccomp | Network calls, tracing, kernel modules and new mounts |
+| seccomp | Network calls, local services such as Docker, tracing, kernel modules and new mounts |
 | Limits | Endless use of memory, time, processes and disk |
 | Clean environment | Your tokens and cloud keys aren't passed on |
 

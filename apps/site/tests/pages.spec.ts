@@ -38,7 +38,11 @@ test("links lead somewhere", async ({ page }) => {
       expect(target).toContain("bikashprasadbarnwal@gmail.com");
       continue;
     }
-    const { pathname, hash } = new URL(target);
+    const { origin, pathname, hash } = new URL(target);
+    if (origin !== new URL(page.url()).origin) {
+      expect(target).toMatch(/^https:\/\//); // other sites aren't asked, so the tests work offline
+      continue;
+    }
     const answer = await page.request.get(pathname);
     expect(answer.ok(), target).toBe(true);
     if (hash) expect(await answer.text(), target).toContain(`id="${hash.slice(1)}"`);

@@ -3,7 +3,7 @@ layout: ../../layouts/Docs.astro
 description: How big the download is, how much space it takes, and how long a scan runs.
 ---
 
-All numbers on this page were measured with version 1.1.0 on December 22, 2026.
+Measured with version 1.2.0 on December 23, 2026, unless a line says something else.
 
 ## Download size
 
@@ -11,8 +11,9 @@ These are the files of the release on GitHub:
 
 | File | Size |
 |---|---|
-| `opensecurityaudit-1.1.0-py3-none-any.whl` | 14.3 MB |
-| `opensecurityaudit-1.1.0.tar.gz` | 14.3 MB |
+| `opensecurityaudit-1.2.0-py3-none-any.whl` | 7.1 MB |
+
+Version 1.1.0 had 14.3 MB. The flaw lists are stored in a tighter form now, with the same content.
 
 Most of it is a packed copy of the public flaw lists. That is why a scan works without the internet. Other Python packages that it needs are downloaded during the install and aren't counted here.
 
@@ -20,9 +21,9 @@ Most of it is a packed copy of the public flaw lists. That is why a scan works w
 
 | What | Space |
 |---|---|
-| The scanner itself | 41 MB, of which 38 MB are flaw lists |
-| With all packages that it needs | 91 MB |
-| With Semgrep, Bandit and zizmor too | 475 MB, of which 278 MB are Semgrep |
+| The scanner itself | 25 MB, of which 22 MB are data such as the flaw lists |
+| With all packages that it needs | 76 MB |
+| With Semgrep, Bandit and zizmor too | 459 MB, most of it Semgrep |
 
 The last two include 16 MB for an empty Python environment.
 
@@ -34,7 +35,15 @@ It isn't published, so it has no size yet. It is planned as a small starter that
 
 ## Scan time
 
-Complete scans with all scanners, on Linux:
+Complete scans with all scanners, on Linux. Versions 1.1 and 1.2 took turns, and this is the middle value of three runs:
+
+| Project | 1.1 | 1.2 |
+|---|---|---|
+| Web platform in TypeScript, 2,348 files | 19.4 s | 13.6 s |
+| Juice Shop | 10.5 s | 5.7 s |
+| A small chat app in TypeScript | 2.6 s | 1.9 s |
+
+Other projects, measured with version 1.1:
 
 | Project | Time |
 |---|---|
@@ -44,7 +53,6 @@ Complete scans with all scanners, on Linux:
 | RailsGoat (Ruby) | 5 s |
 | OpenSecurityAudit itself, 396 files | 8 s |
 | WebGoat (Java) | 11 s |
-| Web platform in TypeScript, 2,348 files and 1,052 packages | 27 s |
 | OWASP Benchmark for Java, 2,740 test cases | 62 s |
 
 Your times depend on the machine and the project. The analysis stops after 20 minutes unless you set `--timeout`. Taking the digest of the folder before and after doesn't count towards that limit.
@@ -57,12 +65,12 @@ The small app again, with each profile:
 
 | Profile | Time | What it does |
 |---|---|---|
-| `fast` | 1.0 s | Patterns only |
-| `standard` | 1.3 s | Also follows values through the code |
-| `deep` | 1.4 s | Takes more time, and also reads the Git history |
+| `fast` | 1.4 s | Patterns only |
+| `standard` | 1.7 s | Also follows values through the code |
+| `deep` | 1.8 s | Takes more time, and also reads the Git history |
 
-On the TypeScript platform, `fast` saved almost nothing. Scanners for other languages, which `fast` leaves out, had little to do there.
+For a small project the difference is tiny.
 
 ## Memory
 
-The small app needed about 300 MB at its highest point, the TypeScript platform about 390 MB. The sandbox limits the analysis to about 6 GB.
+The small app needed about 300 MB at its highest point, the TypeScript platform about 460 MB. The sandbox limits the analysis to about 6 GB.

@@ -39,6 +39,7 @@ Each scan makes a new folder. Only you can open it. The sizes are from that same
 | File | Size | What it is for |
 |---|---|---|
 | `OpenSecurityAudit.md` | 88 KB | The report for people |
+| `FIX-FIRST.md` | 8 KB | One page: what to fix first, how, and how to check the fix |
 | `findings.json` | 98 KB | All findings with every detail, see [Finding format](/docs/findings/) |
 | `findings.sarif` | 78 KB | SARIF 2.1.0, for editors and code platforms |
 | `security-graph.json` | 38 KB | Routes, connections and attack paths |
