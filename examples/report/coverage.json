@@ -5,7 +5,7 @@
     "status": "CompletedWithFindings",
     "explanation": "Password policy, multi-factor login and session behaviour at run time are not checked.",
     "files": 0,
-    "rules": 15,
+    "rules": 17,
     "version": ""
   },
   {
@@ -32,7 +32,7 @@
     "status": "CompletedWithFindings",
     "explanation": "Rate limits and resource limits in gateways are not visible.",
     "files": 0,
-    "rules": 7,
+    "rules": 8,
     "version": ""
   },
   {
@@ -77,7 +77,7 @@
     "status": "CompletedNoFindings",
     "explanation": "Only what migrations and settings show. The live database was not looked at.",
     "files": 0,
-    "rules": 6,
+    "rules": 8,
     "version": ""
   },
   {
@@ -95,7 +95,7 @@
     "status": "CompletedWithFindings",
     "explanation": "Key handling and random quality at run time are not checked.",
     "files": 0,
-    "rules": 6,
+    "rules": 8,
     "version": ""
   },
   {
@@ -104,7 +104,7 @@
     "status": "CompletedWithFindings",
     "explanation": "Images and system packages are not scanned. Release signatures are not verified.",
     "files": 0,
-    "rules": 11,
+    "rules": 12,
     "version": ""
   },
   {
@@ -122,7 +122,7 @@
     "status": "CompletedNoFindings",
     "explanation": "Helm templates and Terraform modules are not expanded. The live cloud was not looked at.",
     "files": 0,
-    "rules": 18,
+    "rules": 30,
     "version": ""
   },
   {
@@ -131,7 +131,7 @@
     "status": "CompletedWithFindings",
     "explanation": "GitHub Actions and GitLab only. Organisation settings are not visible.",
     "files": 0,
-    "rules": 9,
+    "rules": 11,
     "version": ""
   },
   {
@@ -208,15 +208,6 @@
   },
   {
     "kind": "language",
-    "name": "TypeScript",
-    "status": "CompletedNoFindings",
-    "explanation": "Data flow across files, routes and access checks.",
-    "files": 3,
-    "rules": 0,
-    "version": ""
-  },
-  {
-    "kind": "language",
     "name": "Python",
     "status": "CompletedWithFindings",
     "explanation": "Data flow across files, routes and access checks.",
@@ -281,8 +272,8 @@
   {
     "kind": "stage",
     "name": "JavaScript data flow",
-    "status": "CompletedNoFindings",
-    "explanation": "0 places noted.",
+    "status": "NotRun",
+    "explanation": "No JavaScript or TypeScript files.",
     "files": 0,
     "rules": 0,
     "version": ""
@@ -291,7 +282,7 @@
     "kind": "stage",
     "name": "access rules",
     "status": "CompletedWithFindings",
-    "explanation": "2 places noted.",
+    "explanation": "1 places noted.",
     "files": 0,
     "rules": 0,
     "version": ""
@@ -301,6 +292,24 @@
     "name": "code patterns",
     "status": "CompletedWithFindings",
     "explanation": "8 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "logins and keys",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "cookies and encryption",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
     "files": 0,
     "rules": 0,
     "version": ""
@@ -327,7 +336,7 @@
     "kind": "stage",
     "name": "pipelines",
     "status": "CompletedWithFindings",
-    "explanation": "8 places noted.",
+    "explanation": "7 places noted.",
     "files": 0,
     "rules": 0,
     "version": ""
@@ -361,6 +370,15 @@
   },
   {
     "kind": "stage",
+    "name": "unused protection",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
     "name": "secrets",
     "status": "CompletedNoFindings",
     "explanation": "0 places noted.",
@@ -373,6 +391,15 @@
     "name": "package hygiene",
     "status": "CompletedWithFindings",
     "explanation": "1 places noted.",
+    "files": 0,
+    "rules": 0,
+    "version": ""
+  },
+  {
+    "kind": "stage",
+    "name": "end of life",
+    "status": "CompletedNoFindings",
+    "explanation": "0 places noted.",
     "files": 0,
     "rules": 0,
     "version": ""
@@ -409,7 +436,7 @@
     "name": "zizmor",
     "status": "CompletedWithFindings",
     "explanation": "Offline checks only.",
-    "files": 3,
+    "files": 2,
     "rules": 0,
     "version": "1.33.1"
   }

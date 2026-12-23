@@ -1,5 +1,5 @@
 {
-  "finding": "SEC-030",
+  "finding": "SEC-027",
   "rule": "inj.xss",
   "kind": "trace",
   "steps": [

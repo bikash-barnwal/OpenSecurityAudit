@@ -1,5 +1,5 @@
 {
-  "finding": "SEC-009",
+  "finding": "SEC-008",
   "rule": "inj.ssrf",
   "kind": "trace",
   "steps": [

@@ -1,9 +1,9 @@
 {
   "finding": "SEC-020",
-  "rule": "ci.scanner",
+  "rule": "auth.fast-hash",
   "kind": "code",
-  "file": ".github/workflows/old.yml",
-  "line": 8,
-  "code": "env:",
-  "file_digest": "sha256:eb09ad2de3de6c29db1b19d184aa703dff6454c24e76a03c02ce8db109cc4c66"
+  "file": "api/app.py",
+  "line": 113,
+  "code": "digest = hashlib.md5(password.encode()).hexdigest()",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
 }

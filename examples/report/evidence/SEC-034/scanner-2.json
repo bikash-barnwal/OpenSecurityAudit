@@ -1,17 +1,17 @@
 {
-  "finding": "SEC-014",
-  "rule": "crypto.tls-off",
+  "finding": "SEC-034",
+  "rule": "file.tar-extract",
   "kind": "scanner",
   "sources": [
     {
       "engine": "bandit",
-      "rule": "B501",
+      "rule": "B202",
       "version": "1.9.4"
     },
     {
       "engine": "python-patterns",
-      "rule": "py-tls-off",
-      "version": "1.0.0"
+      "rule": "py-tar-extract",
+      "version": "1.2.0"
     }
   ]
 }

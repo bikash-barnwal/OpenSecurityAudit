@@ -1,9 +1,9 @@
 {
   "finding": "SEC-031",
-  "rule": "inj.redirect",
+  "rule": "auth.jwt-no-expiry",
   "kind": "code",
   "file": "api/app.py",
-  "line": 90,
-  "code": "return redirect(request.args[\"next\"])",
+  "line": 100,
+  "code": "return jwt.encode({\"sub\": session[\"user\"]}, os.environ[\"KEY\"], algorithm=\"HS256\")",
   "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
 }

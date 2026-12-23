@@ -1,17 +1,17 @@
 {
-  "finding": "SEC-022",
+  "finding": "SEC-020",
   "rule": "auth.fast-hash",
   "kind": "scanner",
   "sources": [
     {
-      "engine": "python-patterns",
-      "rule": "py-password-hash",
-      "version": "1.0.0"
-    },
-    {
       "engine": "OpenSecurityAudit rules",
       "rule": "auth.fast-hash",
-      "version": "1.0.0"
+      "version": "1.2.0"
+    },
+    {
+      "engine": "python-patterns",
+      "rule": "py-password-hash",
+      "version": "1.2.0"
     }
   ]
 }

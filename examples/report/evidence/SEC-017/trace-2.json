@@ -1,13 +1,13 @@
 {
   "finding": "SEC-017",
-  "rule": "inj.xxe",
+  "rule": "inj.ldap",
   "kind": "trace",
   "steps": [
     {
       "file": "api/app.py",
-      "line": 53,
-      "note": "web request (request.data)",
-      "code": "return etree.fromstring(request.data, parser).tag"
+      "line": 59,
+      "note": "web request (request.args)",
+      "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
     }
   ]
 }

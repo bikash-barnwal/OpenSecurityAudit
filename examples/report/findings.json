@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "scan_id": "20261222131627-6766eeea",
+  "scan_id": "20261223025226-2f9eacbb",
   "findings": [
     {
       "id": "SEC-001",
@@ -32,7 +32,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-jwt-unverified",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -63,8 +63,8 @@
       "investigate": "Verify with a real key and one fixed algorithm.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
@@ -97,7 +97,7 @@
         {
           "engine": "OpenSecurityAudit rules",
           "rule": "ci.untrusted-checkout",
-          "version": "1.0.0"
+          "version": "1.2.0"
         },
         {
           "engine": "zizmor",
@@ -133,15 +133,15 @@
           "id": "SEC-002-E2",
           "kind": "scanner",
           "summary": "OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers)",
-          "sha256": "a69a42b6d6e1dcafbfe290bae06b2484e536a38c11bf07ee597ecb4905d3f59f",
+          "sha256": "c9ef6e67f22dd25bbecb4fdcb929c014cf14d6fe782bb22bbce7cd3ca923bd73",
           "path": "evidence/SEC-002/scanner-2.json"
         }
       ],
       "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
       "benign": "Repository or organisation settings may restrict who can trigger it.",
       "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {}
     },
     {
@@ -178,7 +178,7 @@
         {
           "engine": "python-flow",
           "rule": "py-sql",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -223,15 +223,15 @@
           "id": "SEC-003-E3",
           "kind": "scanner",
           "summary": "bandit (B608), python-flow (py-sql)",
-          "sha256": "c7d7cc7df1d9f62053ca7627f0d1cdffd4459046d82124b7a1b98712c7ecf6fd",
+          "sha256": "f60c142bf394533e66f2b32a4275a6157eb4939e224cf7c1958c3b5567c06a8b",
           "path": "evidence/SEC-003/scanner-3.json"
         }
       ],
       "investigate": "Bind the value as a query parameter. Names of tables and columns need a fixed list.",
       "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
       "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
@@ -270,7 +270,7 @@
         {
           "engine": "python-flow",
           "rule": "py-cmd",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -315,15 +315,15 @@
           "id": "SEC-004-E3",
           "kind": "scanner",
           "summary": "bandit (B602), python-flow (py-cmd)",
-          "sha256": "086897baabdcc3e292350c25a4c3951f1485890e0914804ade694a5f3ff10d3e",
+          "sha256": "3553f31440529bcc3c9f2a607496fd0ed070d8920fa4efd897932cc0383d6675",
           "path": "evidence/SEC-004/scanner-3.json"
         }
       ],
       "investigate": "Pass a fixed program and an argument list without a shell.",
       "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
       "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
@@ -362,7 +362,7 @@
         {
           "engine": "python-flow",
           "rule": "py-code",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -407,15 +407,15 @@
           "id": "SEC-005-E3",
           "kind": "scanner",
           "summary": "bandit (B307), python-flow (py-code)",
-          "sha256": "c50a47002eab6465050cf9caf62f318eeb164712efef0c035eec7cfd1e997089",
+          "sha256": "77a0b759df9b2eaf4eebecf2fa726c6c13e962e20387998e6050bf4f2e1e3c30",
           "path": "evidence/SEC-005/scanner-3.json"
         }
       ],
       "investigate": "Replace dynamic evaluation with a parser or a fixed table of actions.",
       "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
       "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
@@ -449,7 +449,7 @@
         {
           "engine": "python-flow",
           "rule": "py-ssti",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -494,8 +494,8 @@
       "investigate": "Keep the template fixed and pass the value as a variable.",
       "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
       "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
@@ -534,7 +534,7 @@
         {
           "engine": "python-flow",
           "rule": "py-deser",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -579,29 +579,1840 @@
           "id": "SEC-007-E3",
           "kind": "scanner",
           "summary": "bandit (B301), python-flow (py-deser)",
-          "sha256": "7172c988784dffb711bf25d251007c2034db84849c972be5f3f7cf2a12f90a28",
+          "sha256": "87bc1eee33867d2d4fbd4c2b89d83a45086ea71c1a01c97afbe611833eae8c51",
           "path": "evidence/SEC-007/scanner-3.json"
         }
       ],
       "investigate": "Use a plain data format such as JSON with a schema.",
       "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
       "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
       "id": "SEC-008",
-      "fingerprint": "257150449d4f10da6e0144b663e46439",
-      "rule": "ci.untrusted-checkout",
-      "title": "Privileged workflow runs a stranger's code",
+      "fingerprint": "b2c33e0922fb239fb4a5b35ba7b95ac4",
+      "rule": "inj.ssrf",
+      "title": "Outside input picks the address the server calls",
+      "summary": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe.",
+      "domain": "api",
+      "subcategory": "ssrf",
+      "severity": "high",
+      "severity_rationale": "High, because: the attacker makes the server call internal services or cloud metadata.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-918",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "asvs": [
+        "1.3.6",
+        "13.2.4"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-ssrf",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 80,
+      "end_line": 80,
+      "symbol": "fetch",
+      "route": "ANY /fetch",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return requests.get(request.args[\"url\"]).text",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /fetch, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 80,
+          "note": "web request (request.args)",
+          "code": "return requests.get(request.args[\"url\"]).text"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker makes the server call internal services or cloud metadata.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-008-E1",
+          "kind": "code",
+          "summary": "api/app.py:80",
+          "sha256": "bbdbbd1d93db501a3528b3fb1f721fe4d2f46881c35ae5a514ca20b30ff90fe5",
+          "path": "evidence/SEC-008/code-1.json"
+        },
+        {
+          "id": "SEC-008-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "021387653b55b7555414d1d9d9304fb6eb34e9ad90ea21bab99bc7f208aeb6a1",
+          "path": "evidence/SEC-008/trace-2.json"
+        }
+      ],
+      "investigate": "Allow only fixed hosts, check the resolved address, and don't follow redirects.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-009",
+      "fingerprint": "bff3b11d4f701e9752e2809c73e6daba",
+      "rule": "api.debug-on",
+      "title": "Debug mode is on",
+      "summary": "The app starts with debug=True, which serves an interactive Python console on errors.",
+      "domain": "api",
+      "subcategory": "debug-on",
+      "severity": "high",
+      "severity_rationale": "High, because: error pages show source and settings, and may offer a console that runs code.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-489",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A02:2025"
+      ],
+      "asvs": [
+        "13.4.2"
+      ],
+      "sources": [
+        {
+          "engine": "python-patterns",
+          "rule": "py-debug-server",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 156,
+      "end_line": 156,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "app.run(host=\"0.0.0.0\", debug=True)",
+      "entry_point": "Any user of the affected feature.",
+      "prerequisites": "Depends on where the code is reachable.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The attacker causes an error and reads source, settings or keys from the page. Some debug consoles also accept code.",
+      "impact": "Error pages show source and settings, and may offer a console that runs code.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "The app starts with debug=True, which serves an interactive Python console on errors.",
+      "evidence": [
+        {
+          "id": "SEC-009-E1",
+          "kind": "code",
+          "summary": "api/app.py:156",
+          "sha256": "52eed74836b1c57313a6a7586d86ebc12165363c09e0c9512588a69b6c722109",
+          "path": "evidence/SEC-009/code-1.json"
+        }
+      ],
+      "investigate": "Read the flag from the environment and default to off.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-010",
+      "fingerprint": "3891c5f217f555394177490f76f9e727",
+      "rule": "auth.fixed-key",
+      "title": "Key that signs logins is written in the code",
+      "summary": "'secret_key' is set to a fixed value.",
+      "domain": "authentication",
+      "subcategory": "fixed-key",
+      "severity": "high",
+      "severity_rationale": "High, because: anyone who reads the code can forge a login.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-321",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A07:2025"
+      ],
+      "asvs": [
+        "13.3.1",
+        "9.1.3"
+      ],
+      "sources": [
+        {
+          "engine": "python-patterns",
+          "rule": "py-hardcoded-secret",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 20,
+      "end_line": 20,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "app.secret_key = \"k3y***\"",
+      "entry_point": "Any user of the affected feature.",
+      "prerequisites": "Depends on where the code is reachable.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "Someone who has seen the code signs their own login token or session with this key. The server can't tell it from a real one.",
+      "impact": "Anyone who reads the code can forge a login.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "'secret_key' is set to a fixed value.",
+      "evidence": [
+        {
+          "id": "SEC-010-E1",
+          "kind": "code",
+          "summary": "api/app.py:20",
+          "sha256": "bdf99babb24316d0a6e3672994fe1f9b70fc6799237a764b6cede47d8cb2de30",
+          "path": "evidence/SEC-010/code-1.json"
+        }
+      ],
+      "investigate": "Load the key from a secret manager and replace the exposed one.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-011",
+      "fingerprint": "ab893ec8a380ab88c2feafcf4c842294",
+      "rule": "ci.injection",
+      "title": "Text from outsiders is placed in a script",
+      "summary": "'github.event.pull_request.title' is filled into the script before the shell reads it.",
+      "domain": "ci-cd",
+      "subcategory": "injection",
+      "severity": "high",
+      "severity_rationale": "High, because: a crafted title, branch name or comment runs commands in the job.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-94",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025",
+        "CICD-SEC-4"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.injection",
+          "version": "1.2.0"
+        },
+        {
+          "engine": "zizmor",
+          "rule": "template-injection",
+          "version": "1.33.1"
+        }
+      ],
+      "file": ".github/workflows/review.yml",
+      "line": 12,
+      "end_line": 12,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
+      "code": "- run: echo \"${{ github.event.pull_request.title }}\"",
+      "entry_point": "github.event.pull_request.title",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "A crafted title, branch name or comment runs commands in the job.",
+      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "'github.event.pull_request.title' is filled into the script before the shell reads it.",
+      "evidence": [
+        {
+          "id": "SEC-011-E1",
+          "kind": "code",
+          "summary": ".github/workflows/review.yml:12",
+          "sha256": "912c9b21f17a72113f7f55656a5e129bcb3672538712a5fd19c3c25ea0043584",
+          "path": "evidence/SEC-011/code-1.json"
+        },
+        {
+          "id": "SEC-011-E2",
+          "kind": "scanner",
+          "summary": "OpenSecurityAudit rules (ci.injection), zizmor (template-injection)",
+          "sha256": "437e85996a77fab993b7e0867befee12346a1174b264b21a5ffe9a6559ca0330",
+          "path": "evidence/SEC-011/scanner-2.json"
+        }
+      ],
+      "investigate": "Pass the value through an environment variable and quote it.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-012",
+      "fingerprint": "8ae81f4eb2f5d3bd528bc5ee8b2dd52f",
+      "rule": "ci.secret-dump",
+      "title": "All secrets are handed to one step",
+      "summary": "The script gets every secret of the repository. The 2026 npm worms added workflows like this.",
+      "domain": "ci-cd",
+      "subcategory": "secret-dump",
+      "severity": "high",
+      "severity_rationale": "High, because: one hostile step or log line leaks every secret.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-200",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A02:2025",
+        "CICD-SEC-6"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.secret-dump",
+          "version": "1.2.0"
+        },
+        {
+          "engine": "zizmor",
+          "rule": "overprovisioned-secrets",
+          "version": "1.33.1"
+        }
+      ],
+      "file": ".github/workflows/review.yml",
+      "line": 13,
+      "end_line": 13,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
+      "code": "- run: echo '${{ toJSON(secrets) }}' > all.json",
+      "entry_point": "A pull request, issue, comment or third-party action.",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "One hostile step or log line leaks every secret.",
+      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "The script gets every secret of the repository. The 2026 npm worms added workflows like this.",
+      "evidence": [
+        {
+          "id": "SEC-012-E1",
+          "kind": "code",
+          "summary": ".github/workflows/review.yml:13",
+          "sha256": "ce759fd796bf94c3e83c75fc11bbaee087f634776b70534615cf540629191df1",
+          "path": "evidence/SEC-012/code-1.json"
+        },
+        {
+          "id": "SEC-012-E2",
+          "kind": "scanner",
+          "summary": "OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets)",
+          "sha256": "00001043c31c7047a34cfefeedbc3c936a35f169ca1f7717286ec8a644c01037",
+          "path": "evidence/SEC-012/scanner-2.json"
+        }
+      ],
+      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-013",
+      "fingerprint": "643c1b870df754acb4145a29968727ab",
+      "rule": "crypto.tls-off",
+      "title": "TLS certificate check is off",
+      "summary": "The call accepts any certificate.",
+      "domain": "cryptography",
+      "subcategory": "tls-off",
+      "severity": "high",
+      "severity_rationale": "High, because: someone on the network can read and change this traffic.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-295",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A04:2025"
+      ],
+      "asvs": [
+        "12.3.2"
+      ],
+      "sources": [
+        {
+          "engine": "bandit",
+          "rule": "B501",
+          "version": "1.9.4"
+        },
+        {
+          "engine": "python-patterns",
+          "rule": "py-tls-off",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 144,
+      "end_line": 144,
+      "symbol": "proxy",
+      "route": "ANY /proxy",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return requests.get(\"https://partner.example\", verify=False).text",
+      "entry_point": "The route ANY /proxy.",
+      "prerequisites": "No login check was seen on ANY /proxy, so perhaps only network access.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "Someone between the two machines presents their own certificate, which is accepted, and reads or changes everything.",
+      "impact": "Someone on the network can read and change this traffic.",
+      "test_method": "Syntax-tree check. Also reported by bandit. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "The call accepts any certificate.",
+      "evidence": [
+        {
+          "id": "SEC-013-E1",
+          "kind": "code",
+          "summary": "api/app.py:144",
+          "sha256": "8dda4ae7acb68f03fdc2e2352db40aed6bf619c0f44edb3b356b003fdae4d11c",
+          "path": "evidence/SEC-013/code-1.json"
+        },
+        {
+          "id": "SEC-013-E2",
+          "kind": "scanner",
+          "summary": "bandit (B501), python-patterns (py-tls-off)",
+          "sha256": "29d2502a02e1fc65d53bc56e600324c063fc867a38c424fc192f967af3ae2e81",
+          "path": "evidence/SEC-013/scanner-2.json"
+        }
+      ],
+      "investigate": "Remove the setting, or trust your private CA's certificate.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-014",
+      "fingerprint": "b64691f09b5b2ace7caf99a7ff737400",
+      "rule": "fail.open-auth",
+      "title": "Security check allows access when it fails",
+      "summary": "When is_admin_allowed() hits an error, it returns True.",
+      "domain": "fail-open",
+      "subcategory": "open-auth",
+      "severity": "high",
+      "severity_rationale": "High, because: an attacker who can cause an error gets in.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-636",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A10:2025"
+      ],
+      "asvs": [
+        "16.5.3"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "fail.open-auth",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 131,
+      "end_line": 131,
+      "symbol": "is_admin_allowed",
+      "route": "",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "except Exception:",
+      "entry_point": "Any user of the affected feature.",
+      "prerequisites": "Depends on where the code is reachable.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The attacker sends something that makes the check throw an error, and the code then goes on as if the check had passed.",
+      "impact": "An attacker who can cause an error gets in.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "When is_admin_allowed() hits an error, it returns True.",
+      "evidence": [
+        {
+          "id": "SEC-014-E1",
+          "kind": "code",
+          "summary": "api/app.py:131",
+          "sha256": "4a2500a86398e0e45bf519ae2ebe9b54c5c8614a157d15b908be5e3bb2f60cb9",
+          "path": "evidence/SEC-014/code-1.json"
+        }
+      ],
+      "investigate": "Deny on every error.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-015",
+      "fingerprint": "de8202a56a151347eec9d3ab6bb14477",
+      "rule": "inj.path",
+      "title": "Outside input picks a file path",
+      "summary": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe.",
+      "domain": "files",
+      "subcategory": "path",
+      "severity": "high",
+      "severity_rationale": "High, because: the attacker reads or writes files outside the intended folder.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-22",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A01:2025"
+      ],
+      "asvs": [
+        "5.3.2"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-path",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 75,
+      "end_line": 75,
+      "symbol": "file",
+      "route": "ANY /file",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /file, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 75,
+          "note": "web request (request.args)",
+          "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker reads or writes files outside the intended folder.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-015-E1",
+          "kind": "code",
+          "summary": "api/app.py:75",
+          "sha256": "d8698c5808cd2363447ef1b7a013329fc60003670d722a0a8ad9a6d48ad53e5c",
+          "path": "evidence/SEC-015/code-1.json"
+        },
+        {
+          "id": "SEC-015-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "21a4a2fa2af2650f76fa7990dd79d011cf439c88db4a7a83c22896da0e4e818d",
+          "path": "evidence/SEC-015/trace-2.json"
+        }
+      ],
+      "investigate": "Resolve the path and check that it stays inside the base folder, or map ids to file names.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-016",
+      "fingerprint": "08b6d7826f6bc8464f808a8dbe604604",
+      "rule": "inj.xxe",
+      "title": "XML parser follows external entities",
+      "summary": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe.",
+      "domain": "injection",
+      "subcategory": "xxe",
+      "severity": "high",
+      "severity_rationale": "High, because: the attacker reads local files or makes the server call internal addresses.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-611",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025"
+      ],
+      "asvs": [
+        "1.5.1"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-xxe",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 53,
+      "end_line": 53,
+      "symbol": "xml",
+      "route": "POST /xml",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return etree.fromstring(request.data, parser).tag",
+      "entry_point": "web request (request.data)",
+      "prerequisites": "No login check was seen on POST /xml, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 53,
+          "note": "web request (request.data)",
+          "code": "return etree.fromstring(request.data, parser).tag"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker reads local files or makes the server call internal addresses.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-016-E1",
+          "kind": "code",
+          "summary": "api/app.py:53",
+          "sha256": "d4bd25406438af2b7b1ab5ed6e9f8dc24744d2058c482aa47e5f80a9d6191fa8",
+          "path": "evidence/SEC-016/code-1.json"
+        },
+        {
+          "id": "SEC-016-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "3af38e6cbb0201007cbc2cbfb6d6e34109a89cf92bab97ac620525cbae1b9efe",
+          "path": "evidence/SEC-016/trace-2.json"
+        }
+      ],
+      "investigate": "Turn off entity resolution and DTDs in this parser.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-017",
+      "fingerprint": "e6e1363165feb9a2d84a52414560cfb9",
+      "rule": "inj.ldap",
+      "title": "Outside input is part of an LDAP filter",
+      "summary": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe.",
+      "domain": "injection",
+      "subcategory": "ldap",
+      "severity": "high",
+      "severity_rationale": "High, because: the attacker changes the search and can skip a login check.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-90",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025"
+      ],
+      "asvs": [
+        "1.2.6"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-ldap",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 59,
+      "end_line": 59,
+      "symbol": "people",
+      "route": "ANY /people",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /people, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 59,
+          "note": "web request (request.args)",
+          "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker changes the search and can skip a login check.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-017-E1",
+          "kind": "code",
+          "summary": "api/app.py:59",
+          "sha256": "04d0554023037c79d62c597dec60ca2ea52facd76aba97bc394427ccd52f2a89",
+          "path": "evidence/SEC-017/code-1.json"
+        },
+        {
+          "id": "SEC-017-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "d295a2fae35134369664a9dbdaf4d44e49ed91cb6ece613987fb4ea44fb1a9a4",
+          "path": "evidence/SEC-017/trace-2.json"
+        }
+      ],
+      "investigate": "Escape the value for LDAP filters.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-018",
+      "fingerprint": "c2abd9d8723f55dcbde8da7607804615",
+      "rule": "inj.xpath",
+      "title": "Outside input is part of an XPath query",
+      "summary": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe.",
+      "domain": "injection",
+      "subcategory": "xpath",
+      "severity": "high",
+      "severity_rationale": "High, because: the attacker changes the query and reads other nodes.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-643",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025"
+      ],
+      "asvs": [
+        "1.2.7"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-xpath",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 65,
+      "end_line": 65,
+      "symbol": "find",
+      "route": "ANY /find",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /find, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 65,
+          "note": "web request (request.args)",
+          "code": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker changes the query and reads other nodes.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-018-E1",
+          "kind": "code",
+          "summary": "api/app.py:65",
+          "sha256": "a9f9f3457e818691cf14179679bb932585ab877072f1f2607aaca11d22c79f75",
+          "path": "evidence/SEC-018/code-1.json"
+        },
+        {
+          "id": "SEC-018-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "00f33462fb16dd64d6c2c8f0b51a5996efa52feef5ea32a8dfb197a4370f75e5",
+          "path": "evidence/SEC-018/trace-2.json"
+        }
+      ],
+      "investigate": "Bind the value as an XPath variable.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-019",
+      "fingerprint": "f9f5820c936256331a7abaf5552a6033",
+      "rule": "auth.reset-host",
+      "title": "Link in an email is built from the Host header",
+      "summary": "The link takes its address from the request's Host header.",
+      "domain": "authentication",
+      "subcategory": "reset-host",
+      "severity": "high",
+      "severity_rationale": "High, because: a forged Host header sends the victim's reset link to the attacker's site.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-640",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A07:2025"
+      ],
+      "asvs": [
+        "4.1.3",
+        "6.4.3"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "auth.reset-host",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 106,
+      "end_line": 106,
+      "symbol": "",
+      "route": "ANY /reset",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "reset_link = \"https://\" + request.host + \"/reset/\" + reset_token",
+      "entry_point": "The route ANY /reset.",
+      "prerequisites": "No login check was seen on ANY /reset, so perhaps only network access.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The attacker asks for a password reset for the victim and sends a false Host header. The real mail then carries a link to the attacker's site, with the token in it.",
+      "impact": "A forged Host header sends the victim's reset link to the attacker's site.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "The link takes its address from the request's Host header.",
+      "evidence": [
+        {
+          "id": "SEC-019-E1",
+          "kind": "code",
+          "summary": "api/app.py:106",
+          "sha256": "60666aec597c073ea19b87958b4e75db6dc1b7275914688e364911958743926e",
+          "path": "evidence/SEC-019/code-1.json"
+        }
+      ],
+      "investigate": "Build links from a configured address.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-020",
+      "fingerprint": "04768bdb6e3c7aea543db3e2770e0858",
+      "rule": "auth.fast-hash",
+      "title": "Password hashed with a fast function",
+      "summary": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly.",
+      "domain": "authentication",
+      "subcategory": "fast-hash",
+      "severity": "high",
+      "severity_rationale": "High, because: most passwords in a leaked table can be guessed quickly.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-328",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A04:2025"
+      ],
+      "asvs": [
+        "11.4.2"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "auth.fast-hash",
+          "version": "1.2.0"
+        },
+        {
+          "engine": "python-patterns",
+          "rule": "py-password-hash",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 113,
+      "end_line": 113,
+      "symbol": "register",
+      "route": "POST /register",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "digest = hashlib.md5(password.encode()).hexdigest()",
+      "entry_point": "The route POST /register.",
+      "prerequisites": "No login check was seen on POST /register, so perhaps only network access.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "After a leak the attacker tries billions of guesses per second on ordinary hardware and recovers most passwords.",
+      "impact": "Most passwords in a leaked table can be guessed quickly.",
+      "test_method": "Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly.",
+      "evidence": [
+        {
+          "id": "SEC-020-E1",
+          "kind": "code",
+          "summary": "api/app.py:113",
+          "sha256": "fd1946b77ff8ce1f179d00f31536745de7cdea13b576c413622d235cb88ad2ea",
+          "path": "evidence/SEC-020/code-1.json"
+        },
+        {
+          "id": "SEC-020-E2",
+          "kind": "scanner",
+          "summary": "OpenSecurityAudit rules (auth.fast-hash), python-patterns (py-password-hash)",
+          "sha256": "1100a422c4184c1d9e9b3e188603e88e3d797ce4e6c6b85bb61fab5d1f0d3ead",
+          "path": "evidence/SEC-020/scanner-2.json"
+        }
+      ],
+      "investigate": "Use argon2, scrypt or bcrypt.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-021",
+      "fingerprint": "14b62b5d1519000ac44729b81725060d",
+      "rule": "ci.untrusted-artifact",
+      "title": "Privileged workflow uses files from an untrusted run",
+      "summary": "Job 'publish' takes files from the run that triggered it. A pull request may have made them.",
+      "domain": "ci-cd",
+      "subcategory": "untrusted-artifact",
+      "severity": "high",
+      "severity_rationale": "High, because: files made by a pull request are used with full rights.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-829",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A08:2025",
+        "CICD-SEC-9"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.untrusted-artifact",
+          "version": "1.2.0"
+        }
+      ],
+      "file": ".github/workflows/after.yml",
+      "line": 11,
+      "end_line": 11,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:6046317506b6f0ceb0b613f3fd1a3ea598b6d59d5c612c0193505806259864fd",
+      "code": "- uses: actions/download-artifact@v5",
+      "entry_point": "A pull request, issue, comment or third-party action.",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "Files made by a pull request are used with full rights.",
+      "test_method": "Workflow file analysis. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "Job 'publish' takes files from the run that triggered it. A pull request may have made them.",
+      "evidence": [
+        {
+          "id": "SEC-021-E1",
+          "kind": "code",
+          "summary": ".github/workflows/after.yml:11",
+          "sha256": "4b4e081f63c90ba0499daf506e2b7ba9c303e9dc3fcb82316918949d703b0508",
+          "path": "evidence/SEC-021/code-1.json"
+        }
+      ],
+      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-022",
+      "fingerprint": "3a162c965a609b05b80ed9c83326441f",
+      "rule": "ci.self-hosted",
+      "title": "Pull requests run on your own runner",
+      "summary": "Job 'build' runs on your own machine when a pull request arrives.",
+      "domain": "ci-cd",
+      "subcategory": "self-hosted",
+      "severity": "high",
+      "severity_rationale": "High, because: outsiders can run code inside your network.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-829",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A08:2025",
+        "CICD-SEC-7"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.self-hosted",
+          "version": "1.2.0"
+        }
+      ],
+      "file": ".github/workflows/review.yml",
+      "line": 6,
+      "end_line": 6,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
+      "code": "runs-on: self-hosted",
+      "entry_point": "A pull request, issue, comment or third-party action.",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "Outsiders can run code inside your network.",
+      "test_method": "Workflow file analysis. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "Job 'build' runs on your own machine when a pull request arrives.",
+      "evidence": [
+        {
+          "id": "SEC-022-E1",
+          "kind": "code",
+          "summary": ".github/workflows/review.yml:6",
+          "sha256": "55e3db31b054d0d0901098fffe3f9b42461d460d2d7f68be44fe5d8e910760be",
+          "path": "evidence/SEC-022/code-1.json"
+        }
+      ],
+      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-023",
+      "fingerprint": "830d0e880c6baa6d516d8b1d70ce4754",
+      "rule": "auth.missing",
+      "title": "Route changes data without a login check",
+      "summary": "Only 1 of 20 flask routes check who is calling, and 3 open ones change data. POST /load is the first. Decide for each one whether it is meant to be public.",
+      "domain": "authentication",
+      "subcategory": "missing",
+      "severity": "high",
+      "severity_rationale": "High, because: anyone who can reach the route can change data.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "low",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-306",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A07:2025",
+        "API2:2023"
+      ],
+      "asvs": [
+        "8.2.1",
+        "8.3.1"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "auth.missing",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 46,
+      "end_line": 46,
+      "symbol": "load",
+      "route": "POST /load",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "def load():",
+      "entry_point": "The route POST /load.",
+      "prerequisites": "No login check was seen on POST /load, so perhaps only network access.",
+      "trace": [],
+      "missing_control": "No login, role or ownership check was found for this operation.",
+      "exploitation": "The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.",
+      "impact": "Anyone who can reach the route can change data.",
+      "test_method": "Route and access-control map from the syntax tree. The code was read and not run.",
+      "expected": "The server checks who is calling, and that this caller may touch this object, on every request.",
+      "observed": "Only 1 of 20 flask routes check who is calling, and 3 open ones change data. POST /load is the first. Decide for each one whether it is meant to be public.",
+      "evidence": [
+        {
+          "id": "SEC-023-E1",
+          "kind": "code",
+          "summary": "api/app.py:46",
+          "sha256": "f7d0acbe4e26d904f7fb120ce5d91a21a172aa7c4d0167c984d873ef14dd83d1",
+          "path": "evidence/SEC-023/code-1.json"
+        }
+      ],
+      "investigate": "Confirm whether a gateway, shared middleware or a database policy enforces this. If not, define the rule and where it belongs.",
+      "benign": "The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository.",
+      "limitations": "Static analysis can't know the business rule. Runtime proof needs two test identities.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "routes": [
+          "POST /load",
+          "POST /xml",
+          "POST /unpack"
+        ],
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-024",
+      "fingerprint": "cb28af941612254f40b0245f4cad218b",
+      "rule": "api.cors-any",
+      "title": "Any website may call this API with cookies",
+      "summary": "Origins are '*' while credentials are allowed.",
+      "domain": "api",
+      "subcategory": "cors-any",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: a hostile page can act as a logged-in visitor.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-942",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "asvs": [
+        "3.4.2"
+      ],
+      "sources": [
+        {
+          "engine": "python-patterns",
+          "rule": "py-cors-any",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 21,
+      "end_line": 21,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "CORS(app, origins=\"*\", supports_credentials=True)",
+      "entry_point": "Any user of the affected feature.",
+      "prerequisites": "Depends on where the code is reachable.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The victim is logged in and visits the attacker's page. That page calls this API with the victim's cookies and reads the answers.",
+      "impact": "A hostile page can act as a logged-in visitor.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "Origins are '*' while credentials are allowed.",
+      "evidence": [
+        {
+          "id": "SEC-024-E1",
+          "kind": "code",
+          "summary": "api/app.py:21",
+          "sha256": "2f12efc05eaa6e7c8defae74088fdf059b1836a3edd06dcca0ecf2a7a731ba59",
+          "path": "evidence/SEC-024/code-1.json"
+        }
+      ],
+      "investigate": "List the exact origins you trust.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-025",
+      "fingerprint": "77315084802b1c68051192549a68026a",
+      "rule": "ci.wide-token",
+      "title": "Job token can write to everything",
+      "summary": "Every job gets write access to everything.",
+      "domain": "ci-cd",
+      "subcategory": "wide-token",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: any compromised step can change code or releases.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-250",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A01:2025",
+        "CICD-SEC-5"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.wide-token",
+          "version": "1.2.0"
+        }
+      ],
+      "file": ".github/workflows/review.yml",
+      "line": 3,
+      "end_line": 3,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
+      "code": "permissions: write-all",
+      "entry_point": "A pull request, issue, comment or third-party action.",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "Any compromised step can change code or releases.",
+      "test_method": "Workflow file analysis. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "Every job gets write access to everything.",
+      "evidence": [
+        {
+          "id": "SEC-025-E1",
+          "kind": "code",
+          "summary": ".github/workflows/review.yml:3",
+          "sha256": "4454b85cddae4ee66e9649de0ce83ac2f91f98f84e6ab6e6bcf7fa5e02ede425",
+          "path": "evidence/SEC-025/code-1.json"
+        }
+      ],
+      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-026",
+      "fingerprint": "87e91f0a61515a6c2e3e6f524313df78",
+      "rule": "ci.unpinned-action",
+      "title": "Third-party action isn't fixed to a commit",
+      "summary": "'example/deploy-action' is taken at 'main', which its owner can move at any time.",
+      "domain": "ci-cd",
+      "subcategory": "unpinned-action",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: a moved tag runs new code with your secrets, as in the 2026 Trivy incident.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-829",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A03:2025",
+        "CICD-SEC-3"
+      ],
+      "asvs": [],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "ci.unpinned-action",
+          "version": "1.2.0"
+        },
+        {
+          "engine": "zizmor",
+          "rule": "unpinned-uses",
+          "version": "1.33.1"
+        }
+      ],
+      "file": ".github/workflows/review.yml",
+      "line": 11,
+      "end_line": 11,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
+      "code": "- uses: example/deploy-action@main",
+      "entry_point": "A pull request, issue, comment or third-party action.",
+      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
+      "trace": [],
+      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
+      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
+      "impact": "A moved tag runs new code with your secrets, as in the 2026 Trivy incident.",
+      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
+      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
+      "observed": "'example/deploy-action' is taken at 'main', which its owner can move at any time.",
+      "evidence": [
+        {
+          "id": "SEC-026-E1",
+          "kind": "code",
+          "summary": ".github/workflows/review.yml:11",
+          "sha256": "5a391add44eb18bb69192f9bb6abaf7d337cc145d37a19f9daafc02658739874",
+          "path": "evidence/SEC-026/code-1.json"
+        },
+        {
+          "id": "SEC-026-E2",
+          "kind": "scanner",
+          "summary": "OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses)",
+          "sha256": "4668b6b1586720c7ed9ac1ba3db008cff912412c4fd98c8d7f769287220356d4",
+          "path": "evidence/SEC-026/scanner-2.json"
+        }
+      ],
+      "investigate": "Pin the full commit id.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-027",
+      "fingerprint": "8b9b2736423edd664466e4ab8f1a6935",
+      "rule": "inj.xss",
+      "title": "Outside input is placed in a page unescaped",
+      "summary": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe.",
+      "domain": "client-side",
+      "subcategory": "xss",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: the attacker runs script in another user's browser and acts as them. The usual level for this rule is high. It was changed because of what was seen in this place.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-79",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025"
+      ],
+      "asvs": [
+        "1.2.1",
+        "3.2.2"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-xss",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 85,
+      "end_line": 85,
+      "symbol": "greet",
+      "route": "ANY /greet",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\"",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /greet, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 85,
+          "note": "web request (request.args)",
+          "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\""
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "The attacker runs script in another user's browser and acts as them.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-027-E1",
+          "kind": "code",
+          "summary": "api/app.py:85",
+          "sha256": "cf73d38079d60d9e2f588dd548c5b8483bebc586d46ce371704c5e642d090d80",
+          "path": "evidence/SEC-027/code-1.json"
+        },
+        {
+          "id": "SEC-027-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "623a165671df4d792c40ebcd2d6a832eb9ff5836a18102f9050288d534f2c151",
+          "path": "evidence/SEC-027/trace-2.json"
+        }
+      ],
+      "investigate": "Let the template engine escape it, or sanitise it with a known library.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-028",
+      "fingerprint": "bbdc8efc2fbe4d74ff2917faed7bddf7",
+      "rule": "inj.redirect",
+      "title": "Outside input picks where the visitor is sent",
+      "summary": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe.",
+      "domain": "client-side",
+      "subcategory": "redirect",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: a trusted link sends visitors to a fake site, or leaks a login code.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-601",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A01:2025"
+      ],
+      "asvs": [
+        "3.7.2"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-redirect",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 90,
+      "end_line": 90,
+      "symbol": "go",
+      "route": "ANY /next",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return redirect(request.args[\"next\"])",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /next, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 90,
+          "note": "web request (request.args)",
+          "code": "return redirect(request.args[\"next\"])"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "A trusted link sends visitors to a fake site, or leaks a login code.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-028-E1",
+          "kind": "code",
+          "summary": "api/app.py:90",
+          "sha256": "909563dbe49fdc4f251e19268056ca6b16356152bb787ed23f19e542dd749dca",
+          "path": "evidence/SEC-028/code-1.json"
+        },
+        {
+          "id": "SEC-028-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "a1d0771ae85c76dbbdbcb5eb9f642a7dd3cdf26c0702ba12c62d2c4a60894bc3",
+          "path": "evidence/SEC-028/trace-2.json"
+        }
+      ],
+      "investigate": "Allow only paths on this site or a fixed list of hosts.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-029",
+      "fingerprint": "4c6e83b1be9b8a86d347fd7f8d49a830",
+      "rule": "inj.regex",
+      "title": "Outside input is compiled as a pattern",
+      "summary": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe.",
+      "domain": "injection",
+      "subcategory": "regex",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: one crafted pattern can keep a worker busy for minutes.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-1333",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A05:2025"
+      ],
+      "asvs": [
+        "1.2.9",
+        "1.3.12"
+      ],
+      "sources": [
+        {
+          "engine": "python-flow",
+          "rule": "py-regex",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 70,
+      "end_line": 70,
+      "symbol": "match",
+      "route": "ANY /match",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return str(re.search(request.args[\"pattern\"], \"some text\"))",
+      "entry_point": "web request (request.args)",
+      "prerequisites": "No login check was seen on ANY /match, so perhaps only network access.",
+      "trace": [
+        {
+          "file": "api/app.py",
+          "line": 70,
+          "note": "web request (request.args)",
+          "code": "return str(re.search(request.args[\"pattern\"], \"some text\"))"
+        }
+      ],
+      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
+      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
+      "impact": "One crafted pattern can keep a worker busy for minutes.",
+      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
+      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
+      "observed": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe.",
+      "evidence": [
+        {
+          "id": "SEC-029-E1",
+          "kind": "code",
+          "summary": "api/app.py:70",
+          "sha256": "befa9cc3aa86c60ae2933782080e5d4c44a2a6e9ce54a08531cd4f344529193a",
+          "path": "evidence/SEC-029/code-1.json"
+        },
+        {
+          "id": "SEC-029-E2",
+          "kind": "trace",
+          "summary": "1 steps from the input to the call",
+          "sha256": "b30ba3a9d1fdb05039379146d2385b5de363368ec01aefb510b3b8c1ac7fa68e",
+          "path": "evidence/SEC-029/trace-2.json"
+        }
+      ],
+      "investigate": "Escape the value, or use a plain text search.",
+      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
+      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-030",
+      "fingerprint": "bba3eee783503961ae7eb7b68e3985e5",
+      "rule": "dep.no-lockfile",
+      "title": "No lockfile for this manifest",
+      "summary": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository.",
+      "domain": "supply-chain",
+      "subcategory": "no-lockfile",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: each install can bring different code.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "high",
+      "validation": "Supported by strong code evidence",
+      "cwe": "CWE-1357",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A03:2025"
+      ],
+      "asvs": [
+        "15.2.4"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "dep.no-lockfile",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "package.json",
+      "line": 1,
+      "end_line": 1,
+      "symbol": "",
+      "route": "",
+      "file_digest": "sha256:387404352503739b669b9e1247c4cafb453db4e4539cb74f5ba0031ce676cd0a",
+      "code": "{",
+      "entry_point": "Depends on the package and on how the application uses it.",
+      "prerequisites": "The vulnerable feature must be reachable.",
+      "trace": [],
+      "missing_control": "The dependency isn't fixed to a known, verified version.",
+      "exploitation": "The attacker uses the published flaw in the package, if the application exposes that feature.",
+      "impact": "Each install can bring different code.",
+      "test_method": "Manifest and lockfile check against the local advisory copy. The code was read and not run.",
+      "expected": "Dependencies are locked, verified by hash and free of known flaws.",
+      "observed": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository.",
+      "evidence": [
+        {
+          "id": "SEC-030-E1",
+          "kind": "code",
+          "summary": "package.json:1",
+          "sha256": "20236d49a9dd528cb83b9a212584dc5df50f05198efcbe6d32f14e345ae22084",
+          "path": "evidence/SEC-030/code-1.json"
+        }
+      ],
+      "investigate": "Check whether the affected feature is used and plan the version change.",
+      "benign": "The vulnerable part may not be used by this application.",
+      "limitations": "Version match only, unless reachability is stated. This isn't proof of an exploitable application.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {}
+    },
+    {
+      "id": "SEC-031",
+      "fingerprint": "828069dd5258ad90db337ed67429333f",
+      "rule": "auth.jwt-no-expiry",
+      "title": "Login token never expires",
+      "summary": "The token is signed and no 'exp' claim is set nearby.",
+      "domain": "authentication",
+      "subcategory": "jwt-no-expiry",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: a stolen token works for ever.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-613",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A07:2025"
+      ],
+      "asvs": [
+        "9.2.1",
+        "7.3.2"
+      ],
+      "sources": [
+        {
+          "engine": "OpenSecurityAudit rules",
+          "rule": "auth.jwt-no-expiry",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 100,
+      "end_line": 100,
+      "symbol": "",
+      "route": "ANY /issue",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "return jwt.encode({\"sub\": session[\"user\"]}, os.environ[\"KEY\"], algorithm=\"HS256\")",
+      "entry_point": "The route ANY /issue.",
+      "prerequisites": "Whatever this check on ANY /issue asks for: a check in the function.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The attacker gets one old token, from a log, a backup or a lost laptop, and it still opens the account.",
+      "impact": "A stolen token works for ever.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "The token is signed and no 'exp' claim is set nearby.",
+      "evidence": [
+        {
+          "id": "SEC-031-E1",
+          "kind": "code",
+          "summary": "api/app.py:100",
+          "sha256": "0bb3dfbef1c37429d5a9e9cc076280ba7c681c416a92d6e6ea0588d20683ad27",
+          "path": "evidence/SEC-031/code-1.json"
+        }
+      ],
+      "investigate": "Set a short lifetime and a way to revoke.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": [
+          "a check in the function"
+        ]
+      }
+    },
+    {
+      "id": "SEC-032",
+      "fingerprint": "7f9d4b10b392231a10f3422a45b1ee7a",
+      "rule": "auth.weak-random",
+      "title": "Predictable random value used for security",
+      "summary": "random.random() is predictable, and the surrounding names suggest a token, code or key.",
+      "domain": "authentication",
+      "subcategory": "weak-random",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: an attacker can guess the token, code or key.",
+      "cvss_vector": "",
+      "cvss_score": null,
+      "epss": null,
+      "epss_date": "",
+      "kev": false,
+      "confidence": "medium",
+      "validation": "Potential vulnerability",
+      "cwe": "CWE-330",
+      "cwe_version": "5.1",
+      "owasp": [
+        "A04:2025"
+      ],
+      "asvs": [
+        "11.5.1"
+      ],
+      "sources": [
+        {
+          "engine": "python-patterns",
+          "rule": "py-weak-random",
+          "version": "1.2.0"
+        }
+      ],
+      "file": "api/app.py",
+      "line": 105,
+      "end_line": 105,
+      "symbol": "reset",
+      "route": "ANY /reset",
+      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
+      "code": "reset_token = [secret]",
+      "entry_point": "The route ANY /reset.",
+      "prerequisites": "No login check was seen on ANY /reset, so perhaps only network access.",
+      "trace": [],
+      "missing_control": "The safe option is not used at this call.",
+      "exploitation": "The attacker collects a few values, works out the state of the generator, and predicts the next token or code.",
+      "impact": "An attacker can guess the token, code or key.",
+      "test_method": "Syntax-tree check. The code was read and not run.",
+      "expected": "The security-relevant option is set explicitly to its safe value.",
+      "observed": "random.random() is predictable, and the surrounding names suggest a token, code or key.",
+      "evidence": [
+        {
+          "id": "SEC-032-E1",
+          "kind": "code",
+          "summary": "api/app.py:105",
+          "sha256": "0b295a9f6349ff596efbbbf9db7c97b7339c7fc8d6583513bb1cf3bf29861485",
+          "path": "evidence/SEC-032/code-1.json"
+        }
+      ],
+      "investigate": "Use the platform's cryptographic random generator.",
+      "benign": "It may be development-only code, or the value may be harmless in this place.",
+      "limitations": "Judged from this call and the code around it.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
+      "extra": {
+        "route_checks": []
+      }
+    },
+    {
+      "id": "SEC-033",
+      "fingerprint": "72b6c759a453c3f98b30448249831db4",
+      "rule": "ci.risky-trigger",
+      "title": "Workflow runs with secrets when an outsider acts",
       "summary": "use of fundamentally insecure workflow trigger: workflow_run is almost always used insecurely",
       "domain": "ci-cd",
-      "subcategory": "untrusted-checkout",
-      "severity": "critical",
-      "severity_rationale": "Critical, because: a pull request from anyone can steal the secrets and change the repository.",
+      "subcategory": "risky-trigger",
+      "severity": "medium",
+      "severity_rationale": "Medium, because: the job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text.",
       "cvss_vector": "",
       "cvss_score": null,
       "epss": null,
@@ -635,2027 +2446,28 @@
       "trace": [],
       "missing_control": "The pipeline trusts input or code that an outsider can influence.",
       "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "A pull request from anyone can steal the secrets and change the repository.",
+      "impact": "The job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text.",
       "test_method": "Workflow file analysis. The code was read and not run.",
       "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
       "observed": "use of fundamentally insecure workflow trigger: workflow_run is almost always used insecurely",
       "evidence": [
         {
-          "id": "SEC-008-E1",
-          "kind": "code",
-          "summary": ".github/workflows/after.yml:3",
-          "sha256": "3dbff0119747a5b8c2a2dd2287c5028597a022428d40fe11909990e11c7c0ecd",
-          "path": "evidence/SEC-008/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-009",
-      "fingerprint": "b2c33e0922fb239fb4a5b35ba7b95ac4",
-      "rule": "inj.ssrf",
-      "title": "Outside input picks the address the server calls",
-      "summary": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe.",
-      "domain": "api",
-      "subcategory": "ssrf",
-      "severity": "high",
-      "severity_rationale": "High, because: the attacker makes the server call internal services or cloud metadata.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-918",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025",
-        "API7:2023"
-      ],
-      "asvs": [
-        "1.3.6",
-        "13.2.4"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-ssrf",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 80,
-      "end_line": 80,
-      "symbol": "fetch",
-      "route": "ANY /fetch",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return requests.get(request.args[\"url\"]).text",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /fetch, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 80,
-          "note": "web request (request.args)",
-          "code": "return requests.get(request.args[\"url\"]).text"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker makes the server call internal services or cloud metadata.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-009-E1",
-          "kind": "code",
-          "summary": "api/app.py:80",
-          "sha256": "005ae484de99ab28591bf662614a0c5f338e982f0fa44acfce9fa366903f8a59",
-          "path": "evidence/SEC-009/code-1.json"
-        },
-        {
-          "id": "SEC-009-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "63787dd9d6adabc9a8b157b59317f83febab087bf71228b72fc513993aeb8546",
-          "path": "evidence/SEC-009/trace-2.json"
-        }
-      ],
-      "investigate": "Allow only fixed hosts, check the resolved address, and don't follow redirects.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-010",
-      "fingerprint": "bff3b11d4f701e9752e2809c73e6daba",
-      "rule": "api.debug-on",
-      "title": "Debug mode is on",
-      "summary": "The app starts with debug=True, which serves an interactive Python console on errors.",
-      "domain": "api",
-      "subcategory": "debug-on",
-      "severity": "high",
-      "severity_rationale": "High, because: error pages show source and settings, and may offer a console that runs code.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-489",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A02:2025"
-      ],
-      "asvs": [
-        "13.4.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-patterns",
-          "rule": "py-debug-server",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 156,
-      "end_line": 156,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "app.run(host=\"0.0.0.0\", debug=True)",
-      "entry_point": "Any user of the affected feature.",
-      "prerequisites": "Depends on where the code is reachable.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The attacker causes an error and reads source, settings or keys from the page. Some debug consoles also accept code.",
-      "impact": "Error pages show source and settings, and may offer a console that runs code.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "The app starts with debug=True, which serves an interactive Python console on errors.",
-      "evidence": [
-        {
-          "id": "SEC-010-E1",
-          "kind": "code",
-          "summary": "api/app.py:156",
-          "sha256": "425a999c1bbdf63de67497ddd87cc81627e7138cabb5e7721cab9b2d3a02803f",
-          "path": "evidence/SEC-010/code-1.json"
-        }
-      ],
-      "investigate": "Read the flag from the environment and default to off.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-011",
-      "fingerprint": "3891c5f217f555394177490f76f9e727",
-      "rule": "auth.fixed-key",
-      "title": "Key that signs logins is written in the code",
-      "summary": "'secret_key' is set to a fixed value.",
-      "domain": "authentication",
-      "subcategory": "fixed-key",
-      "severity": "high",
-      "severity_rationale": "High, because: anyone who reads the code can forge a login.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-321",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A07:2025"
-      ],
-      "asvs": [
-        "13.3.1",
-        "9.1.3"
-      ],
-      "sources": [
-        {
-          "engine": "python-patterns",
-          "rule": "py-hardcoded-secret",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 20,
-      "end_line": 20,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "app.secret_key = \"k3y***\"",
-      "entry_point": "Any user of the affected feature.",
-      "prerequisites": "Depends on where the code is reachable.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "Someone who has seen the code signs their own login token or session with this key. The server can't tell it from a real one.",
-      "impact": "Anyone who reads the code can forge a login.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "'secret_key' is set to a fixed value.",
-      "evidence": [
-        {
-          "id": "SEC-011-E1",
-          "kind": "code",
-          "summary": "api/app.py:20",
-          "sha256": "f31af2ddb3e439af6c32912a7a2b28f6a08dbbb7c84663b743419e1262351d76",
-          "path": "evidence/SEC-011/code-1.json"
-        }
-      ],
-      "investigate": "Load the key from a secret manager and replace the exposed one.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-012",
-      "fingerprint": "ab893ec8a380ab88c2feafcf4c842294",
-      "rule": "ci.injection",
-      "title": "Text from outsiders is placed in a script",
-      "summary": "'github.event.pull_request.title' is filled into the script before the shell reads it.",
-      "domain": "ci-cd",
-      "subcategory": "injection",
-      "severity": "high",
-      "severity_rationale": "High, because: a crafted title, branch name or comment runs commands in the job.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-94",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025",
-        "CICD-SEC-4"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.injection",
-          "version": "1.0.0"
-        },
-        {
-          "engine": "zizmor",
-          "rule": "template-injection",
-          "version": "1.33.1"
-        }
-      ],
-      "file": ".github/workflows/review.yml",
-      "line": 12,
-      "end_line": 12,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
-      "code": "- run: echo \"${{ github.event.pull_request.title }}\"",
-      "entry_point": "github.event.pull_request.title",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "A crafted title, branch name or comment runs commands in the job.",
-      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "'github.event.pull_request.title' is filled into the script before the shell reads it.",
-      "evidence": [
-        {
-          "id": "SEC-012-E1",
-          "kind": "code",
-          "summary": ".github/workflows/review.yml:12",
-          "sha256": "e75277cfb80f6d6f33d707bad7e366d8c4fd733657021b5166e470a3f4a29876",
-          "path": "evidence/SEC-012/code-1.json"
-        },
-        {
-          "id": "SEC-012-E2",
-          "kind": "scanner",
-          "summary": "OpenSecurityAudit rules (ci.injection), zizmor (template-injection)",
-          "sha256": "7bd1f9225364a1f821e2f23f20778c4a33aaf2e4f53b52072e92b63f7e6acef0",
-          "path": "evidence/SEC-012/scanner-2.json"
-        }
-      ],
-      "investigate": "Pass the value through an environment variable and quote it.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-013",
-      "fingerprint": "8ae81f4eb2f5d3bd528bc5ee8b2dd52f",
-      "rule": "ci.secret-dump",
-      "title": "All secrets are handed to one step",
-      "summary": "The script gets every secret of the repository. The 2026 npm worms added workflows like this.",
-      "domain": "ci-cd",
-      "subcategory": "secret-dump",
-      "severity": "high",
-      "severity_rationale": "High, because: one hostile step or log line leaks every secret.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-200",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A02:2025",
-        "CICD-SEC-6"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.secret-dump",
-          "version": "1.0.0"
-        },
-        {
-          "engine": "zizmor",
-          "rule": "overprovisioned-secrets",
-          "version": "1.33.1"
-        }
-      ],
-      "file": ".github/workflows/review.yml",
-      "line": 13,
-      "end_line": 13,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
-      "code": "- run: echo '${{ toJSON(secrets) }}' > all.json",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "One hostile step or log line leaks every secret.",
-      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "The script gets every secret of the repository. The 2026 npm worms added workflows like this.",
-      "evidence": [
-        {
-          "id": "SEC-013-E1",
-          "kind": "code",
-          "summary": ".github/workflows/review.yml:13",
-          "sha256": "27dbdbe0c0620e1cd88b1373f9ce0fb17a0bc4fc79f669e688eca2b792d83cfd",
-          "path": "evidence/SEC-013/code-1.json"
-        },
-        {
-          "id": "SEC-013-E2",
-          "kind": "scanner",
-          "summary": "OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets)",
-          "sha256": "01fb7137876cbcf1693c0f47c5a481503f21f5f54dfc2bbf9b4e3691cce71e6f",
-          "path": "evidence/SEC-013/scanner-2.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-014",
-      "fingerprint": "643c1b870df754acb4145a29968727ab",
-      "rule": "crypto.tls-off",
-      "title": "TLS certificate check is off",
-      "summary": "The call accepts any certificate.",
-      "domain": "cryptography",
-      "subcategory": "tls-off",
-      "severity": "high",
-      "severity_rationale": "High, because: someone on the network can read and change this traffic.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-295",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A04:2025"
-      ],
-      "asvs": [
-        "12.3.2"
-      ],
-      "sources": [
-        {
-          "engine": "bandit",
-          "rule": "B501",
-          "version": "1.9.4"
-        },
-        {
-          "engine": "python-patterns",
-          "rule": "py-tls-off",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 144,
-      "end_line": 144,
-      "symbol": "proxy",
-      "route": "ANY /proxy",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return requests.get(\"https://partner.example\", verify=False).text",
-      "entry_point": "The route ANY /proxy.",
-      "prerequisites": "No login check was seen on ANY /proxy, so perhaps only network access.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "Someone between the two machines presents their own certificate, which is accepted, and reads or changes everything.",
-      "impact": "Someone on the network can read and change this traffic.",
-      "test_method": "Syntax-tree check. Also reported by bandit. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "The call accepts any certificate.",
-      "evidence": [
-        {
-          "id": "SEC-014-E1",
-          "kind": "code",
-          "summary": "api/app.py:144",
-          "sha256": "97d633da49f4107b18c46a264dd963dc788cabbb1e26a4623ed4e92715799769",
-          "path": "evidence/SEC-014/code-1.json"
-        },
-        {
-          "id": "SEC-014-E2",
-          "kind": "scanner",
-          "summary": "bandit (B501), python-patterns (py-tls-off)",
-          "sha256": "4ef92c978f9a119e909d5e05d222249285d665d9064be3840b7dc7f0014a5d39",
-          "path": "evidence/SEC-014/scanner-2.json"
-        }
-      ],
-      "investigate": "Remove the setting, or trust your private CA's certificate.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-015",
-      "fingerprint": "b64691f09b5b2ace7caf99a7ff737400",
-      "rule": "fail.open-auth",
-      "title": "Security check allows access when it fails",
-      "summary": "When is_admin_allowed() hits an error, it returns True.",
-      "domain": "fail-open",
-      "subcategory": "open-auth",
-      "severity": "high",
-      "severity_rationale": "High, because: an attacker who can cause an error gets in.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-636",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A10:2025"
-      ],
-      "asvs": [
-        "16.5.3"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "fail.open-auth",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 131,
-      "end_line": 131,
-      "symbol": "is_admin_allowed",
-      "route": "",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "except Exception:",
-      "entry_point": "Any user of the affected feature.",
-      "prerequisites": "Depends on where the code is reachable.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The attacker sends something that makes the check throw an error, and the code then goes on as if the check had passed.",
-      "impact": "An attacker who can cause an error gets in.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "When is_admin_allowed() hits an error, it returns True.",
-      "evidence": [
-        {
-          "id": "SEC-015-E1",
-          "kind": "code",
-          "summary": "api/app.py:131",
-          "sha256": "33ed6e3774aca73c54ce5d845f15da5e34cb986bfb9ce08962cc0e1365f740d4",
-          "path": "evidence/SEC-015/code-1.json"
-        }
-      ],
-      "investigate": "Deny on every error.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-016",
-      "fingerprint": "de8202a56a151347eec9d3ab6bb14477",
-      "rule": "inj.path",
-      "title": "Outside input picks a file path",
-      "summary": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe.",
-      "domain": "files",
-      "subcategory": "path",
-      "severity": "high",
-      "severity_rationale": "High, because: the attacker reads or writes files outside the intended folder.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-22",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025"
-      ],
-      "asvs": [
-        "5.3.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-path",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 75,
-      "end_line": 75,
-      "symbol": "file",
-      "route": "ANY /file",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /file, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 75,
-          "note": "web request (request.args)",
-          "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker reads or writes files outside the intended folder.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-016-E1",
-          "kind": "code",
-          "summary": "api/app.py:75",
-          "sha256": "1fbadb068b5921a684f29cbeee6c572a48f73ca38dfc8eb46351c68fc2b5c3ca",
-          "path": "evidence/SEC-016/code-1.json"
-        },
-        {
-          "id": "SEC-016-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "dc85a934eb284ab1508b7d6a8d9799f00d7ddb3bdaff8b85087ebc050db47a2b",
-          "path": "evidence/SEC-016/trace-2.json"
-        }
-      ],
-      "investigate": "Resolve the path and check that it stays inside the base folder, or map ids to file names.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-017",
-      "fingerprint": "08b6d7826f6bc8464f808a8dbe604604",
-      "rule": "inj.xxe",
-      "title": "XML parser follows external entities",
-      "summary": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe.",
-      "domain": "injection",
-      "subcategory": "xxe",
-      "severity": "high",
-      "severity_rationale": "High, because: the attacker reads local files or makes the server call internal addresses.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-611",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025"
-      ],
-      "asvs": [
-        "1.5.1"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-xxe",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 53,
-      "end_line": 53,
-      "symbol": "xml",
-      "route": "POST /xml",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return etree.fromstring(request.data, parser).tag",
-      "entry_point": "web request (request.data)",
-      "prerequisites": "No login check was seen on POST /xml, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 53,
-          "note": "web request (request.data)",
-          "code": "return etree.fromstring(request.data, parser).tag"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker reads local files or makes the server call internal addresses.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-017-E1",
-          "kind": "code",
-          "summary": "api/app.py:53",
-          "sha256": "85eed887ceb74068181cd9364eccf48989f6e6a9ad779e94ae87a7e76c9f0118",
-          "path": "evidence/SEC-017/code-1.json"
-        },
-        {
-          "id": "SEC-017-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "f5c99ae42e7409af0eb480c51d14928331a010d1ab564581b6ad1712ccb689be",
-          "path": "evidence/SEC-017/trace-2.json"
-        }
-      ],
-      "investigate": "Turn off entity resolution and DTDs in this parser.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-018",
-      "fingerprint": "e6e1363165feb9a2d84a52414560cfb9",
-      "rule": "inj.ldap",
-      "title": "Outside input is part of an LDAP filter",
-      "summary": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe.",
-      "domain": "injection",
-      "subcategory": "ldap",
-      "severity": "high",
-      "severity_rationale": "High, because: the attacker changes the search and can skip a login check.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-90",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025"
-      ],
-      "asvs": [
-        "1.2.6"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-ldap",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 59,
-      "end_line": 59,
-      "symbol": "people",
-      "route": "ANY /people",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /people, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 59,
-          "note": "web request (request.args)",
-          "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker changes the search and can skip a login check.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-018-E1",
-          "kind": "code",
-          "summary": "api/app.py:59",
-          "sha256": "c9a60cd8aeabda8514fe55e2f25912ba9cd0f4d298973cc7ebf869a504047770",
-          "path": "evidence/SEC-018/code-1.json"
-        },
-        {
-          "id": "SEC-018-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "c110ccef8e7865a76abb0d49e7b91b0794eb4822f9db70bd2b790dda99493025",
-          "path": "evidence/SEC-018/trace-2.json"
-        }
-      ],
-      "investigate": "Escape the value for LDAP filters.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-019",
-      "fingerprint": "c2abd9d8723f55dcbde8da7607804615",
-      "rule": "inj.xpath",
-      "title": "Outside input is part of an XPath query",
-      "summary": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe.",
-      "domain": "injection",
-      "subcategory": "xpath",
-      "severity": "high",
-      "severity_rationale": "High, because: the attacker changes the query and reads other nodes.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-643",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025"
-      ],
-      "asvs": [
-        "1.2.7"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-xpath",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 65,
-      "end_line": 65,
-      "symbol": "find",
-      "route": "ANY /find",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /find, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 65,
-          "note": "web request (request.args)",
-          "code": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker changes the query and reads other nodes.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-019-E1",
-          "kind": "code",
-          "summary": "api/app.py:65",
-          "sha256": "ce5da76f3346c8418be469115bba3799e352942fef16a915015fafacfe595f99",
-          "path": "evidence/SEC-019/code-1.json"
-        },
-        {
-          "id": "SEC-019-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "0c5a60724f940495d7ba53d80772fcbca9faa9f35b67563e680eb18f1211ed10",
-          "path": "evidence/SEC-019/trace-2.json"
-        }
-      ],
-      "investigate": "Bind the value as an XPath variable.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-020",
-      "fingerprint": "2b64ac1c2f354c21c4d02c8c3108d251",
-      "rule": "ci.scanner",
-      "title": "Workflow weakness found by zizmor",
-      "summary": "execution of insecure workflow commands is enabled: insecure commands enabled here",
-      "domain": "ci-cd",
-      "subcategory": "scanner",
-      "severity": "high",
-      "severity_rationale": "High, because: see the tool's own explanation in the evidence. The usual level for this rule is medium. It was changed because of what was seen in this place.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-829",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A08:2025"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "zizmor",
-          "rule": "insecure-commands",
-          "version": "1.33.1"
-        }
-      ],
-      "file": ".github/workflows/old.yml",
-      "line": 8,
-      "end_line": 8,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:eb09ad2de3de6c29db1b19d184aa703dff6454c24e76a03c02ce8db109cc4c66",
-      "code": "env:",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "See the tool's own explanation in the evidence.",
-      "test_method": "Workflow file analysis. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "execution of insecure workflow commands is enabled: insecure commands enabled here",
-      "evidence": [
-        {
-          "id": "SEC-020-E1",
-          "kind": "code",
-          "summary": ".github/workflows/old.yml:8",
-          "sha256": "0ed4074a602c95e17a460243b8070aae4d1267d224d67cef5893dd7287744846",
-          "path": "evidence/SEC-020/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-021",
-      "fingerprint": "f9f5820c936256331a7abaf5552a6033",
-      "rule": "auth.reset-host",
-      "title": "Link in an email is built from the Host header",
-      "summary": "The link takes its address from the request's Host header.",
-      "domain": "authentication",
-      "subcategory": "reset-host",
-      "severity": "high",
-      "severity_rationale": "High, because: a forged Host header sends the victim's reset link to the attacker's site.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-640",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A07:2025"
-      ],
-      "asvs": [
-        "4.1.3",
-        "6.4.3"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "auth.reset-host",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 106,
-      "end_line": 106,
-      "symbol": "",
-      "route": "ANY /reset",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "reset_link = \"https://\" + request.host + \"/reset/\" + reset_token",
-      "entry_point": "The route ANY /reset.",
-      "prerequisites": "No login check was seen on ANY /reset, so perhaps only network access.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The attacker asks for a password reset for the victim and sends a false Host header. The real mail then carries a link to the attacker's site, with the token in it.",
-      "impact": "A forged Host header sends the victim's reset link to the attacker's site.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "The link takes its address from the request's Host header.",
-      "evidence": [
-        {
-          "id": "SEC-021-E1",
-          "kind": "code",
-          "summary": "api/app.py:106",
-          "sha256": "e0940ac32435105d0fd92c3ed2d2c4ea7e83d719a04706d98a5f8b5712669b4e",
-          "path": "evidence/SEC-021/code-1.json"
-        }
-      ],
-      "investigate": "Build links from a configured address.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-022",
-      "fingerprint": "04768bdb6e3c7aea543db3e2770e0858",
-      "rule": "auth.fast-hash",
-      "title": "Password hashed with a fast function",
-      "summary": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly.",
-      "domain": "authentication",
-      "subcategory": "fast-hash",
-      "severity": "high",
-      "severity_rationale": "High, because: most passwords in a leaked table can be guessed quickly.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-328",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A04:2025"
-      ],
-      "asvs": [
-        "11.4.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-patterns",
-          "rule": "py-password-hash",
-          "version": "1.0.0"
-        },
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "auth.fast-hash",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 113,
-      "end_line": 113,
-      "symbol": "register",
-      "route": "POST /register",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "digest = hashlib.md5(password.encode()).hexdigest()",
-      "entry_point": "The route POST /register.",
-      "prerequisites": "No login check was seen on POST /register, so perhaps only network access.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "After a leak the attacker tries billions of guesses per second on ordinary hardware and recovers most passwords.",
-      "impact": "Most passwords in a leaked table can be guessed quickly.",
-      "test_method": "Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "hashlib.md5() is built for speed, so a leaked table can be guessed quickly.",
-      "evidence": [
-        {
-          "id": "SEC-022-E1",
-          "kind": "code",
-          "summary": "api/app.py:113",
-          "sha256": "6d38938c922914fba37f4c1ce65c9c6b8ed3f8bec905254fa8ce1e00738ae529",
-          "path": "evidence/SEC-022/code-1.json"
-        },
-        {
-          "id": "SEC-022-E2",
-          "kind": "scanner",
-          "summary": "python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash)",
-          "sha256": "02742a1138750599dd96e9d03638244b1ca65530e48e6e1c0e3b50d2ac83fde7",
-          "path": "evidence/SEC-022/scanner-2.json"
-        }
-      ],
-      "investigate": "Use argon2, scrypt or bcrypt.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-023",
-      "fingerprint": "f42b7286b3e83b2767e5cc0e6e623441",
-      "rule": "auth.server-action",
-      "title": "Server action without a login check",
-      "summary": "2 of 3 routes in this file check who is calling. POST action:removeTeam does not.",
-      "domain": "authentication",
-      "subcategory": "server-action",
-      "severity": "high",
-      "severity_rationale": "High, because: a server action is a public endpoint, even when no page links to it.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-306",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025",
-        "API5:2023"
-      ],
-      "asvs": [
-        "8.2.1",
-        "8.3.1"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "auth.server-action",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "app/actions.ts",
-      "line": 15,
-      "end_line": 15,
-      "symbol": "removeTeam",
-      "route": "POST action:removeTeam",
-      "file_digest": "sha256:82ef214f99442301d2ab55d2543281c9add9d67c72b52bee3d982b3ab345fc71",
-      "code": "export async function removeTeam(id: string) {",
-      "entry_point": "The route POST action:removeTeam.",
-      "prerequisites": "No login check was seen on POST action:removeTeam, so perhaps only network access.",
-      "trace": [],
-      "missing_control": "No login, role or ownership check was found for this operation.",
-      "exploitation": "The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.",
-      "impact": "A server action is a public endpoint, even when no page links to it.",
-      "test_method": "Route and access-control map from the syntax tree. The code was read and not run.",
-      "expected": "The server checks who is calling, and that this caller may touch this object, on every request.",
-      "observed": "2 of 3 routes in this file check who is calling. POST action:removeTeam does not.",
-      "evidence": [
-        {
-          "id": "SEC-023-E1",
-          "kind": "code",
-          "summary": "app/actions.ts:15",
-          "sha256": "823bed09df6023115ce8ec4c404d187c8e147a0e4ae9f623fd6ec8b26fd319b2",
-          "path": "evidence/SEC-023/code-1.json"
-        }
-      ],
-      "investigate": "Check the session and the rights inside the action.",
-      "benign": "The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository.",
-      "limitations": "Static analysis can't know the business rule. Runtime proof needs two test identities.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-024",
-      "fingerprint": "14b62b5d1519000ac44729b81725060d",
-      "rule": "ci.untrusted-artifact",
-      "title": "Privileged workflow uses files from an untrusted run",
-      "summary": "Job 'publish' takes files from the run that triggered it. A pull request may have made them.",
-      "domain": "ci-cd",
-      "subcategory": "untrusted-artifact",
-      "severity": "high",
-      "severity_rationale": "High, because: files made by a pull request are used with full rights.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-829",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A08:2025",
-        "CICD-SEC-9"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.untrusted-artifact",
-          "version": "1.0.0"
-        }
-      ],
-      "file": ".github/workflows/after.yml",
-      "line": 11,
-      "end_line": 11,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:6046317506b6f0ceb0b613f3fd1a3ea598b6d59d5c612c0193505806259864fd",
-      "code": "- uses: actions/download-artifact@v5",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "Files made by a pull request are used with full rights.",
-      "test_method": "Workflow file analysis. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "Job 'publish' takes files from the run that triggered it. A pull request may have made them.",
-      "evidence": [
-        {
-          "id": "SEC-024-E1",
-          "kind": "code",
-          "summary": ".github/workflows/after.yml:11",
-          "sha256": "e4dba940a480f49fcab582558f732ad835b5e2c970c407a0007ba2e633bc62a4",
-          "path": "evidence/SEC-024/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-025",
-      "fingerprint": "3a162c965a609b05b80ed9c83326441f",
-      "rule": "ci.self-hosted",
-      "title": "Pull requests run on your own runner",
-      "summary": "Job 'build' runs on your own machine when a pull request arrives.",
-      "domain": "ci-cd",
-      "subcategory": "self-hosted",
-      "severity": "high",
-      "severity_rationale": "High, because: outsiders can run code inside your network.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-829",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A08:2025",
-        "CICD-SEC-7"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.self-hosted",
-          "version": "1.0.0"
-        }
-      ],
-      "file": ".github/workflows/review.yml",
-      "line": 6,
-      "end_line": 6,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
-      "code": "runs-on: self-hosted",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "Outsiders can run code inside your network.",
-      "test_method": "Workflow file analysis. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "Job 'build' runs on your own machine when a pull request arrives.",
-      "evidence": [
-        {
-          "id": "SEC-025-E1",
-          "kind": "code",
-          "summary": ".github/workflows/review.yml:6",
-          "sha256": "030a3a08287e623e9a265acc59901821c8146fc21d773a3828c41565ae22c30a",
-          "path": "evidence/SEC-025/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-026",
-      "fingerprint": "cb28af941612254f40b0245f4cad218b",
-      "rule": "api.cors-any",
-      "title": "Any website may call this API with cookies",
-      "summary": "Origins are '*' while credentials are allowed.",
-      "domain": "api",
-      "subcategory": "cors-any",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: a hostile page can act as a logged-in visitor.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-942",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A02:2025",
-        "API8:2023"
-      ],
-      "asvs": [
-        "3.4.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-patterns",
-          "rule": "py-cors-any",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 21,
-      "end_line": 21,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "CORS(app, origins=\"*\", supports_credentials=True)",
-      "entry_point": "Any user of the affected feature.",
-      "prerequisites": "Depends on where the code is reachable.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The victim is logged in and visits the attacker's page. That page calls this API with the victim's cookies and reads the answers.",
-      "impact": "A hostile page can act as a logged-in visitor.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "Origins are '*' while credentials are allowed.",
-      "evidence": [
-        {
-          "id": "SEC-026-E1",
-          "kind": "code",
-          "summary": "api/app.py:21",
-          "sha256": "37344deacf635bf2c96302f2fa253101dd0f8424978dc640c9f04d6cbc111c9a",
-          "path": "evidence/SEC-026/code-1.json"
-        }
-      ],
-      "investigate": "List the exact origins you trust.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-027",
-      "fingerprint": "77315084802b1c68051192549a68026a",
-      "rule": "ci.wide-token",
-      "title": "Job token can write to everything",
-      "summary": "Every job gets write access to everything.",
-      "domain": "ci-cd",
-      "subcategory": "wide-token",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: any compromised step can change code or releases.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-250",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025",
-        "CICD-SEC-5"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.wide-token",
-          "version": "1.0.0"
-        }
-      ],
-      "file": ".github/workflows/review.yml",
-      "line": 3,
-      "end_line": 3,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
-      "code": "permissions: write-all",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "Any compromised step can change code or releases.",
-      "test_method": "Workflow file analysis. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "Every job gets write access to everything.",
-      "evidence": [
-        {
-          "id": "SEC-027-E1",
-          "kind": "code",
-          "summary": ".github/workflows/review.yml:3",
-          "sha256": "239313c6abd64bf96023a98dad9f4082e0f153110f7a06e52d2f7a5122104071",
-          "path": "evidence/SEC-027/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-028",
-      "fingerprint": "87e91f0a61515a6c2e3e6f524313df78",
-      "rule": "ci.unpinned-action",
-      "title": "Third-party action isn't fixed to a commit",
-      "summary": "'example/deploy-action' is taken at 'main', which its owner can move at any time.",
-      "domain": "ci-cd",
-      "subcategory": "unpinned-action",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: a moved tag runs new code with your secrets, as in the 2026 Trivy incident.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-829",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A03:2025",
-        "CICD-SEC-3"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.unpinned-action",
-          "version": "1.0.0"
-        },
-        {
-          "engine": "zizmor",
-          "rule": "unpinned-uses",
-          "version": "1.33.1"
-        }
-      ],
-      "file": ".github/workflows/review.yml",
-      "line": 11,
-      "end_line": 11,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4",
-      "code": "- uses: example/deploy-action@main",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "A moved tag runs new code with your secrets, as in the 2026 Trivy incident.",
-      "test_method": "Workflow file analysis. Also reported by zizmor. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "'example/deploy-action' is taken at 'main', which its owner can move at any time.",
-      "evidence": [
-        {
-          "id": "SEC-028-E1",
-          "kind": "code",
-          "summary": ".github/workflows/review.yml:11",
-          "sha256": "260b3644cdf7d42719ad87ed29e29aa82bb3b87896a3ae7a1125b41d3e9a604c",
-          "path": "evidence/SEC-028/code-1.json"
-        },
-        {
-          "id": "SEC-028-E2",
-          "kind": "scanner",
-          "summary": "OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses)",
-          "sha256": "0d8c85986ec85e941f29c7196ec91ad31f7e99bb165e019543004c4d3e8ad276",
-          "path": "evidence/SEC-028/scanner-2.json"
-        }
-      ],
-      "investigate": "Pin the full commit id.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-029",
-      "fingerprint": "1d85119d1aec152d9865e4d8bccf7c98",
-      "rule": "ci.remote-include",
-      "title": "Pipeline loads configuration from elsewhere",
-      "summary": "The pipeline loads a file from an address without an integrity hash.",
-      "domain": "ci-cd",
-      "subcategory": "remote-include",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: whoever controls that file controls your pipeline.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-829",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A03:2025",
-        "CICD-SEC-3"
-      ],
-      "asvs": [],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "ci.remote-include",
-          "version": "1.0.0"
-        }
-      ],
-      "file": ".gitlab-ci.yml",
-      "line": 2,
-      "end_line": 2,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:6ed35b004cc74dd64677531fb179d86328a4d2b1550253ba2269243d9052d9ca",
-      "code": "- remote: https://ci.example.net/shared.yml",
-      "entry_point": "A pull request, issue, comment or third-party action.",
-      "prerequisites": "The ability to open a pull request or issue, or control of the action's repository.",
-      "trace": [],
-      "missing_control": "The pipeline trusts input or code that an outsider can influence.",
-      "exploitation": "The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-      "impact": "Whoever controls that file controls your pipeline.",
-      "test_method": "Workflow file analysis. The code was read and not run.",
-      "expected": "Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-      "observed": "The pipeline loads a file from an address without an integrity hash.",
-      "evidence": [
-        {
-          "id": "SEC-029-E1",
-          "kind": "code",
-          "summary": ".gitlab-ci.yml:2",
-          "sha256": "546af9196aa08a6f50c29ab724ff8fb869e24c6f072ec0d9b22e6f1a3c89ec4f",
-          "path": "evidence/SEC-029/code-1.json"
-        }
-      ],
-      "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
-      "benign": "Repository or organisation settings may restrict who can trigger it.",
-      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {}
-    },
-    {
-      "id": "SEC-030",
-      "fingerprint": "8b9b2736423edd664466e4ab8f1a6935",
-      "rule": "inj.xss",
-      "title": "Outside input is placed in a page unescaped",
-      "summary": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe.",
-      "domain": "client-side",
-      "subcategory": "xss",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: the attacker runs script in another user's browser and acts as them. The usual level for this rule is high. It was changed because of what was seen in this place.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-79",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025"
-      ],
-      "asvs": [
-        "1.2.1",
-        "3.2.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-xss",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 85,
-      "end_line": 85,
-      "symbol": "greet",
-      "route": "ANY /greet",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\"",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /greet, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 85,
-          "note": "web request (request.args)",
-          "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\""
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "The attacker runs script in another user's browser and acts as them.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-030-E1",
-          "kind": "code",
-          "summary": "api/app.py:85",
-          "sha256": "6334957b46523e41c78afbb7b3387c92c89fab02245dc6e4669c37de0cf21dee",
-          "path": "evidence/SEC-030/code-1.json"
-        },
-        {
-          "id": "SEC-030-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "c3a0d1a77af5b61e7a6f5aa52d601012301367424316f74a15bb0cf9c75c624a",
-          "path": "evidence/SEC-030/trace-2.json"
-        }
-      ],
-      "investigate": "Let the template engine escape it, or sanitise it with a known library.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-031",
-      "fingerprint": "bbdc8efc2fbe4d74ff2917faed7bddf7",
-      "rule": "inj.redirect",
-      "title": "Outside input picks where the visitor is sent",
-      "summary": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe.",
-      "domain": "client-side",
-      "subcategory": "redirect",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: a trusted link sends visitors to a fake site, or leaks a login code.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-601",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025"
-      ],
-      "asvs": [
-        "3.7.2"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-redirect",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 90,
-      "end_line": 90,
-      "symbol": "go",
-      "route": "ANY /next",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return redirect(request.args[\"next\"])",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /next, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 90,
-          "note": "web request (request.args)",
-          "code": "return redirect(request.args[\"next\"])"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "A trusted link sends visitors to a fake site, or leaks a login code.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-031-E1",
-          "kind": "code",
-          "summary": "api/app.py:90",
-          "sha256": "82896735a2ac151d6668c93987a2c2b3a8a3e051bee87091ed6ca30b01c3b723",
-          "path": "evidence/SEC-031/code-1.json"
-        },
-        {
-          "id": "SEC-031-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "0c5be6a1c3fb1e86b06fff559804448fa05d1db3e711463f344dbd53adaa8a4d",
-          "path": "evidence/SEC-031/trace-2.json"
-        }
-      ],
-      "investigate": "Allow only paths on this site or a fixed list of hosts.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-032",
-      "fingerprint": "4c6e83b1be9b8a86d347fd7f8d49a830",
-      "rule": "inj.regex",
-      "title": "Outside input is compiled as a pattern",
-      "summary": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe.",
-      "domain": "injection",
-      "subcategory": "regex",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: one crafted pattern can keep a worker busy for minutes.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-1333",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A05:2025"
-      ],
-      "asvs": [
-        "1.2.9",
-        "1.3.12"
-      ],
-      "sources": [
-        {
-          "engine": "python-flow",
-          "rule": "py-regex",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 70,
-      "end_line": 70,
-      "symbol": "match",
-      "route": "ANY /match",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return str(re.search(request.args[\"pattern\"], \"some text\"))",
-      "entry_point": "web request (request.args)",
-      "prerequisites": "No login check was seen on ANY /match, so perhaps only network access.",
-      "trace": [
-        {
-          "file": "api/app.py",
-          "line": 70,
-          "note": "web request (request.args)",
-          "code": "return str(re.search(request.args[\"pattern\"], \"some text\"))"
-        }
-      ],
-      "missing_control": "No validation, encoding or parameter binding was seen between the input and the call.",
-      "exploitation": "An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-      "impact": "One crafted pattern can keep a worker busy for minutes.",
-      "test_method": "Data-flow analysis on the syntax tree. The code was read and not run.",
-      "expected": "Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-      "observed": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe.",
-      "evidence": [
-        {
-          "id": "SEC-032-E1",
-          "kind": "code",
-          "summary": "api/app.py:70",
-          "sha256": "9d6c587e340b80afdd4f3e27c0284b04ab2a849f39e1997e638a190b13606374",
-          "path": "evidence/SEC-032/code-1.json"
-        },
-        {
-          "id": "SEC-032-E2",
-          "kind": "trace",
-          "summary": "1 steps from the input to the call",
-          "sha256": "27cbd2ba7d0be173c4170c7e3050723b07f50080341e05427ee9bd91876e9187",
-          "path": "evidence/SEC-032/trace-2.json"
-        }
-      ],
-      "investigate": "Escape the value, or use a plain text search.",
-      "benign": "A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-      "limitations": "Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-033",
-      "fingerprint": "bba3eee783503961ae7eb7b68e3985e5",
-      "rule": "dep.no-lockfile",
-      "title": "No lockfile for this manifest",
-      "summary": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository.",
-      "domain": "supply-chain",
-      "subcategory": "no-lockfile",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: each install can bring different code.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "high",
-      "validation": "Supported by strong code evidence",
-      "cwe": "CWE-1357",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A03:2025"
-      ],
-      "asvs": [
-        "15.2.4"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "dep.no-lockfile",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "package.json",
-      "line": 1,
-      "end_line": 1,
-      "symbol": "",
-      "route": "",
-      "file_digest": "sha256:4f75462d3231a5326fbef35182bfe4c06f4561c347acadbc5467375a0f54e0af",
-      "code": "{",
-      "entry_point": "Depends on the package and on how the application uses it.",
-      "prerequisites": "The vulnerable feature must be reachable.",
-      "trace": [],
-      "missing_control": "The dependency isn't fixed to a known, verified version.",
-      "exploitation": "The attacker uses the published flaw in the package, if the application exposes that feature.",
-      "impact": "Each install can bring different code.",
-      "test_method": "Manifest and lockfile check against the local advisory copy. The code was read and not run.",
-      "expected": "Dependencies are locked, verified by hash and free of known flaws.",
-      "observed": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository.",
-      "evidence": [
-        {
           "id": "SEC-033-E1",
           "kind": "code",
-          "summary": "package.json:1",
-          "sha256": "3bf9e96a10d9b843d602888228f72dfc2a76035b89ce2679f0d87b3f28600033",
+          "summary": ".github/workflows/after.yml:3",
+          "sha256": "4e172d7db1fe060e27333a8a8c7e4231f9c2bece16283b1354ce75450ffeb2f0",
           "path": "evidence/SEC-033/code-1.json"
         }
       ],
-      "investigate": "Check whether the affected feature is used and plan the version change.",
-      "benign": "The vulnerable part may not be used by this application.",
-      "limitations": "Version match only, unless reachability is stated. This isn't proof of an exploitable application.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "investigate": "Use pull_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions.",
+      "benign": "Repository or organisation settings may restrict who can trigger it.",
+      "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {}
     },
     {
       "id": "SEC-034",
-      "fingerprint": "828069dd5258ad90db337ed67429333f",
-      "rule": "auth.jwt-no-expiry",
-      "title": "Login token never expires",
-      "summary": "The token is signed and no 'exp' claim is set nearby.",
-      "domain": "authentication",
-      "subcategory": "jwt-no-expiry",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: a stolen token works for ever.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-613",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A07:2025"
-      ],
-      "asvs": [
-        "9.2.1",
-        "7.3.2"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "auth.jwt-no-expiry",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 100,
-      "end_line": 100,
-      "symbol": "",
-      "route": "ANY /issue",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "return jwt.encode({\"sub\": session[\"user\"]}, os.environ[\"KEY\"], algorithm=\"HS256\")",
-      "entry_point": "The route ANY /issue.",
-      "prerequisites": "Whatever this check on ANY /issue asks for: a check in the function or its dependencies.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The attacker gets one old token, from a log, a backup or a lost laptop, and it still opens the account.",
-      "impact": "A stolen token works for ever.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "The token is signed and no 'exp' claim is set nearby.",
-      "evidence": [
-        {
-          "id": "SEC-034-E1",
-          "kind": "code",
-          "summary": "api/app.py:100",
-          "sha256": "9a80b1540750a4edd180ce4b2cd37af92415b7f6937866a4865b234ca0a7d8fe",
-          "path": "evidence/SEC-034/code-1.json"
-        }
-      ],
-      "investigate": "Set a short lifetime and a way to revoke.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": [
-          "a check in the function or its dependencies"
-        ]
-      }
-    },
-    {
-      "id": "SEC-035",
-      "fingerprint": "7f9d4b10b392231a10f3422a45b1ee7a",
-      "rule": "auth.weak-random",
-      "title": "Predictable random value used for security",
-      "summary": "random.random() is predictable, and the surrounding names suggest a token, code or key.",
-      "domain": "authentication",
-      "subcategory": "weak-random",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: an attacker can guess the token, code or key.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-330",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A04:2025"
-      ],
-      "asvs": [
-        "11.5.1"
-      ],
-      "sources": [
-        {
-          "engine": "python-patterns",
-          "rule": "py-weak-random",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "api/app.py",
-      "line": 105,
-      "end_line": 105,
-      "symbol": "reset",
-      "route": "ANY /reset",
-      "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e",
-      "code": "reset_token = [secret]",
-      "entry_point": "The route ANY /reset.",
-      "prerequisites": "No login check was seen on ANY /reset, so perhaps only network access.",
-      "trace": [],
-      "missing_control": "The safe option is not used at this call.",
-      "exploitation": "The attacker collects a few values, works out the state of the generator, and predicts the next token or code.",
-      "impact": "An attacker can guess the token, code or key.",
-      "test_method": "Syntax-tree check. The code was read and not run.",
-      "expected": "The security-relevant option is set explicitly to its safe value.",
-      "observed": "random.random() is predictable, and the surrounding names suggest a token, code or key.",
-      "evidence": [
-        {
-          "id": "SEC-035-E1",
-          "kind": "code",
-          "summary": "api/app.py:105",
-          "sha256": "c15f36bc552a6c0a2e5480ebab1d0b701b8bd7ea9bd58526013385c7bfc95e55",
-          "path": "evidence/SEC-035/code-1.json"
-        }
-      ],
-      "investigate": "Use the platform's cryptographic random generator.",
-      "benign": "It may be development-only code, or the value may be harmless in this place.",
-      "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "route_checks": []
-      }
-    },
-    {
-      "id": "SEC-036",
-      "fingerprint": "7f6ef73c237d76097b1ca06503396e7d",
-      "rule": "auth.middleware-only",
-      "title": "Login is checked only in Next.js middleware",
-      "summary": "1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them.",
-      "domain": "authentication",
-      "subcategory": "middleware-only",
-      "severity": "medium",
-      "severity_rationale": "Medium, because: middleware bypasses such as CVE-2025-29927 leave the data open.",
-      "cvss_vector": "",
-      "cvss_score": null,
-      "epss": null,
-      "epss_date": "",
-      "kev": false,
-      "confidence": "medium",
-      "validation": "Potential vulnerability",
-      "cwe": "CWE-863",
-      "cwe_version": "5.1",
-      "owasp": [
-        "A01:2025"
-      ],
-      "asvs": [
-        "8.3.1"
-      ],
-      "sources": [
-        {
-          "engine": "OpenSecurityAudit rules",
-          "rule": "auth.middleware-only",
-          "version": "1.0.0"
-        }
-      ],
-      "file": "middleware.ts",
-      "line": 4,
-      "end_line": 4,
-      "symbol": "",
-      "route": "POST /api/orders",
-      "file_digest": "sha256:2ec3f12e5d6b52bfa030052ad547c1599b087e4b72054078d3ae0ffb26273077",
-      "code": "if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));",
-      "entry_point": "The route POST /api/orders.",
-      "prerequisites": "A network path to the route, and for ownership gaps any ordinary account.",
-      "trace": [],
-      "missing_control": "No login, role or ownership check was found for this operation.",
-      "exploitation": "The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.",
-      "impact": "Middleware bypasses such as CVE-2025-29927 leave the data open.",
-      "test_method": "Route and access-control map from the syntax tree. The code was read and not run.",
-      "expected": "The server checks who is calling, and that this caller may touch this object, on every request.",
-      "observed": "1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them.",
-      "evidence": [
-        {
-          "id": "SEC-036-E1",
-          "kind": "code",
-          "summary": "middleware.ts:4",
-          "sha256": "1b4b05a7f4f7e28d5a62419c04f553c57df163d03df907ebe75b902a3697c9fb",
-          "path": "evidence/SEC-036/code-1.json"
-        }
-      ],
-      "investigate": "Check the session again in each route handler, server action or data function.",
-      "benign": "The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository.",
-      "limitations": "Static analysis can't know the business rule. Runtime proof needs two test identities.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
-      "extra": {
-        "routes": [
-          "POST /api/orders"
-        ]
-      }
-    },
-    {
-      "id": "SEC-037",
       "fingerprint": "56a4fe7be9251d155ad51228da7ce6e1",
       "rule": "file.tar-extract",
       "title": "Archive can write outside its folder",
@@ -2688,7 +2500,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-tar-extract",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -2709,31 +2521,31 @@
       "observed": "tarfile.extractall() has no filter. Python before 3.14 then follows ../ and links inside the archive.",
       "evidence": [
         {
-          "id": "SEC-037-E1",
+          "id": "SEC-034-E1",
           "kind": "code",
           "summary": "api/app.py:123",
-          "sha256": "810946679fc2b3baf73959d1564082c83947288c2837c5bfc090f78101956c18",
-          "path": "evidence/SEC-037/code-1.json"
+          "sha256": "392f5e69e7711e43ca74b3a24fb57c0ec919d0ee9256f1e13265b730fb855cbf",
+          "path": "evidence/SEC-034/code-1.json"
         },
         {
-          "id": "SEC-037-E2",
+          "id": "SEC-034-E2",
           "kind": "scanner",
           "summary": "bandit (B202), python-patterns (py-tar-extract)",
-          "sha256": "6492d018c703fc1cb0e0ad90a4f2c941a13fee0345bd62190c9b454ab73b205e",
-          "path": "evidence/SEC-037/scanner-2.json"
+          "sha256": "360c70a004fcf75c33143180a22483abe2bd05f02df54885ab09d3ee512c39f4",
+          "path": "evidence/SEC-034/scanner-2.json"
         }
       ],
       "investigate": "Pass filter='data'.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-038",
+      "id": "SEC-035",
       "fingerprint": "0535f0a09a904824d63d6641f8515b86",
       "rule": "file.world-writable",
       "title": "File made writable for everyone",
@@ -2761,7 +2573,7 @@
         {
           "engine": "OpenSecurityAudit rules",
           "rule": "file.world-writable",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -2782,24 +2594,24 @@
       "observed": "Everybody may write to this file.",
       "evidence": [
         {
-          "id": "SEC-038-E1",
+          "id": "SEC-035-E1",
           "kind": "code",
           "summary": "api/app.py:124",
-          "sha256": "415a22177816f32957ca2639b69cff2f2f88813ad1238c342e028ef9e5b9554c",
-          "path": "evidence/SEC-038/code-1.json"
+          "sha256": "827e5cad85aa8cff6fd4ed2e48c6aabefe83a2af79f4337b3c2b7440edb9269c",
+          "path": "evidence/SEC-035/code-1.json"
         }
       ],
       "investigate": "Use the narrowest mode that works.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-039",
+      "id": "SEC-036",
       "fingerprint": "0ec8b1f3f67c887cef2eb5baebd759dd",
       "rule": "ci.scanner",
       "title": "Workflow weakness found by zizmor",
@@ -2846,22 +2658,22 @@
       "observed": "credential persistence through GitHub Actions artifacts: does not set persist-credentials: false",
       "evidence": [
         {
-          "id": "SEC-039-E1",
+          "id": "SEC-036-E1",
           "kind": "code",
           "summary": ".github/workflows/review.yml:8",
-          "sha256": "1f1a8a27e93cd9aae8dce3b0c53cb0bd08b42d2d9ba2589eb9bb13615e365753",
-          "path": "evidence/SEC-039/code-1.json"
+          "sha256": "283511f1d4552404b0657d6b2e898fc0be8776e16e55fb95bbb20c527b9063e0",
+          "path": "evidence/SEC-036/code-1.json"
         }
       ],
       "investigate": "Check who can trigger this workflow and which secrets and permissions it holds.",
       "benign": "Repository or organisation settings may restrict who can trigger it.",
       "limitations": "Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {}
     },
     {
-      "id": "SEC-040",
+      "id": "SEC-037",
       "fingerprint": "1334ef2ba055651bf94ed7ad1a054819",
       "rule": "log.secret",
       "title": "Password or token is written to the log",
@@ -2889,7 +2701,7 @@
         {
           "engine": "OpenSecurityAudit rules",
           "rule": "log.secret",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -2910,24 +2722,24 @@
       "observed": "A value named like a credential is written to the log.",
       "evidence": [
         {
-          "id": "SEC-040-E1",
+          "id": "SEC-037-E1",
           "kind": "code",
           "summary": "api/app.py:114",
-          "sha256": "8b4a0671b574a5ed0869e848bd7972b077120ce15b6feaa1f756125fc90e9d83",
-          "path": "evidence/SEC-040/code-1.json"
+          "sha256": "dd5bb32574a55b40391dd4c4898e8b566f71ddde391df9387798fbd11280a1ba",
+          "path": "evidence/SEC-037/code-1.json"
         }
       ],
       "investigate": "Log an id instead.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-041",
+      "id": "SEC-038",
       "fingerprint": "f3ac03546ea7046692a403ed9f1ea4e7",
       "rule": "api.error-detail",
       "title": "Internal error text is sent to the caller",
@@ -2955,7 +2767,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-error-detail",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -2976,24 +2788,24 @@
       "observed": "The view returns the exception text.",
       "evidence": [
         {
-          "id": "SEC-041-E1",
+          "id": "SEC-038-E1",
           "kind": "code",
           "summary": "api/app.py:152",
-          "sha256": "ef6b7ebf2c7b50cec602c04b72092e7b5f8e18e4eaa480ce8b96a092d0e1ff18",
-          "path": "evidence/SEC-041/code-1.json"
+          "sha256": "fa71cb643a009bdd316880c0c44810c3de9915095a57bd886fcac61074a7f0c2",
+          "path": "evidence/SEC-038/code-1.json"
         }
       ],
       "investigate": "Log the detail and return a general message.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-042",
+      "id": "SEC-039",
       "fingerprint": "24f017f173b56699e787447f3660e279",
       "rule": "auth.cookie-httponly",
       "title": "Login cookie readable by page scripts",
@@ -3021,7 +2833,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-cookie-httponly",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -3042,24 +2854,24 @@
       "observed": "Cookie 'session_token' looks like a login cookie and httponly is not set.",
       "evidence": [
         {
-          "id": "SEC-042-E1",
+          "id": "SEC-039-E1",
           "kind": "code",
           "summary": "api/app.py:116",
-          "sha256": "115473c7cf1fe0c8a3fdfb8042d9ddbfcdf0453900f244fafeafdfde5f4c6308",
-          "path": "evidence/SEC-042/code-1.json"
+          "sha256": "bcc69e0cc3a0a9962fc3b2a30c1697383794c76005bf7d62f227306235000bfb",
+          "path": "evidence/SEC-039/code-1.json"
         }
       ],
       "investigate": "Set HttpOnly.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-043",
+      "id": "SEC-040",
       "fingerprint": "3d06f1d01e9da5e3fd539ec233c93964",
       "rule": "auth.cookie-secure",
       "title": "Login cookie also sent over plain HTTP",
@@ -3087,7 +2899,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-cookie-secure",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -3108,24 +2920,24 @@
       "observed": "Cookie 'session_token' looks like a login cookie and secure is not set.",
       "evidence": [
         {
-          "id": "SEC-043-E1",
+          "id": "SEC-040-E1",
           "kind": "code",
           "summary": "api/app.py:116",
-          "sha256": "b56bc33b2ab33f95ea5814fa849f9a12344ee900e1d74e2b8cec1b242eb010b1",
-          "path": "evidence/SEC-043/code-1.json"
+          "sha256": "8731e4679fd2b04acf16c8a7f8905f12b4c60663970ba916fc2da9a9de44ba20",
+          "path": "evidence/SEC-040/code-1.json"
         }
       ],
       "investigate": "Set Secure.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-044",
+      "id": "SEC-041",
       "fingerprint": "bb709039b12e134ec3e4b916fd069c1a",
       "rule": "file.temp-race",
       "title": "Race on a temporary file",
@@ -3158,7 +2970,7 @@
         {
           "engine": "python-patterns",
           "rule": "py-mktemp",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -3179,31 +2991,31 @@
       "observed": "mktemp() returns a name without creating the file.",
       "evidence": [
         {
-          "id": "SEC-044-E1",
+          "id": "SEC-041-E1",
           "kind": "code",
           "summary": "api/app.py:122",
-          "sha256": "3756666a1a19966c4f773f8aa0423f0ed952e33dde9523e92b03aed4c3916522",
-          "path": "evidence/SEC-044/code-1.json"
+          "sha256": "acac885d9ae18974031ce30dbd7da953b08774992745e9f0945aba7a717ee577",
+          "path": "evidence/SEC-041/code-1.json"
         },
         {
-          "id": "SEC-044-E2",
+          "id": "SEC-041-E2",
           "kind": "scanner",
           "summary": "bandit (B306), python-patterns (py-mktemp)",
-          "sha256": "1117bbd2ab450de5e71fe3b51fa0d5f27b676656824369511c4e4417d543a3a3",
-          "path": "evidence/SEC-044/scanner-2.json"
+          "sha256": "7da5618c40c84650c1a6d66db7fbeb79123349ba3731d9fdbd9178c68c67bc4d",
+          "path": "evidence/SEC-041/scanner-2.json"
         }
       ],
       "investigate": "Use a function that creates and opens the file in one step.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-045",
+      "id": "SEC-042",
       "fingerprint": "93d48477191605e04fad4a14288fed6e",
       "rule": "auth.no-login-limit",
       "title": "Login route without a visible attempt limit",
@@ -3232,7 +3044,7 @@
         {
           "engine": "OpenSecurityAudit rules",
           "rule": "auth.no-login-limit",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -3253,24 +3065,24 @@
       "observed": "ANY /token checks a login, and nothing in the repository limits attempts.",
       "evidence": [
         {
-          "id": "SEC-045-E1",
+          "id": "SEC-042-E1",
           "kind": "code",
           "summary": "api/app.py:94",
-          "sha256": "bffb5d8b71dcddba3abc109d2fd49f516dc1c066c86dec81b725fc6a89108b64",
-          "path": "evidence/SEC-045/code-1.json"
+          "sha256": "279c2e24151f073329065a8cca43b5a8e6472b261792149a34baf0eeb9a4c1ad",
+          "path": "evidence/SEC-042/code-1.json"
         }
       ],
       "investigate": "Look for a limit in the gateway. If there is none, add one per account and per address.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {
         "route_checks": []
       }
     },
     {
-      "id": "SEC-046",
+      "id": "SEC-043",
       "fingerprint": "e41d6fcaf9f103080eef4fee5603ea0b",
       "rule": "fail.swallowed",
       "title": "Error in a security function is ignored",
@@ -3299,7 +3111,7 @@
         {
           "engine": "OpenSecurityAudit rules",
           "rule": "fail.swallowed",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ],
       "file": "api/app.py",
@@ -3320,18 +3132,18 @@
       "observed": "verify_signature() ignores its errors.",
       "evidence": [
         {
-          "id": "SEC-046-E1",
+          "id": "SEC-043-E1",
           "kind": "code",
           "summary": "api/app.py:138",
-          "sha256": "679a3ac92dcce20886bf9c21741ed350d89ac18d2714a72185920e80bdcefaa7",
-          "path": "evidence/SEC-046/code-1.json"
+          "sha256": "1be21088c29330400b4805f7b3d08bcdee0191b3a9fb4092f14ca910f6640682",
+          "path": "evidence/SEC-043/code-1.json"
         }
       ],
       "investigate": "Handle or log the error, and deny.",
       "benign": "It may be development-only code, or the value may be harmless in this place.",
       "limitations": "Judged from this call and the code around it.",
-      "first_seen": "2026-12-22T13:14:48+00:00",
-      "last_seen": "2026-12-22T13:16:27+00:00",
+      "first_seen": "2026-12-23T02:52:26+00:00",
+      "last_seen": "2026-12-23T02:52:26+00:00",
       "extra": {}
     }
   ],

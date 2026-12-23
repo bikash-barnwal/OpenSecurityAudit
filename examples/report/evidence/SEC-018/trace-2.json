@@ -1,13 +1,13 @@
 {
   "finding": "SEC-018",
-  "rule": "inj.ldap",
+  "rule": "inj.xpath",
   "kind": "trace",
   "steps": [
     {
       "file": "api/app.py",
-      "line": 59,
+      "line": 65,
       "note": "web request (request.args)",
-      "code": "return str(conn.search_s(\"ou=people\", 2, \"(uid=\" + request.args[\"name\"] + \")\"))"
+      "code": "return str(tree.xpath(\"//person[@name='\" + request.args[\"name\"] + \"']\"))"
     }
   ]
 }

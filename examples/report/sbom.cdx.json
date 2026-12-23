@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:da5688c3-412e-5661-b7e9-4250d8a98a5d",
+  "serialNumber": "urn:uuid:c166967a-447a-5e3d-ac7f-a02689696b14",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-22T13:16:27+00:00",
+    "timestamp": "2026-12-23T02:52:26+00:00",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "OpenSecurityAudit",
-          "version": "1.0.0"
+          "version": "1.2.0"
         }
       ]
     },

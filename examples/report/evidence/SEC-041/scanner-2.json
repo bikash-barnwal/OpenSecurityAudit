@@ -1,5 +1,5 @@
 {
-  "finding": "SEC-044",
+  "finding": "SEC-041",
   "rule": "file.temp-race",
   "kind": "scanner",
   "sources": [
@@ -11,7 +11,7 @@
     {
       "engine": "python-patterns",
       "rule": "py-mktemp",
-      "version": "1.0.0"
+      "version": "1.2.0"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "finding": "SEC-030",
-  "rule": "inj.xss",
+  "rule": "dep.no-lockfile",
   "kind": "code",
-  "file": "api/app.py",
-  "line": 85,
-  "code": "return \"<p>\" + request.args[\"name\"] + \"</p>\"",
-  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+  "file": "package.json",
+  "line": 1,
+  "code": "{",
+  "file_digest": "sha256:387404352503739b669b9e1247c4cafb453db4e4539cb74f5ba0031ce676cd0a"
 }

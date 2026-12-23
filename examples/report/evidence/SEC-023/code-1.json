@@ -1,9 +1,9 @@
 {
   "finding": "SEC-023",
-  "rule": "auth.server-action",
+  "rule": "auth.missing",
   "kind": "code",
-  "file": "app/actions.ts",
-  "line": 15,
-  "code": "export async function removeTeam(id: string) {",
-  "file_digest": "sha256:82ef214f99442301d2ab55d2543281c9add9d67c72b52bee3d982b3ab345fc71"
+  "file": "api/app.py",
+  "line": 46,
+  "code": "def load():",
+  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
 }

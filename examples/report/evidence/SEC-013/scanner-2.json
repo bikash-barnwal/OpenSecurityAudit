@@ -1,17 +1,17 @@
 {
   "finding": "SEC-013",
-  "rule": "ci.secret-dump",
+  "rule": "crypto.tls-off",
   "kind": "scanner",
   "sources": [
     {
-      "engine": "OpenSecurityAudit rules",
-      "rule": "ci.secret-dump",
-      "version": "1.0.0"
+      "engine": "bandit",
+      "rule": "B501",
+      "version": "1.9.4"
     },
     {
-      "engine": "zizmor",
-      "rule": "overprovisioned-secrets",
-      "version": "1.33.1"
+      "engine": "python-patterns",
+      "rule": "py-tls-off",
+      "version": "1.2.0"
     }
   ]
 }

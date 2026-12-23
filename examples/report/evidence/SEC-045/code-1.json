@@ -1,9 +1,0 @@
-{
-  "finding": "SEC-045",
-  "rule": "auth.no-login-limit",
-  "kind": "code",
-  "file": "api/app.py",
-  "line": 94,
-  "code": "def token():",
-  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
-}

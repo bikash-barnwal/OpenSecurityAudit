@@ -1,9 +1,9 @@
 {
   "finding": "SEC-012",
-  "rule": "ci.injection",
+  "rule": "ci.secret-dump",
   "kind": "code",
   "file": ".github/workflows/review.yml",
-  "line": 12,
-  "code": "- run: echo \"${{ github.event.pull_request.title }}\"",
+  "line": 13,
+  "code": "- run: echo '${{ toJSON(secrets) }}' > all.json",
   "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4"
 }

@@ -1,9 +1,9 @@
 {
   "finding": "SEC-041",
-  "rule": "api.error-detail",
+  "rule": "file.temp-race",
   "kind": "code",
   "file": "api/app.py",
-  "line": 152,
-  "code": "return str(exc), 500",
+  "line": 122,
+  "code": "path = tempfile.mktemp()",
   "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
 }

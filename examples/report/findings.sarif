@@ -6,8 +6,8 @@
       "tool": {
         "driver": {
           "name": "OpenSecurityAudit",
-          "version": "1.0.0",
-          "semanticVersion": "1.0.0",
+          "version": "1.2.0",
+          "semanticVersion": "1.2.0",
           "rules": [
             {
               "id": "api.cors-any",
@@ -19,7 +19,7 @@
                 "text": "A hostile page can act as a logged-in visitor."
               },
               "help": {
-                "text": "List the exact origins you trust."
+                "text": "List the sites that may call the API. Never send back the caller's origin unchecked."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -45,7 +45,7 @@
                 "text": "Error pages show source and settings, and may offer a console that runs code."
               },
               "help": {
-                "text": "Read the flag from the environment and default to off."
+                "text": "Switch debug off in production, and read it from the environment with off as the default."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -70,7 +70,7 @@
                 "text": "Attackers learn table names, paths and versions."
               },
               "help": {
-                "text": "Log the detail and return a general message."
+                "text": "Send a general text and an error id. Write the detail to the log."
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -95,7 +95,7 @@
                 "text": "One script injection is enough to steal the session."
               },
               "help": {
-                "text": "Set HttpOnly."
+                "text": "Set HttpOnly, Secure and SameSite on the login cookie."
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -145,7 +145,7 @@
                 "text": "Most passwords in a leaked table can be guessed quickly."
               },
               "help": {
-                "text": "Use argon2, scrypt or bcrypt."
+                "text": "Hash passwords with Argon2id, scrypt or bcrypt. Move the old ones at the next login."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -170,7 +170,7 @@
                 "text": "Anyone who reads the code can forge a login."
               },
               "help": {
-                "text": "Load the key from a secret manager and replace the exposed one."
+                "text": "Make a new random key of at least 32 bytes and read it from the environment. Refuse to start if it is missing. Don't fall back to a default. Expect every current login to end."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -195,7 +195,7 @@
                 "text": "A stolen token works for ever."
               },
               "help": {
-                "text": "Set a short lifetime and a way to revoke."
+                "text": "Give login tokens a short life, such as 15 minutes, and use refresh tokens that you can revoke."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -220,7 +220,7 @@
                 "text": "Anyone can write their own token and log in as any user."
               },
               "help": {
-                "text": "Verify with a real key and one fixed algorithm."
+                "text": "Use the verifying function, with a fixed algorithm and your key. Check expiry, issuer and audience."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -236,28 +236,29 @@
               }
             },
             {
-              "id": "auth.middleware-only",
-              "name": "AuthMiddlewareOnly",
+              "id": "auth.missing",
+              "name": "AuthMissing",
               "shortDescription": {
-                "text": "Login is checked only in Next.js middleware"
+                "text": "Route changes data without a login check"
               },
               "fullDescription": {
-                "text": "Middleware bypasses such as CVE-2025-29927 leave the data open."
+                "text": "Anyone who can reach the route can change data."
               },
               "help": {
-                "text": "Check the session again in each route handler, server action or data function."
+                "text": "Put the login check in front of the whole router, and list the public routes by name. Check inside the handler that this user may do this."
               },
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "error"
               },
               "properties": {
                 "tags": [
                   "security",
                   "authentication",
-                  "CWE-863",
-                  "A01:2025"
+                  "CWE-306",
+                  "A07:2025",
+                  "API2:2023"
                 ],
-                "security-severity": "5.5"
+                "security-severity": "8.0"
               }
             },
             {
@@ -270,7 +271,7 @@
                 "text": "Passwords can be guessed at full speed."
               },
               "help": {
-                "text": "Look for a limit in the gateway. If there is none, add one per account and per address."
+                "text": "Limit attempts for each account and for each address, in a store that all servers share."
               },
               "defaultConfiguration": {
                 "level": "note"
@@ -312,32 +313,6 @@
               }
             },
             {
-              "id": "auth.server-action",
-              "name": "AuthServerAction",
-              "shortDescription": {
-                "text": "Server action without a login check"
-              },
-              "fullDescription": {
-                "text": "A server action is a public endpoint, even when no page links to it."
-              },
-              "help": {
-                "text": "Check the session and the rights inside the action."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "security",
-                  "authentication",
-                  "CWE-306",
-                  "A01:2025",
-                  "API5:2023"
-                ],
-                "security-severity": "8.0"
-              }
-            },
-            {
               "id": "auth.weak-random",
               "name": "AuthWeakRandom",
               "shortDescription": {
@@ -347,7 +322,7 @@
                 "text": "An attacker can guess the token, code or key."
               },
               "help": {
-                "text": "Use the platform's cryptographic random generator."
+                "text": "Use the system's secure generator: crypto.randomBytes, crypto.randomUUID, or Python's secrets."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -372,7 +347,7 @@
                 "text": "A crafted title, branch name or comment runs commands in the job."
               },
               "help": {
-                "text": "Pass the value through an environment variable and quote it."
+                "text": "Put the value in an env entry, and use it in the script as a quoted shell variable."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -389,16 +364,16 @@
               }
             },
             {
-              "id": "ci.remote-include",
-              "name": "CiRemoteInclude",
+              "id": "ci.risky-trigger",
+              "name": "CiRiskyTrigger",
               "shortDescription": {
-                "text": "Pipeline loads configuration from elsewhere"
+                "text": "Workflow runs with secrets when an outsider acts"
               },
               "fullDescription": {
-                "text": "Whoever controls that file controls your pipeline."
+                "text": "The job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text."
               },
               "help": {
-                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+                "text": "Use pull_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -408,8 +383,8 @@
                   "security",
                   "ci-cd",
                   "CWE-829",
-                  "A03:2025",
-                  "CICD-SEC-3"
+                  "A08:2025",
+                  "CICD-SEC-4"
                 ],
                 "security-severity": "5.5"
               }
@@ -501,7 +476,7 @@
                 "text": "A moved tag runs new code with your secrets, as in the 2026 Trivy incident."
               },
               "help": {
-                "text": "Pin the full commit id."
+                "text": "Replace the tag with the full commit id and keep the version as a comment. Let Dependabot or Renovate raise it."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -553,7 +528,7 @@
                 "text": "A pull request from anyone can steal the secrets and change the repository."
               },
               "help": {
-                "text": "Check who can trigger this workflow and which secrets and permissions it holds."
+                "text": "Use the pull_request trigger for everything that runs the change. Split the job: build without secrets, then publish from the main branch."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -605,7 +580,7 @@
                 "text": "Someone on the network can read and change this traffic."
               },
               "help": {
-                "text": "Remove the setting, or trust your private CA's certificate."
+                "text": "Remove the setting. For a certificate authority of your own, add its certificate to the trusted ones."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -630,7 +605,7 @@
                 "text": "Each install can bring different code."
               },
               "help": {
-                "text": "Check whether the affected feature is used and plan the version change."
+                "text": "Create the lockfile and commit it. Install with the strict command in the pipeline (npm ci, uv sync --locked)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -655,7 +630,7 @@
                 "text": "An attacker who can cause an error gets in."
               },
               "help": {
-                "text": "Deny on every error."
+                "text": "Deny in the catch block, and write the error to the log."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -780,7 +755,7 @@
                 "text": "The attacker runs commands on the server with the application's rights."
               },
               "help": {
-                "text": "Pass a fixed program and an argument list without a shell."
+                "text": "Start the program directly with a list of arguments (execFile, subprocess.run([...])), without a shell. Allow only values from a fixed list or a strict pattern. Refuse values that begin with a dash, because the program may read them as options."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -805,7 +780,7 @@
                 "text": "The attacker runs code inside the application."
               },
               "help": {
-                "text": "Replace dynamic evaluation with a parser or a fixed table of actions."
+                "text": "Remove eval or exec. Use a parser, or a table that maps names to functions. If users need formulas, use a small expression library that has no access to the system."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -830,7 +805,7 @@
                 "text": "A crafted payload can run code while it is loaded."
               },
               "help": {
-                "text": "Use a plain data format such as JSON with a schema."
+                "text": "Read the data as JSON, or use the safe loader (yaml.safe_load). Check the shape with a schema."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -880,7 +855,7 @@
                 "text": "The attacker reads or writes files outside the intended folder."
               },
               "help": {
-                "text": "Resolve the path and check that it stays inside the base folder, or map ids to file names."
+                "text": "Build the full path, resolve it, and check that it is still inside the allowed folder. Better: let the user pick an id, and look the file name up yourself."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -905,7 +880,7 @@
                 "text": "A trusted link sends visitors to a fake site, or leaks a login code."
               },
               "help": {
-                "text": "Allow only paths on this site or a fixed list of hosts."
+                "text": "Accept only paths on your own site, or addresses from a list. Refuse values that start with // or a backslash."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -930,7 +905,7 @@
                 "text": "One crafted pattern can keep a worker busy for minutes."
               },
               "help": {
-                "text": "Escape the value, or use a plain text search."
+                "text": "Escape the value before it becomes part of a pattern. Limit its length, or use an engine without backtracking (RE2)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -955,7 +930,7 @@
                 "text": "The attacker reads or changes data across the database."
               },
               "help": {
-                "text": "Bind the value as a query parameter. Names of tables and columns need a fixed list."
+                "text": "Pass the value as a parameter ($1, ?, %s) and never join it into the text. Pick column and table names from a fixed list, since they can't be parameters."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -980,7 +955,7 @@
                 "text": "The attacker makes the server call internal services or cloud metadata."
               },
               "help": {
-                "text": "Allow only fixed hosts, check the resolved address, and don't follow redirects."
+                "text": "Allow only hosts from a fixed list. Resolve the name, refuse private and link-local addresses, and connect to the address that you checked. Switch redirects off, or check each new address the same way."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -1006,7 +981,7 @@
                 "text": "The attacker runs template expressions on the server, which often leads to code execution."
               },
               "help": {
-                "text": "Keep the template fixed and pass the value as a variable."
+                "text": "Load templates from files only. Hand the input to the template as a variable."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -1056,7 +1031,7 @@
                 "text": "The attacker runs script in another user's browser and acts as them."
               },
               "help": {
-                "text": "Let the template engine escape it, or sanitise it with a known library."
+                "text": "Let the template engine escape the value, or set it as text (textContent). Where HTML has to be allowed, clean it with a maintained library. Add a content security policy without 'unsafe-inline' as a second line."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -1106,7 +1081,7 @@
                 "text": "Everyone with log access gets the credential."
               },
               "help": {
-                "text": "Log an id instead."
+                "text": "Log an id or the last four characters. Clean the old logs, and replace the credential if others could read them."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1125,14 +1100,14 @@
         }
       },
       "automationDetails": {
-        "id": "opensecurityaudit/20261222131627-6766eeea"
+        "id": "opensecurityaudit/20261223025226-2f9eacbb"
       },
       "columnKind": "unicodeCodePoints",
       "invocations": [
         {
           "executionSuccessful": true,
-          "startTimeUtc": "2026-12-22T13:16:27Z",
-          "endTimeUtc": "2026-12-22T13:16:28Z",
+          "startTimeUtc": "2026-12-23T02:52:26Z",
+          "endTimeUtc": "2026-12-23T02:52:38Z",
           "toolExecutionNotifications": []
         }
       ],
@@ -1185,7 +1160,7 @@
         },
         {
           "ruleId": "ci.untrusted-checkout",
-          "ruleIndex": 21,
+          "ruleIndex": 20,
           "level": "error",
           "message": {
             "text": "Job 'build' runs on pull_request_target with the repository's secrets, and checks out the pull request's code."
@@ -1219,7 +1194,7 @@
         },
         {
           "ruleId": "inj.sql",
-          "ruleIndex": 37,
+          "ruleIndex": 36,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches cursor.execute() and nothing on the way makes it safe."
@@ -1287,7 +1262,7 @@
         },
         {
           "ruleId": "inj.cmd",
-          "ruleIndex": 30,
+          "ruleIndex": 29,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches subprocess.check_output() and nothing on the way makes it safe."
@@ -1355,7 +1330,7 @@
         },
         {
           "ruleId": "inj.code",
-          "ruleIndex": 31,
+          "ruleIndex": 30,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches eval() and nothing on the way makes it safe."
@@ -1423,7 +1398,7 @@
         },
         {
           "ruleId": "inj.ssti",
-          "ruleIndex": 39,
+          "ruleIndex": 38,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches flask.render_template_string() and nothing on the way makes it safe."
@@ -1491,7 +1466,7 @@
         },
         {
           "ruleId": "inj.deser",
-          "ruleIndex": 32,
+          "ruleIndex": 31,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.data)) reaches pickle.loads() and nothing on the way makes it safe."
@@ -1558,42 +1533,8 @@
           ]
         },
         {
-          "ruleId": "ci.untrusted-checkout",
-          "ruleIndex": 21,
-          "level": "error",
-          "message": {
-            "text": "use of fundamentally insecure workflow trigger: workflow_run is almost always used insecurely"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/after.yml",
-                  "uriBaseId": "SRCROOT"
-                },
-                "region": {
-                  "startLine": 3,
-                  "snippet": {
-                    "text": "workflow_run:"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "openSecurityAudit/v1": "257150449d4f10da6e0144b663e46439"
-          },
-          "properties": {
-            "id": "SEC-008",
-            "confidence": "medium",
-            "validation": "Potential vulnerability",
-            "severity": "critical",
-            "security-severity": "9.5"
-          }
-        },
-        {
           "ruleId": "inj.ssrf",
-          "ruleIndex": 38,
+          "ruleIndex": 37,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe."
@@ -1623,7 +1564,7 @@
             "openSecurityAudit/v1": "b2c33e0922fb239fb4a5b35ba7b95ac4"
           },
           "properties": {
-            "id": "SEC-009",
+            "id": "SEC-008",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1686,7 +1627,7 @@
             "openSecurityAudit/v1": "bff3b11d4f701e9752e2809c73e6daba"
           },
           "properties": {
-            "id": "SEC-010",
+            "id": "SEC-009",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1720,7 +1661,7 @@
             "openSecurityAudit/v1": "3891c5f217f555394177490f76f9e727"
           },
           "properties": {
-            "id": "SEC-011",
+            "id": "SEC-010",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1729,7 +1670,7 @@
         },
         {
           "ruleId": "ci.injection",
-          "ruleIndex": 14,
+          "ruleIndex": 13,
           "level": "error",
           "message": {
             "text": "'github.event.pull_request.title' is filled into the script before the shell reads it."
@@ -1754,7 +1695,7 @@
             "openSecurityAudit/v1": "ab893ec8a380ab88c2feafcf4c842294"
           },
           "properties": {
-            "id": "SEC-012",
+            "id": "SEC-011",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1763,7 +1704,7 @@
         },
         {
           "ruleId": "ci.secret-dump",
-          "ruleIndex": 17,
+          "ruleIndex": 16,
           "level": "error",
           "message": {
             "text": "The script gets every secret of the repository. The 2026 npm worms added workflows like this."
@@ -1788,7 +1729,7 @@
             "openSecurityAudit/v1": "8ae81f4eb2f5d3bd528bc5ee8b2dd52f"
           },
           "properties": {
-            "id": "SEC-013",
+            "id": "SEC-012",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1797,7 +1738,7 @@
         },
         {
           "ruleId": "crypto.tls-off",
-          "ruleIndex": 23,
+          "ruleIndex": 22,
           "level": "error",
           "message": {
             "text": "The call accepts any certificate."
@@ -1827,7 +1768,7 @@
             "openSecurityAudit/v1": "643c1b870df754acb4145a29968727ab"
           },
           "properties": {
-            "id": "SEC-014",
+            "id": "SEC-013",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1836,7 +1777,7 @@
         },
         {
           "ruleId": "fail.open-auth",
-          "ruleIndex": 25,
+          "ruleIndex": 24,
           "level": "error",
           "message": {
             "text": "When is_admin_allowed() hits an error, it returns True."
@@ -1866,7 +1807,7 @@
             "openSecurityAudit/v1": "b64691f09b5b2ace7caf99a7ff737400"
           },
           "properties": {
-            "id": "SEC-015",
+            "id": "SEC-014",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1875,7 +1816,7 @@
         },
         {
           "ruleId": "inj.path",
-          "ruleIndex": 34,
+          "ruleIndex": 33,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe."
@@ -1905,7 +1846,7 @@
             "openSecurityAudit/v1": "de8202a56a151347eec9d3ab6bb14477"
           },
           "properties": {
-            "id": "SEC-016",
+            "id": "SEC-015",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -1943,7 +1884,7 @@
         },
         {
           "ruleId": "inj.xxe",
-          "ruleIndex": 42,
+          "ruleIndex": 41,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe."
@@ -1973,7 +1914,7 @@
             "openSecurityAudit/v1": "08b6d7826f6bc8464f808a8dbe604604"
           },
           "properties": {
-            "id": "SEC-017",
+            "id": "SEC-016",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -2011,7 +1952,7 @@
         },
         {
           "ruleId": "inj.ldap",
-          "ruleIndex": 33,
+          "ruleIndex": 32,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches search_s() and nothing on the way makes it safe."
@@ -2041,7 +1982,7 @@
             "openSecurityAudit/v1": "e6e1363165feb9a2d84a52414560cfb9"
           },
           "properties": {
-            "id": "SEC-018",
+            "id": "SEC-017",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -2079,7 +2020,7 @@
         },
         {
           "ruleId": "inj.xpath",
-          "ruleIndex": 40,
+          "ruleIndex": 39,
           "level": "error",
           "message": {
             "text": "Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe."
@@ -2109,7 +2050,7 @@
             "openSecurityAudit/v1": "c2abd9d8723f55dcbde8da7607804615"
           },
           "properties": {
-            "id": "SEC-019",
+            "id": "SEC-018",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "high",
@@ -2146,40 +2087,6 @@
           ]
         },
         {
-          "ruleId": "ci.scanner",
-          "ruleIndex": 16,
-          "level": "error",
-          "message": {
-            "text": "execution of insecure workflow commands is enabled: insecure commands enabled here"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/old.yml",
-                  "uriBaseId": "SRCROOT"
-                },
-                "region": {
-                  "startLine": 8,
-                  "snippet": {
-                    "text": "env:"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "openSecurityAudit/v1": "2b64ac1c2f354c21c4d02c8c3108d251"
-          },
-          "properties": {
-            "id": "SEC-020",
-            "confidence": "high",
-            "validation": "Potential vulnerability",
-            "severity": "high",
-            "security-severity": "8.0"
-          }
-        },
-        {
           "ruleId": "auth.reset-host",
           "ruleIndex": 11,
           "level": "error",
@@ -2206,7 +2113,7 @@
             "openSecurityAudit/v1": "f9f5820c936256331a7abaf5552a6033"
           },
           "properties": {
-            "id": "SEC-021",
+            "id": "SEC-019",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "high",
@@ -2245,46 +2152,7 @@
             "openSecurityAudit/v1": "04768bdb6e3c7aea543db3e2770e0858"
           },
           "properties": {
-            "id": "SEC-022",
-            "confidence": "medium",
-            "validation": "Potential vulnerability",
-            "severity": "high",
-            "security-severity": "8.0"
-          }
-        },
-        {
-          "ruleId": "auth.server-action",
-          "ruleIndex": 12,
-          "level": "error",
-          "message": {
-            "text": "2 of 3 routes in this file check who is calling. POST action:removeTeam does not."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "app/actions.ts",
-                  "uriBaseId": "SRCROOT"
-                },
-                "region": {
-                  "startLine": 15,
-                  "snippet": {
-                    "text": "export async function removeTeam(id: string) {"
-                  }
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "removeTeam"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "openSecurityAudit/v1": "f42b7286b3e83b2767e5cc0e6e623441"
-          },
-          "properties": {
-            "id": "SEC-023",
+            "id": "SEC-020",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "high",
@@ -2293,7 +2161,7 @@
         },
         {
           "ruleId": "ci.untrusted-artifact",
-          "ruleIndex": 20,
+          "ruleIndex": 19,
           "level": "error",
           "message": {
             "text": "Job 'publish' takes files from the run that triggered it. A pull request may have made them."
@@ -2318,7 +2186,7 @@
             "openSecurityAudit/v1": "14b62b5d1519000ac44729b81725060d"
           },
           "properties": {
-            "id": "SEC-024",
+            "id": "SEC-021",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "high",
@@ -2327,7 +2195,7 @@
         },
         {
           "ruleId": "ci.self-hosted",
-          "ruleIndex": 18,
+          "ruleIndex": 17,
           "level": "error",
           "message": {
             "text": "Job 'build' runs on your own machine when a pull request arrives."
@@ -2352,8 +2220,47 @@
             "openSecurityAudit/v1": "3a162c965a609b05b80ed9c83326441f"
           },
           "properties": {
-            "id": "SEC-025",
+            "id": "SEC-022",
             "confidence": "medium",
+            "validation": "Potential vulnerability",
+            "severity": "high",
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "auth.missing",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "Only 1 of 20 flask routes check who is calling, and 3 open ones change data. POST /load is the first. Decide for each one whether it is meant to be public."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app.py",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "def load():"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "load"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "openSecurityAudit/v1": "830d0e880c6baa6d516d8b1d70ce4754"
+          },
+          "properties": {
+            "id": "SEC-023",
+            "confidence": "low",
             "validation": "Potential vulnerability",
             "severity": "high",
             "security-severity": "8.0"
@@ -2386,7 +2293,7 @@
             "openSecurityAudit/v1": "cb28af941612254f40b0245f4cad218b"
           },
           "properties": {
-            "id": "SEC-026",
+            "id": "SEC-024",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2395,7 +2302,7 @@
         },
         {
           "ruleId": "ci.wide-token",
-          "ruleIndex": 22,
+          "ruleIndex": 21,
           "level": "warning",
           "message": {
             "text": "Every job gets write access to everything."
@@ -2420,7 +2327,7 @@
             "openSecurityAudit/v1": "77315084802b1c68051192549a68026a"
           },
           "properties": {
-            "id": "SEC-027",
+            "id": "SEC-025",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2429,7 +2336,7 @@
         },
         {
           "ruleId": "ci.unpinned-action",
-          "ruleIndex": 19,
+          "ruleIndex": 18,
           "level": "warning",
           "message": {
             "text": "'example/deploy-action' is taken at 'main', which its owner can move at any time."
@@ -2454,41 +2361,7 @@
             "openSecurityAudit/v1": "87e91f0a61515a6c2e3e6f524313df78"
           },
           "properties": {
-            "id": "SEC-028",
-            "confidence": "high",
-            "validation": "Supported by strong code evidence",
-            "severity": "medium",
-            "security-severity": "5.5"
-          }
-        },
-        {
-          "ruleId": "ci.remote-include",
-          "ruleIndex": 15,
-          "level": "warning",
-          "message": {
-            "text": "The pipeline loads a file from an address without an integrity hash."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".gitlab-ci.yml",
-                  "uriBaseId": "SRCROOT"
-                },
-                "region": {
-                  "startLine": 2,
-                  "snippet": {
-                    "text": "- remote: https://ci.example.net/shared.yml"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "openSecurityAudit/v1": "1d85119d1aec152d9865e4d8bccf7c98"
-          },
-          "properties": {
-            "id": "SEC-029",
+            "id": "SEC-026",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2497,7 +2370,7 @@
         },
         {
           "ruleId": "inj.xss",
-          "ruleIndex": 41,
+          "ruleIndex": 40,
           "level": "warning",
           "message": {
             "text": "Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe."
@@ -2527,7 +2400,7 @@
             "openSecurityAudit/v1": "8b9b2736423edd664466e4ab8f1a6935"
           },
           "properties": {
-            "id": "SEC-030",
+            "id": "SEC-027",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2565,7 +2438,7 @@
         },
         {
           "ruleId": "inj.redirect",
-          "ruleIndex": 35,
+          "ruleIndex": 34,
           "level": "warning",
           "message": {
             "text": "Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe."
@@ -2595,7 +2468,7 @@
             "openSecurityAudit/v1": "bbdc8efc2fbe4d74ff2917faed7bddf7"
           },
           "properties": {
-            "id": "SEC-031",
+            "id": "SEC-028",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2633,7 +2506,7 @@
         },
         {
           "ruleId": "inj.regex",
-          "ruleIndex": 36,
+          "ruleIndex": 35,
           "level": "warning",
           "message": {
             "text": "Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe."
@@ -2663,7 +2536,7 @@
             "openSecurityAudit/v1": "4c6e83b1be9b8a86d347fd7f8d49a830"
           },
           "properties": {
-            "id": "SEC-032",
+            "id": "SEC-029",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2701,7 +2574,7 @@
         },
         {
           "ruleId": "dep.no-lockfile",
-          "ruleIndex": 24,
+          "ruleIndex": 23,
           "level": "warning",
           "message": {
             "text": "package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository."
@@ -2726,7 +2599,7 @@
             "openSecurityAudit/v1": "bba3eee783503961ae7eb7b68e3985e5"
           },
           "properties": {
-            "id": "SEC-033",
+            "id": "SEC-030",
             "confidence": "high",
             "validation": "Supported by strong code evidence",
             "severity": "medium",
@@ -2760,7 +2633,7 @@
             "openSecurityAudit/v1": "828069dd5258ad90db337ed67429333f"
           },
           "properties": {
-            "id": "SEC-034",
+            "id": "SEC-031",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2769,7 +2642,7 @@
         },
         {
           "ruleId": "auth.weak-random",
-          "ruleIndex": 13,
+          "ruleIndex": 12,
           "level": "warning",
           "message": {
             "text": "random.random() is predictable, and the surrounding names suggest a token, code or key."
@@ -2799,7 +2672,7 @@
             "openSecurityAudit/v1": "7f9d4b10b392231a10f3422a45b1ee7a"
           },
           "properties": {
-            "id": "SEC-035",
+            "id": "SEC-032",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2807,33 +2680,33 @@
           }
         },
         {
-          "ruleId": "auth.middleware-only",
-          "ruleIndex": 9,
+          "ruleId": "ci.risky-trigger",
+          "ruleIndex": 14,
           "level": "warning",
           "message": {
-            "text": "1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them."
+            "text": "use of fundamentally insecure workflow trigger: workflow_run is almost always used insecurely"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "middleware.ts",
+                  "uri": ".github/workflows/after.yml",
                   "uriBaseId": "SRCROOT"
                 },
                 "region": {
-                  "startLine": 4,
+                  "startLine": 3,
                   "snippet": {
-                    "text": "if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));"
+                    "text": "workflow_run:"
                   }
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "openSecurityAudit/v1": "7f6ef73c237d76097b1ca06503396e7d"
+            "openSecurityAudit/v1": "72b6c759a453c3f98b30448249831db4"
           },
           "properties": {
-            "id": "SEC-036",
+            "id": "SEC-033",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2842,7 +2715,7 @@
         },
         {
           "ruleId": "file.tar-extract",
-          "ruleIndex": 27,
+          "ruleIndex": 26,
           "level": "warning",
           "message": {
             "text": "tarfile.extractall() has no filter. Python before 3.14 then follows ../ and links inside the archive."
@@ -2872,7 +2745,7 @@
             "openSecurityAudit/v1": "56a4fe7be9251d155ad51228da7ce6e1"
           },
           "properties": {
-            "id": "SEC-037",
+            "id": "SEC-034",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2881,7 +2754,7 @@
         },
         {
           "ruleId": "file.world-writable",
-          "ruleIndex": 29,
+          "ruleIndex": 28,
           "level": "warning",
           "message": {
             "text": "Everybody may write to this file."
@@ -2906,7 +2779,7 @@
             "openSecurityAudit/v1": "0535f0a09a904824d63d6641f8515b86"
           },
           "properties": {
-            "id": "SEC-038",
+            "id": "SEC-035",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2915,7 +2788,7 @@
         },
         {
           "ruleId": "ci.scanner",
-          "ruleIndex": 16,
+          "ruleIndex": 15,
           "level": "warning",
           "message": {
             "text": "credential persistence through GitHub Actions artifacts: does not set persist-credentials: false"
@@ -2940,7 +2813,7 @@
             "openSecurityAudit/v1": "0ec8b1f3f67c887cef2eb5baebd759dd"
           },
           "properties": {
-            "id": "SEC-039",
+            "id": "SEC-036",
             "confidence": "low",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -2949,7 +2822,7 @@
         },
         {
           "ruleId": "log.secret",
-          "ruleIndex": 43,
+          "ruleIndex": 42,
           "level": "warning",
           "message": {
             "text": "A value named like a credential is written to the log."
@@ -2974,7 +2847,7 @@
             "openSecurityAudit/v1": "1334ef2ba055651bf94ed7ad1a054819"
           },
           "properties": {
-            "id": "SEC-040",
+            "id": "SEC-037",
             "confidence": "low",
             "validation": "Potential vulnerability",
             "severity": "medium",
@@ -3013,7 +2886,7 @@
             "openSecurityAudit/v1": "f3ac03546ea7046692a403ed9f1ea4e7"
           },
           "properties": {
-            "id": "SEC-041",
+            "id": "SEC-038",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "low",
@@ -3052,7 +2925,7 @@
             "openSecurityAudit/v1": "24f017f173b56699e787447f3660e279"
           },
           "properties": {
-            "id": "SEC-042",
+            "id": "SEC-039",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "low",
@@ -3091,7 +2964,7 @@
             "openSecurityAudit/v1": "3d06f1d01e9da5e3fd539ec233c93964"
           },
           "properties": {
-            "id": "SEC-043",
+            "id": "SEC-040",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "low",
@@ -3100,7 +2973,7 @@
         },
         {
           "ruleId": "file.temp-race",
-          "ruleIndex": 28,
+          "ruleIndex": 27,
           "level": "note",
           "message": {
             "text": "mktemp() returns a name without creating the file."
@@ -3130,7 +3003,7 @@
             "openSecurityAudit/v1": "bb709039b12e134ec3e4b916fd069c1a"
           },
           "properties": {
-            "id": "SEC-044",
+            "id": "SEC-041",
             "confidence": "medium",
             "validation": "Potential vulnerability",
             "severity": "low",
@@ -3169,7 +3042,7 @@
             "openSecurityAudit/v1": "93d48477191605e04fad4a14288fed6e"
           },
           "properties": {
-            "id": "SEC-045",
+            "id": "SEC-042",
             "confidence": "low",
             "validation": "Potential vulnerability",
             "severity": "low",
@@ -3178,7 +3051,7 @@
         },
         {
           "ruleId": "fail.swallowed",
-          "ruleIndex": 26,
+          "ruleIndex": 25,
           "level": "note",
           "message": {
             "text": "verify_signature() ignores its errors."
@@ -3208,7 +3081,7 @@
             "openSecurityAudit/v1": "e41d6fcaf9f103080eef4fee5603ea0b"
           },
           "properties": {
-            "id": "SEC-046",
+            "id": "SEC-043",
             "confidence": "low",
             "validation": "Potential vulnerability",
             "severity": "low",

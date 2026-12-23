@@ -1,9 +1,9 @@
 {
   "finding": "SEC-036",
-  "rule": "auth.middleware-only",
+  "rule": "ci.scanner",
   "kind": "code",
-  "file": "middleware.ts",
-  "line": 4,
-  "code": "if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));",
-  "file_digest": "sha256:2ec3f12e5d6b52bfa030052ad547c1599b087e4b72054078d3ae0ffb26273077"
+  "file": ".github/workflows/review.yml",
+  "line": 8,
+  "code": "- uses: actions/checkout@v5",
+  "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4"
 }

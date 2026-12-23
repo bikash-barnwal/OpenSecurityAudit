@@ -22,9 +22,9 @@ It never uploads your code, never changes it and never runs it.
 
 ## What is OpenSecurityAudit?
 
-One command reads a project and writes one report. It covers your own code, packages, secrets, build pipelines, cloud and container settings, and AI tools: 158 rules in 23 domains.
+One command reads a project and writes one report. It covers your own code, packages, secrets, build pipelines, cloud and container settings, and AI tools: 180 rules in 23 domains.
 
-Each finding shows the place, the reason and the fix. It also says how sure the tool is, so "strong evidence" never gets mixed up with "possible, needs a look".
+Start with `FIX-FIRST.md`, one page with the most urgent findings and the steps to fix them. Each finding shows the place, the reason, the fix and how to check it. It also says how sure the tool is, so "strong evidence" never gets mixed up with "possible, needs a look".
 
 ## Why you can trust it with your code
 
@@ -43,23 +43,24 @@ No account, no API key, no tracking.
 
 ## How good is it?
 
-Measured on December 22, 2026, on 91 apps with known flaws from the public [Real-Vuln-Benchmark](https://github.com/kolega-ai/Real-Vuln-Benchmark). These numbers are for findings with strong evidence.
+Measured on December 23, 2026, on 203 apps with known flaws from the public [Real-Vuln-Benchmark](https://github.com/kolega-ai/Real-Vuln-Benchmark). These numbers are for findings with strong evidence.
 
 | Apps | Findings that were right | Known flaws it found |
 |---|---|---|
-| Python, 13 classic | 85% | 24% |
-| Python, 40 AI-written | 88% | 26% |
-| JavaScript, 12 classic | 52% | 11% |
-| JavaScript, 26 AI-written | 58% | 17% |
+| Python, 26 classic | 86% | 19% |
+| Python, 40 AI-written | 89% | 29% |
+| JavaScript, 17 classic | 63% | 13% |
+| JavaScript, 57 AI-written | 64% | 16% |
+| Java, 63 apps | too few to say | under 1% |
 
-Parts of the Python engine had seen the Python apps before, so read those numbers as kind. [Results](docs/RESULTS.md) has the method, the comparison with Semgrep and the weak spots.
+With the "possible" findings included, it found 34% in Python, 33% in JavaScript and 8% in Java. Parts of the Python engine had seen some Python apps before, so read those numbers as kind. [Results](docs/RESULTS.md) has the method and the weak spots.
 
 **What it can't do:**
 
-- It misses most flaws in a real application, and so did the other scanner we compared. Use it next to a review by a person.
-- About half of the findings marked "possible" are wrong.
+- It misses most flaws in a real application. Use it next to a review by a person.
+- Most findings marked "possible" didn't match a known flaw: 6 of 10 in Python and 7 of 10 in JavaScript. Treat them as questions.
 - It can't know your business rules, such as who may see which invoice.
-- It still misses routes and login checks in some web projects, and can raise false alarms there. This is the next work on [the plan](prompts/README.md).
+- It reads AWS files such as Terraform, and not your live cloud account.
 
 A report with no findings doesn't prove that software is safe.
 
@@ -91,7 +92,7 @@ Go to your project folder, then:
 opensecurityaudit scan --path .
 ```
 
-Open `OpenSecurityAudit.md` in the report folder that it prints. With this command that is in `opensecurityaudit-reports` in your home folder, so nothing is written to your project.
+Open `FIX-FIRST.md` in the report folder that it prints. With this command that is in `opensecurityaudit-reports` in your home folder, so nothing is written to your project.
 
 ## How it works
 
@@ -151,7 +152,7 @@ More in [Architecture](docs/ARCHITECTURE.md).
 
 ## What a report folder holds
 
-`OpenSecurityAudit.md` for people, `findings.json`, `findings.sarif` (SARIF 2.1.0), `sbom.cdx.json` (CycloneDX 1.7), `coverage.json`, `scan-metadata.json`, `suppression-inventory.json`, `security-graph.json` and `evidence/`. The folder is readable only by you. Secrets are masked in all of them.
+`FIX-FIRST.md` for a quick start, `OpenSecurityAudit.md` with everything, `findings.json`, `findings.sarif` (SARIF 2.1.0), `sbom.cdx.json` (CycloneDX 1.7), `coverage.json`, `scan-metadata.json`, `suppression-inventory.json`, `security-graph.json` and `evidence/`. The folder is readable only by you. Secrets are masked in all of them.
 
 ## When something is off
 
@@ -164,11 +165,11 @@ More in [Architecture](docs/ARCHITECTURE.md).
 ```
 OpenSecurityAudit/
 ├── src/opensecurityaudit/   # the scanner
-│   ├── engines/             # follow values through Python│
-│   ├── analyzers/           # checks for secrets, settings│
-│   ├── adapters/            # run Semgrep, Bandit and zizm│
-│   ├── sandbox/             # lock the analysis i         │
-│   └── report/              # write the report file       │
+│   ├── engines/             # follow values through Python, JavaScript and TypeScript
+│   ├── analyzers/           # checks for secrets, cloud files, containers and pipelines
+│   ├── adapters/            # run Semgrep, Bandit and zizmor
+│   ├── sandbox/             # lock the analysis in: no network, no home folder
+│   └── report/              # write the report files
 ├── tests/                   # tests, with flawed and safe samples
 ├── apps/site/               # the website
 ├── docs/                    # design, security model, results, releases

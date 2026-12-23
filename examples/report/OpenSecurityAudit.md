@@ -1,27 +1,29 @@
 # Security audit report
 
-Target `/tmp/shop`, scan `20261222131627-6766eeea`
+Target `/tmp/shop`, scan `20261223025226-2f9eacbb`
 
 > This is an audit only. Nothing in the audited folder was changed and none of its code was run. A report with no findings doesn't prove that the software is safe.
+
+Short on time? FIX-FIRST.md is one page with the most urgent work, and what to do about it.
 
 ## 1. Audit Metadata, Authorization Scope, and Reproducibility
 
 | | |
 |---|---|
-| Scan id | `20261222131627-6766eeea` |
-| Auditor | OpenSecurityAudit 1.0.0, record format 1.0.0 |
-| Started and finished | 2026-12-22T13:16:27+00:00 to 2026-12-22T13:16:28+00:00 (1.3 seconds) |
+| Scan id | `20261223025226-2f9eacbb` |
+| Auditor | OpenSecurityAudit 1.2.0, record format 1.0.0 |
+| Started and finished | 2026-12-23T02:52:26+00:00 to 2026-12-23T02:52:38+00:00 (8.7 seconds) |
 | Profile | standard |
 | Commit | not a Git checkout |
 | Git history | skipped: ask for it with --include-git-history |
-| Rules | 158 rules, version `1.0.0+b45469e5ea` |
-| Advisory copy | built 2026-12-22T12:19:09+00:00, newest advisory 2026-12-22, 0 days old |
+| Rules | 180 rules, version `1.0.0+7e281d84ac` |
+| Advisory copy | built 2026-12-22T13:05:12+00:00, newest advisory 2026-12-22, 0 days old |
 | Sandbox | enforced: limits, namespaces, read\_only\_mount, no\_new\_privileges, landlock, capabilities\_dropped, seccomp |
 | Network during the code audit | blocked, and the block was tested |
-| Digest of the folder before | `2d256177f570ea59253262321b4a7f79239f3e835754d95f0c319bea8f702a19` |
-| Digest of the folder after | `2d256177f570ea59253262321b4a7f79239f3e835754d95f0c319bea8f702a19` |
+| Digest of the folder before | `d15d7861e782ef1c0a1794031fa8b2546b0e7948cabf20eeb3e2ecf03eef935f` |
+| Digest of the folder after | `d15d7861e782ef1c0a1794031fa8b2546b0e7948cabf20eeb3e2ecf03eef935f` |
 | Folder unchanged | yes |
-| Machine | Linux 6.18 x86\_64, Python 3.13.18 |
+| Machine | Linux 6.6.87.2-microsoft-standard-WSL2 x86\_64, Python 3.12.3 |
 | Permission for live tests | none given, and none needed: no request was sent to any system |
 
 Scanners:
@@ -39,9 +41,9 @@ Standards used: OWASP Top 10 2025, OWASP API Security Top 10 2023, OWASP Top 10 
 
 | Severity | Strong evidence | Possible, needs a look | Total |
 |---|---|---|---|
-| critical | 7 | 1 | 8 |
-| high | 11 | 6 | 17 |
-| medium | 8 | 7 | 15 |
+| critical | 7 | 0 | 7 |
+| high | 11 | 5 | 16 |
+| medium | 7 | 7 | 14 |
 | low | 0 | 6 | 6 |
 | informational | 0 | 0 | 0 |
 
@@ -59,17 +61,17 @@ Most urgent:
 
 | | |
 |---|---|
-| Files read | 9, 0.0 MB |
-| Languages | TypeScript (3), Python (1) |
+| Files read | 4, 0.0 MB |
+| Languages | Python (1) |
 | Frameworks | Flask |
 | Package managers | none |
 | Packages | 0 |
 | Data stores | none recognised |
 | AI | none recognised |
 | Outside services | none recognised |
-| HTTP routes | 25 |
+| HTTP routes | 20 |
 
-- CI pipelines: `.gitlab-ci.yml`, `.github/workflows/after.yml`, `.github/workflows/old.yml`, `.github/workflows/review.yml`
+- CI pipelines: `.github/workflows/after.yml`, `.github/workflows/review.yml`
 
 Trust boundaries that the files show:
 
@@ -77,10 +79,10 @@ Trust boundaries that the files show:
 flowchart LR
   U["Visitors"]
   A["Application: Flask"]
-  U -->|25 routes| A
+  U -->|20 routes| A
 ```
 
-3 of 25 routes have a check that this audit recognises. Routes without one:
+1 of 20 routes have a check that this audit recognises. Routes without one:
 
 - `ANY /user` in `api/app.py:25`
 - `ANY /ping` in `api/app.py:31`
@@ -101,9 +103,6 @@ flowchart LR
 - `POST /unpack` in `api/app.py:121`
 - `ANY /proxy` in `api/app.py:143`
 - `ANY /broken` in `api/app.py:148`
-- `POST action:removeTeam` in `app/actions.ts:15`
-- `GET /api/orders` in `app/api/orders/route.ts:3`
-- `POST /api/orders` in `app/api/orders/route.ts:7`
 
 - Assumption: every route can be reached from outside, unless a file shows otherwise.
 
@@ -143,7 +142,6 @@ flowchart LR
 
 | Name | Status | What this means |
 |---|---|---|
-| TypeScript | CompletedNoFindings | Data flow across files, routes and access checks. |
 | Python | CompletedWithFindings | Data flow across files, routes and access checks. |
 
 ### Outside scanners
@@ -164,17 +162,21 @@ flowchart LR
 | inventory | CompletedNoFindings | This step finished. |
 | suppressions | CompletedNoFindings | 0 places noted. |
 | Python data flow | CompletedWithFindings | 25 places noted. |
-| JavaScript data flow | CompletedNoFindings | 0 places noted. |
-| access rules | CompletedWithFindings | 2 places noted. |
+| JavaScript data flow | NotRun | No JavaScript or TypeScript files. |
+| access rules | CompletedWithFindings | 1 places noted. |
 | code patterns | CompletedWithFindings | 8 places noted. |
+| logins and keys | CompletedNoFindings | 0 places noted. |
+| cookies and encryption | CompletedNoFindings | 0 places noted. |
 | templates | CompletedNoFindings | 0 places noted. |
 | cloud and container files | CompletedNoFindings | 0 places noted. |
-| pipelines | CompletedWithFindings | 8 places noted. |
+| pipelines | CompletedWithFindings | 7 places noted. |
 | workspace files | CompletedNoFindings | 0 places noted. |
 | malware signs | CompletedNoFindings | 0 places noted. |
 | data and AI services | CompletedNoFindings | 0 places noted. |
+| unused protection | CompletedNoFindings | 0 places noted. |
 | secrets | CompletedNoFindings | 0 places noted. |
 | package hygiene | CompletedWithFindings | 1 places noted. |
+| end of life | CompletedNoFindings | 0 places noted. |
 | known flaws in packages | CompletedNoFindings | 0 places noted. |
 
 ### Suppressions in the repository
@@ -185,14 +187,14 @@ None found.
 
 20 paths. None of them was carried out, unless it says so. Each lists what has to be true.
 
-### AP-01: Anyone who can open a pull request or issue: holds cloud credentials through SEC-002 and SEC-013
+### AP-01: Anyone who can open a pull request or issue: holds cloud credentials through SEC-002 and SEC-012
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
   N1["SEC-002 Privileged workflow runs a stranger s code"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-013 All secrets are handed to one step"]
+  N3["SEC-012 All secrets are handed to one step"]
   N4["Holds cloud credentials"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -200,21 +202,21 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-002, SEC-013
+- Findings: SEC-002, SEC-012
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Holds cloud credentials. One hostile step or log line leaks every secret.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
-### AP-02: Anyone who can open a pull request or issue: uses administrator functions through SEC-002 and SEC-027
+### AP-02: Anyone who can open a pull request or issue: uses administrator functions through SEC-002 and SEC-025
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
   N1["SEC-002 Privileged workflow runs a stranger s code"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-027 Job token can write to everything"]
+  N3["SEC-025 Job token can write to everything"]
   N4["Uses administrator functions"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -222,14 +224,14 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-002, SEC-027
+- Findings: SEC-002, SEC-025
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Uses administrator functions. Any compromised step can change code or releases.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
-### AP-03: Someone on the internet: acts as another user through SEC-003 and SEC-022
+### AP-03: Someone on the internet: acts as another user through SEC-003 and SEC-020
 
 ```mermaid
 flowchart LR
@@ -237,7 +239,7 @@ flowchart LR
   N1["ANY /user"]
   N2["SEC-003 Outside input is part of the SQL text"]
   N3["Reads or changes the database"]
-  N4["SEC-022 Password hashed with a fast function"]
+  N4["SEC-020 Password hashed with a fast function"]
   N5["Acts as another user"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -246,7 +248,7 @@ flowchart LR
   N4 -->|config_inferred| N5
 ```
 
-- Findings: SEC-003, SEC-022
+- Findings: SEC-003, SEC-020
 - What the attacker needs: No login check was seen on ANY /user, so perhaps only network access.
 - Effect: Acts as another user. Most passwords in a leaked table can be guessed quickly.
 - Carried out in a live test: no
@@ -384,14 +386,14 @@ flowchart LR
 - Carried out in a live test: no
 - Assumption: ANY /token can be reached from the internet
 
-### AP-11: Anyone who can open a pull request or issue: holds cloud credentials through SEC-012 and SEC-013
+### AP-11: Anyone who can open a pull request or issue: holds cloud credentials through SEC-011 and SEC-012
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
-  N1["SEC-012 Text from outsiders is placed in a script"]
+  N1["SEC-011 Text from outsiders is placed in a script"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-013 All secrets are handed to one step"]
+  N3["SEC-012 All secrets are handed to one step"]
   N4["Holds cloud credentials"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -399,21 +401,21 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-012, SEC-013
+- Findings: SEC-011, SEC-012
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Holds cloud credentials. One hostile step or log line leaks every secret.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
-### AP-12: Anyone who can open a pull request or issue: uses administrator functions through SEC-012 and SEC-027
+### AP-12: Anyone who can open a pull request or issue: uses administrator functions through SEC-011 and SEC-025
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
-  N1["SEC-012 Text from outsiders is placed in a script"]
+  N1["SEC-011 Text from outsiders is placed in a script"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-027 Job token can write to everything"]
+  N3["SEC-025 Job token can write to everything"]
   N4["Uses administrator functions"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -421,107 +423,88 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-012, SEC-027
+- Findings: SEC-011, SEC-025
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Uses administrator functions. Any compromised step can change code or releases.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
-### AP-13: Someone on the internet: runs commands on the server through SEC-010
+### AP-13: Someone on the internet: runs commands on the server through SEC-009
 
 ```mermaid
 flowchart LR
   N0["Someone on the internet"]
-  N1["SEC-010 Debug mode is on"]
+  N1["SEC-009 Debug mode is on"]
   N2["Runs commands on the server"]
+  N0 -->|unverified_assumption| N1
+  N1 -->|static_proven| N2
+```
+
+- Findings: SEC-009
+- What the attacker needs: Depends on where the code is reachable.
+- Effect: Runs commands on the server. Error pages show source and settings, and may offer a console that runs code.
+- Carried out in a live test: no
+- Assumption: The code at api/app.py:156 can be reached from outside
+
+### AP-14: Someone on the internet: acts as another user through SEC-014
+
+```mermaid
+flowchart LR
+  N0["Someone on the internet"]
+  N1["SEC-014 Security check allows access when it fails"]
+  N2["Acts as another user"]
+  N0 -->|unverified_assumption| N1
+  N1 -->|static_proven| N2
+```
+
+- Findings: SEC-014
+- What the attacker needs: Depends on where the code is reachable.
+- Effect: Acts as another user. An attacker who can cause an error gets in.
+- Carried out in a live test: no
+- Assumption: The code at api/app.py:131 can be reached from outside
+
+### AP-15: Anyone who can open a pull request or issue: runs code in the build pipeline through SEC-011
+
+```mermaid
+flowchart LR
+  N0["Anyone who can open a pull request or issue"]
+  N1["SEC-011 Text from outsiders is placed in a script"]
+  N2["Runs code in the build pipeline"]
+  N0 -->|unverified_assumption| N1
+  N1 -->|static_proven| N2
+```
+
+- Findings: SEC-011
+- What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
+- Effect: Runs code in the build pipeline. A crafted title, branch name or comment runs commands in the job.
+- Carried out in a live test: no
+- Assumption: Outsiders may open pull requests or issues
+
+### AP-16: Anyone who can read the repository: acts as another user through SEC-010
+
+```mermaid
+flowchart LR
+  N0["Anyone who can read the repository"]
+  N1["SEC-010 Key that signs logins is written in the code"]
+  N2["Acts as another user"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
 ```
 
 - Findings: SEC-010
 - What the attacker needs: Depends on where the code is reachable.
-- Effect: Runs commands on the server. Error pages show source and settings, and may offer a console that runs code.
-- Carried out in a live test: no
-- Assumption: The code at api/app.py:156 can be reached from outside
-
-### AP-14: Someone on the internet: acts as another user through SEC-015
-
-```mermaid
-flowchart LR
-  N0["Someone on the internet"]
-  N1["SEC-015 Security check allows access when it fails"]
-  N2["Acts as another user"]
-  N0 -->|unverified_assumption| N1
-  N1 -->|static_proven| N2
-```
-
-- Findings: SEC-015
-- What the attacker needs: Depends on where the code is reachable.
-- Effect: Acts as another user. An attacker who can cause an error gets in.
-- Carried out in a live test: no
-- Assumption: The code at api/app.py:131 can be reached from outside
-
-### AP-15: Anyone who can open a pull request or issue: runs code in the build pipeline through SEC-012
-
-```mermaid
-flowchart LR
-  N0["Anyone who can open a pull request or issue"]
-  N1["SEC-012 Text from outsiders is placed in a script"]
-  N2["Runs code in the build pipeline"]
-  N0 -->|unverified_assumption| N1
-  N1 -->|static_proven| N2
-```
-
-- Findings: SEC-012
-- What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
-- Effect: Runs code in the build pipeline. A crafted title, branch name or comment runs commands in the job.
-- Carried out in a live test: no
-- Assumption: Outsiders may open pull requests or issues
-
-### AP-16: Anyone who can read the repository: acts as another user through SEC-011
-
-```mermaid
-flowchart LR
-  N0["Anyone who can read the repository"]
-  N1["SEC-011 Key that signs logins is written in the code"]
-  N2["Acts as another user"]
-  N0 -->|unverified_assumption| N1
-  N1 -->|static_proven| N2
-```
-
-- Findings: SEC-011
-- What the attacker needs: Depends on where the code is reachable.
 - Effect: Acts as another user. Anyone who reads the code can forge a login.
 - Carried out in a live test: no
 - Assumption: Someone unwanted can read the repository or a copy
 
-### AP-17: Someone on the internet: reads or writes server files through SEC-017
+### AP-17: Someone on the internet: reads or writes server files through SEC-016
 
 ```mermaid
 flowchart LR
   N0["Someone on the internet"]
   N1["POST /xml"]
-  N2["SEC-017 XML parser follows external entities"]
-  N3["Reads or writes server files"]
-  N0 -->|unverified_assumption| N1
-  N1 -->|static_proven| N2
-  N2 -->|static_proven| N3
-```
-
-- Findings: SEC-017
-- What the attacker needs: No login check was seen on POST /xml, so perhaps only network access.
-- Effect: Reads or writes server files. The attacker reads local files or makes the server call internal addresses.
-- Carried out in a live test: no
-- Assumption: POST /xml can be reached from the internet
-
-### AP-18: Someone on the internet: reads or writes server files through SEC-016
-
-```mermaid
-flowchart LR
-  N0["Someone on the internet"]
-  N1["ANY /file"]
-  N2["SEC-016 Outside input picks a file path"]
+  N2["SEC-016 XML parser follows external entities"]
   N3["Reads or writes server files"]
   N0 -->|unverified_assumption| N1
   N1 -->|static_proven| N2
@@ -529,19 +512,38 @@ flowchart LR
 ```
 
 - Findings: SEC-016
+- What the attacker needs: No login check was seen on POST /xml, so perhaps only network access.
+- Effect: Reads or writes server files. The attacker reads local files or makes the server call internal addresses.
+- Carried out in a live test: no
+- Assumption: POST /xml can be reached from the internet
+
+### AP-18: Someone on the internet: reads or writes server files through SEC-015
+
+```mermaid
+flowchart LR
+  N0["Someone on the internet"]
+  N1["ANY /file"]
+  N2["SEC-015 Outside input picks a file path"]
+  N3["Reads or writes server files"]
+  N0 -->|unverified_assumption| N1
+  N1 -->|static_proven| N2
+  N2 -->|static_proven| N3
+```
+
+- Findings: SEC-015
 - What the attacker needs: No login check was seen on ANY /file, so perhaps only network access.
 - Effect: Reads or writes server files. The attacker reads or writes files outside the intended folder.
 - Carried out in a live test: no
 - Assumption: ANY /file can be reached from the internet
 
-### AP-19: Anyone who can open a pull request or issue: holds cloud credentials through SEC-024 and SEC-013
+### AP-19: Anyone who can open a pull request or issue: holds cloud credentials through SEC-021 and SEC-012
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
-  N1["SEC-024 Privileged workflow uses files from an untrusted run"]
+  N1["SEC-021 Privileged workflow uses files from an untrusted run"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-013 All secrets are handed to one step"]
+  N3["SEC-012 All secrets are handed to one step"]
   N4["Holds cloud credentials"]
   N0 -->|unverified_assumption| N1
   N1 -->|unverified_assumption| N2
@@ -549,22 +551,22 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-024, SEC-013
+- Findings: SEC-021, SEC-012
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Holds cloud credentials. One hostile step or log line leaks every secret.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
-- Assumption: SEC-024 is real: potential vulnerability
+- Assumption: SEC-021 is real: potential vulnerability
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
-### AP-20: Anyone who can open a pull request or issue: uses administrator functions through SEC-024 and SEC-027
+### AP-20: Anyone who can open a pull request or issue: uses administrator functions through SEC-021 and SEC-025
 
 ```mermaid
 flowchart LR
   N0["Anyone who can open a pull request or issue"]
-  N1["SEC-024 Privileged workflow uses files from an untrusted run"]
+  N1["SEC-021 Privileged workflow uses files from an untrusted run"]
   N2["Runs code in the build pipeline"]
-  N3["SEC-027 Job token can write to everything"]
+  N3["SEC-025 Job token can write to everything"]
   N4["Uses administrator functions"]
   N0 -->|unverified_assumption| N1
   N1 -->|unverified_assumption| N2
@@ -572,12 +574,12 @@ flowchart LR
   N3 -->|config_inferred| N4
 ```
 
-- Findings: SEC-024, SEC-027
+- Findings: SEC-021, SEC-025
 - What the attacker needs: The ability to open a pull request or issue, or control of the action's repository.
 - Effect: Uses administrator functions. Any compromised step can change code or releases.
 - Carried out in a live test: no
 - Assumption: Outsiders may open pull requests or issues
-- Assumption: SEC-024 is real: potential vulnerability
+- Assumption: SEC-021 is real: potential vulnerability
 - Assumption: The affected parts run together with .github/workflows/review.yml
 
 ## 6. Master Finding Index
@@ -591,45 +593,42 @@ flowchart LR
 | SEC-005 | critical | high | Supported by strong code evidence | Outside input is run as code | `api/app.py:37` | CWE-94 | A05:2025, ASVS 5.0.0: 1.3.2 |
 | SEC-006 | critical | high | Supported by strong code evidence | Outside input is used as template source | `api/app.py:42` | CWE-1336 | A05:2025, ASVS 5.0.0: 1.3.7 |
 | SEC-007 | critical | high | Supported by strong code evidence | Untrusted data is turned into live objects | `api/app.py:47` | CWE-502 | A08:2025, ASVS 5.0.0: 1.5.2 |
-| SEC-008 | critical | medium | Potential vulnerability | Privileged workflow runs a stranger's code | `.github/workflows/after.yml:3` | CWE-829 | A08:2025, CICD-SEC-4 |
-| SEC-009 | high | high | Supported by strong code evidence | Outside input picks the address the server calls | `api/app.py:80` | CWE-918 | A01:2025, API7:2023, ASVS 5.0.0: 1.3.6, 13.2.4 |
-| SEC-010 | high | high | Supported by strong code evidence | Debug mode is on | `api/app.py:156` | CWE-489 | A02:2025, ASVS 5.0.0: 13.4.2 |
-| SEC-011 | high | high | Supported by strong code evidence | Key that signs logins is written in the code | `api/app.py:20` | CWE-321 | A07:2025, ASVS 5.0.0: 13.3.1, 9.1.3 |
-| SEC-012 | high | high | Supported by strong code evidence | Text from outsiders is placed in a script | `.github/workflows/review.yml:12` | CWE-94 | A05:2025, CICD-SEC-4 |
-| SEC-013 | high | high | Supported by strong code evidence | All secrets are handed to one step | `.github/workflows/review.yml:13` | CWE-200 | A02:2025, CICD-SEC-6 |
-| SEC-014 | high | high | Supported by strong code evidence | TLS certificate check is off | `api/app.py:144` | CWE-295 | A04:2025, ASVS 5.0.0: 12.3.2 |
-| SEC-015 | high | high | Supported by strong code evidence | Security check allows access when it fails | `api/app.py:131` | CWE-636 | A10:2025, ASVS 5.0.0: 16.5.3 |
-| SEC-016 | high | high | Supported by strong code evidence | Outside input picks a file path | `api/app.py:75` | CWE-22 | A01:2025, ASVS 5.0.0: 5.3.2 |
-| SEC-017 | high | high | Supported by strong code evidence | XML parser follows external entities | `api/app.py:53` | CWE-611 | A05:2025, ASVS 5.0.0: 1.5.1 |
-| SEC-018 | high | high | Supported by strong code evidence | Outside input is part of an LDAP filter | `api/app.py:59` | CWE-90 | A05:2025, ASVS 5.0.0: 1.2.6 |
-| SEC-019 | high | high | Supported by strong code evidence | Outside input is part of an XPath query | `api/app.py:65` | CWE-643 | A05:2025, ASVS 5.0.0: 1.2.7 |
-| SEC-020 | high | high | Potential vulnerability | Workflow weakness found by zizmor | `.github/workflows/old.yml:8` | CWE-829 | A08:2025 |
-| SEC-021 | high | medium | Potential vulnerability | Link in an email is built from the Host header | `api/app.py:106` | CWE-640 | A07:2025, ASVS 5.0.0: 4.1.3, 6.4.3 |
-| SEC-022 | high | medium | Potential vulnerability | Password hashed with a fast function | `api/app.py:113` | CWE-328 | A04:2025, ASVS 5.0.0: 11.4.2 |
-| SEC-023 | high | medium | Potential vulnerability | Server action without a login check | `app/actions.ts:15` | CWE-306 | A01:2025, API5:2023, ASVS 5.0.0: 8.2.1, 8.3.1 |
-| SEC-024 | high | medium | Potential vulnerability | Privileged workflow uses files from an untrusted run | `.github/workflows/after.yml:11` | CWE-829 | A08:2025, CICD-SEC-9 |
-| SEC-025 | high | medium | Potential vulnerability | Pull requests run on your own runner | `.github/workflows/review.yml:6` | CWE-829 | A08:2025, CICD-SEC-7 |
-| SEC-026 | medium | high | Supported by strong code evidence | Any website may call this API with cookies | `api/app.py:21` | CWE-942 | A02:2025, API8:2023, ASVS 5.0.0: 3.4.2 |
-| SEC-027 | medium | high | Supported by strong code evidence | Job token can write to everything | `.github/workflows/review.yml:3` | CWE-250 | A01:2025, CICD-SEC-5 |
-| SEC-028 | medium | high | Supported by strong code evidence | Third-party action isn't fixed to a commit | `.github/workflows/review.yml:11` | CWE-829 | A03:2025, CICD-SEC-3 |
-| SEC-029 | medium | high | Supported by strong code evidence | Pipeline loads configuration from elsewhere | `.gitlab-ci.yml:2` | CWE-829 | A03:2025, CICD-SEC-3 |
-| SEC-030 | medium | high | Supported by strong code evidence | Outside input is placed in a page unescaped | `api/app.py:85` | CWE-79 | A05:2025, ASVS 5.0.0: 1.2.1, 3.2.2 |
-| SEC-031 | medium | high | Supported by strong code evidence | Outside input picks where the visitor is sent | `api/app.py:90` | CWE-601 | A01:2025, ASVS 5.0.0: 3.7.2 |
-| SEC-032 | medium | high | Supported by strong code evidence | Outside input is compiled as a pattern | `api/app.py:70` | CWE-1333 | A05:2025, ASVS 5.0.0: 1.2.9, 1.3.12 |
-| SEC-033 | medium | high | Supported by strong code evidence | No lockfile for this manifest | `package.json:1` | CWE-1357 | A03:2025, ASVS 5.0.0: 15.2.4 |
-| SEC-034 | medium | medium | Potential vulnerability | Login token never expires | `api/app.py:100` | CWE-613 | A07:2025, ASVS 5.0.0: 9.2.1, 7.3.2 |
-| SEC-035 | medium | medium | Potential vulnerability | Predictable random value used for security | `api/app.py:105` | CWE-330 | A04:2025, ASVS 5.0.0: 11.5.1 |
-| SEC-036 | medium | medium | Potential vulnerability | Login is checked only in Next.js middleware | `middleware.ts:4` | CWE-863 | A01:2025, ASVS 5.0.0: 8.3.1 |
-| SEC-037 | medium | medium | Potential vulnerability | Archive can write outside its folder | `api/app.py:123` | CWE-22 | A01:2025, ASVS 5.0.0: 5.3.3 |
-| SEC-038 | medium | medium | Potential vulnerability | File made writable for everyone | `api/app.py:124` | CWE-732 | A01:2025, ASVS 5.0.0: 13.2.2 |
-| SEC-039 | medium | low | Potential vulnerability | Workflow weakness found by zizmor | `.github/workflows/review.yml:8` | CWE-829 | A08:2025 |
-| SEC-040 | medium | low | Potential vulnerability | Password or token is written to the log | `api/app.py:114` | CWE-532 | A09:2025, ASVS 5.0.0: 16.2.5 |
-| SEC-041 | low | medium | Potential vulnerability | Internal error text is sent to the caller | `api/app.py:152` | CWE-209 | A10:2025, ASVS 5.0.0: 16.5.1 |
-| SEC-042 | low | medium | Potential vulnerability | Login cookie readable by page scripts | `api/app.py:116` | CWE-1004 | A02:2025, ASVS 5.0.0: 3.3.4 |
-| SEC-043 | low | medium | Potential vulnerability | Login cookie also sent over plain HTTP | `api/app.py:116` | CWE-614 | A02:2025, ASVS 5.0.0: 3.3.1 |
-| SEC-044 | low | medium | Potential vulnerability | Race on a temporary file | `api/app.py:122` | CWE-377 | A01:2025, ASVS 5.0.0: 15.4.2 |
-| SEC-045 | low | low | Potential vulnerability | Login route without a visible attempt limit | `api/app.py:94` | CWE-307 | A07:2025, API4:2023, ASVS 5.0.0: 6.3.1 |
-| SEC-046 | low | low | Potential vulnerability | Error in a security function is ignored | `api/app.py:138` | CWE-390 | A10:2025, ASVS 5.0.0: 16.5.3, 16.3.4 |
+| SEC-008 | high | high | Supported by strong code evidence | Outside input picks the address the server calls | `api/app.py:80` | CWE-918 | A01:2025, API7:2023, ASVS 5.0.0: 1.3.6, 13.2.4 |
+| SEC-009 | high | high | Supported by strong code evidence | Debug mode is on | `api/app.py:156` | CWE-489 | A02:2025, ASVS 5.0.0: 13.4.2 |
+| SEC-010 | high | high | Supported by strong code evidence | Key that signs logins is written in the code | `api/app.py:20` | CWE-321 | A07:2025, ASVS 5.0.0: 13.3.1, 9.1.3 |
+| SEC-011 | high | high | Supported by strong code evidence | Text from outsiders is placed in a script | `.github/workflows/review.yml:12` | CWE-94 | A05:2025, CICD-SEC-4 |
+| SEC-012 | high | high | Supported by strong code evidence | All secrets are handed to one step | `.github/workflows/review.yml:13` | CWE-200 | A02:2025, CICD-SEC-6 |
+| SEC-013 | high | high | Supported by strong code evidence | TLS certificate check is off | `api/app.py:144` | CWE-295 | A04:2025, ASVS 5.0.0: 12.3.2 |
+| SEC-014 | high | high | Supported by strong code evidence | Security check allows access when it fails | `api/app.py:131` | CWE-636 | A10:2025, ASVS 5.0.0: 16.5.3 |
+| SEC-015 | high | high | Supported by strong code evidence | Outside input picks a file path | `api/app.py:75` | CWE-22 | A01:2025, ASVS 5.0.0: 5.3.2 |
+| SEC-016 | high | high | Supported by strong code evidence | XML parser follows external entities | `api/app.py:53` | CWE-611 | A05:2025, ASVS 5.0.0: 1.5.1 |
+| SEC-017 | high | high | Supported by strong code evidence | Outside input is part of an LDAP filter | `api/app.py:59` | CWE-90 | A05:2025, ASVS 5.0.0: 1.2.6 |
+| SEC-018 | high | high | Supported by strong code evidence | Outside input is part of an XPath query | `api/app.py:65` | CWE-643 | A05:2025, ASVS 5.0.0: 1.2.7 |
+| SEC-019 | high | medium | Potential vulnerability | Link in an email is built from the Host header | `api/app.py:106` | CWE-640 | A07:2025, ASVS 5.0.0: 4.1.3, 6.4.3 |
+| SEC-020 | high | medium | Potential vulnerability | Password hashed with a fast function | `api/app.py:113` | CWE-328 | A04:2025, ASVS 5.0.0: 11.4.2 |
+| SEC-021 | high | medium | Potential vulnerability | Privileged workflow uses files from an untrusted run | `.github/workflows/after.yml:11` | CWE-829 | A08:2025, CICD-SEC-9 |
+| SEC-022 | high | medium | Potential vulnerability | Pull requests run on your own runner | `.github/workflows/review.yml:6` | CWE-829 | A08:2025, CICD-SEC-7 |
+| SEC-023 | high | low | Potential vulnerability | Route changes data without a login check | `api/app.py:46` | CWE-306 | A07:2025, API2:2023, ASVS 5.0.0: 8.2.1, 8.3.1 |
+| SEC-024 | medium | high | Supported by strong code evidence | Any website may call this API with cookies | `api/app.py:21` | CWE-942 | A02:2025, API8:2023, ASVS 5.0.0: 3.4.2 |
+| SEC-025 | medium | high | Supported by strong code evidence | Job token can write to everything | `.github/workflows/review.yml:3` | CWE-250 | A01:2025, CICD-SEC-5 |
+| SEC-026 | medium | high | Supported by strong code evidence | Third-party action isn't fixed to a commit | `.github/workflows/review.yml:11` | CWE-829 | A03:2025, CICD-SEC-3 |
+| SEC-027 | medium | high | Supported by strong code evidence | Outside input is placed in a page unescaped | `api/app.py:85` | CWE-79 | A05:2025, ASVS 5.0.0: 1.2.1, 3.2.2 |
+| SEC-028 | medium | high | Supported by strong code evidence | Outside input picks where the visitor is sent | `api/app.py:90` | CWE-601 | A01:2025, ASVS 5.0.0: 3.7.2 |
+| SEC-029 | medium | high | Supported by strong code evidence | Outside input is compiled as a pattern | `api/app.py:70` | CWE-1333 | A05:2025, ASVS 5.0.0: 1.2.9, 1.3.12 |
+| SEC-030 | medium | high | Supported by strong code evidence | No lockfile for this manifest | `package.json:1` | CWE-1357 | A03:2025, ASVS 5.0.0: 15.2.4 |
+| SEC-031 | medium | medium | Potential vulnerability | Login token never expires | `api/app.py:100` | CWE-613 | A07:2025, ASVS 5.0.0: 9.2.1, 7.3.2 |
+| SEC-032 | medium | medium | Potential vulnerability | Predictable random value used for security | `api/app.py:105` | CWE-330 | A04:2025, ASVS 5.0.0: 11.5.1 |
+| SEC-033 | medium | medium | Potential vulnerability | Workflow runs with secrets when an outsider acts | `.github/workflows/after.yml:3` | CWE-829 | A08:2025, CICD-SEC-4 |
+| SEC-034 | medium | medium | Potential vulnerability | Archive can write outside its folder | `api/app.py:123` | CWE-22 | A01:2025, ASVS 5.0.0: 5.3.3 |
+| SEC-035 | medium | medium | Potential vulnerability | File made writable for everyone | `api/app.py:124` | CWE-732 | A01:2025, ASVS 5.0.0: 13.2.2 |
+| SEC-036 | medium | low | Potential vulnerability | Workflow weakness found by zizmor | `.github/workflows/review.yml:8` | CWE-829 | A08:2025 |
+| SEC-037 | medium | low | Potential vulnerability | Password or token is written to the log | `api/app.py:114` | CWE-532 | A09:2025, ASVS 5.0.0: 16.2.5 |
+| SEC-038 | low | medium | Potential vulnerability | Internal error text is sent to the caller | `api/app.py:152` | CWE-209 | A10:2025, ASVS 5.0.0: 16.5.1 |
+| SEC-039 | low | medium | Potential vulnerability | Login cookie readable by page scripts | `api/app.py:116` | CWE-1004 | A02:2025, ASVS 5.0.0: 3.3.4 |
+| SEC-040 | low | medium | Potential vulnerability | Login cookie also sent over plain HTTP | `api/app.py:116` | CWE-614 | A02:2025, ASVS 5.0.0: 3.3.1 |
+| SEC-041 | low | medium | Potential vulnerability | Race on a temporary file | `api/app.py:122` | CWE-377 | A01:2025, ASVS 5.0.0: 15.4.2 |
+| SEC-042 | low | low | Potential vulnerability | Login route without a visible attempt limit | `api/app.py:94` | CWE-307 | A07:2025, API4:2023, ASVS 5.0.0: 6.3.1 |
+| SEC-043 | low | low | Potential vulnerability | Error in a security function is ignored | `api/app.py:138` | CWE-390 | A10:2025, ASVS 5.0.0: 16.5.3, 16.3.4 |
 
 ## 7. Detailed Finding Records
 
@@ -688,6 +687,15 @@ Anyone can write their own token and log in as any user.
 
 Verify with a real key and one fixed algorithm.
 
+**How to fix it**
+
+1. Use the verifying function, with a fixed algorithm and your key.
+2. Check expiry, issuer and audience.
+
+**How to check the fix**
+
+Change one letter in a token. The answer has to be 401.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
@@ -738,7 +746,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 Job 'build' runs on pull\_request\_target with the repository's secrets, and checks out the pull request's code.
 
 - SEC-002-E1: code, .github/workflows/review.yml:10, SHA-256 `eef703a84bb9954e`
-- SEC-002-E2: scanner, OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers), SHA-256 `a69a42b6d6e1dcaf`
+- SEC-002-E2: scanner, OpenSecurityAudit rules (ci.untrusted-checkout), zizmor (dangerous-triggers), SHA-256 `c9ef6e67f22dd25b`
 
 **Potential impact**
 
@@ -747,6 +755,15 @@ A pull request from anyone can steal the secrets and change the repository.
 **Recommended engineering investigation**
 
 Check who can trigger this workflow and which secrets and permissions it holds.
+
+**How to fix it**
+
+1. Use the pull\_request trigger for everything that runs the change.
+2. Split the job: build without secrets, then publish from the main branch.
+
+**How to check the fix**
+
+Open a test pull request from a fork that prints the names of its variables. No secret may be there.
 
 **Limitations and next verification**
 
@@ -801,7 +818,7 @@ Outside input (web request (request.args)) reaches cursor.execute() and nothing 
 
 - SEC-003-E1: code, api/app.py:26, SHA-256 `4be38201537591a5`
 - SEC-003-E2: trace, 1 steps from the input to the call, SHA-256 `420c2e21a8b3cb35`
-- SEC-003-E3: scanner, bandit (B608), python-flow (py-sql), SHA-256 `c7d7cc7df1d9f620`
+- SEC-003-E3: scanner, bandit (B608), python-flow (py-sql), SHA-256 `f60c142bf394533e`
 
 **Potential impact**
 
@@ -810,6 +827,15 @@ The attacker reads or changes data across the database.
 **Recommended engineering investigation**
 
 Bind the value as a query parameter. Names of tables and columns need a fixed list.
+
+**How to fix it**
+
+1. Pass the value as a parameter (\$1, ?, %s) and never join it into the text.
+2. Pick column and table names from a fixed list, since they can't be parameters.
+
+**How to check the fix**
+
+Send a single quote. The answer has to be a normal result or a clean 400, not a database error.
 
 **Limitations and next verification**
 
@@ -864,7 +890,7 @@ Outside input (web request (request.args)) reaches subprocess.check\_output() an
 
 - SEC-004-E1: code, api/app.py:32, SHA-256 `55d55059a6564f81`
 - SEC-004-E2: trace, 1 steps from the input to the call, SHA-256 `fcc6fa1b8c757d26`
-- SEC-004-E3: scanner, bandit (B602), python-flow (py-cmd), SHA-256 `086897baabdcc3e2`
+- SEC-004-E3: scanner, bandit (B602), python-flow (py-cmd), SHA-256 `3553f31440529bcc`
 
 **Potential impact**
 
@@ -873,6 +899,16 @@ The attacker runs commands on the server with the application's rights.
 **Recommended engineering investigation**
 
 Pass a fixed program and an argument list without a shell.
+
+**How to fix it**
+
+1. Start the program directly with a list of arguments (execFile, subprocess.run(\[...\])), without a shell.
+2. Allow only values from a fixed list or a strict pattern.
+3. Refuse values that begin with a dash, because the program may read them as options.
+
+**How to check the fix**
+
+Send a value with a semicolon and a second command that only prints a word. The word must not appear.
 
 **Limitations and next verification**
 
@@ -927,7 +963,7 @@ Outside input (web request (request.args)) reaches eval() and nothing on the way
 
 - SEC-005-E1: code, api/app.py:37, SHA-256 `85fd47c701d54ca9`
 - SEC-005-E2: trace, 1 steps from the input to the call, SHA-256 `5af8fea5a6c16c09`
-- SEC-005-E3: scanner, bandit (B307), python-flow (py-code), SHA-256 `c50a47002eab6465`
+- SEC-005-E3: scanner, bandit (B307), python-flow (py-code), SHA-256 `77a0b759df9b2eaf`
 
 **Potential impact**
 
@@ -936,6 +972,15 @@ The attacker runs code inside the application.
 **Recommended engineering investigation**
 
 Replace dynamic evaluation with a parser or a fixed table of actions.
+
+**How to fix it**
+
+1. Remove eval or exec. Use a parser, or a table that maps names to functions.
+2. If users need formulas, use a small expression library that has no access to the system.
+
+**How to check the fix**
+
+Send a sum such as 7\*7. The answer must not be 49.
 
 **Limitations and next verification**
 
@@ -999,6 +1044,15 @@ The attacker runs template expressions on the server, which often leads to code 
 
 Keep the template fixed and pass the value as a variable.
 
+**How to fix it**
+
+1. Load templates from files only.
+2. Hand the input to the template as a variable.
+
+**How to check the fix**
+
+Send the template syntax for 7\*7. The page has to show it as text.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
@@ -1052,7 +1106,7 @@ Outside input (web request (request.data)) reaches pickle.loads() and nothing on
 
 - SEC-007-E1: code, api/app.py:47, SHA-256 `e4b165d4b6b6f6df`
 - SEC-007-E2: trace, 1 steps from the input to the call, SHA-256 `154dd0cd0b57c69d`
-- SEC-007-E3: scanner, bandit (B301), python-flow (py-deser), SHA-256 `7172c988784dffb7`
+- SEC-007-E3: scanner, bandit (B301), python-flow (py-deser), SHA-256 `87bc1eee33867d2d`
 
 **Potential impact**
 
@@ -1062,70 +1116,20 @@ A crafted payload can run code while it is loaded.
 
 Use a plain data format such as JSON with a schema.
 
+**How to fix it**
+
+1. Read the data as JSON, or use the safe loader (yaml.safe\_load).
+2. Check the shape with a schema.
+
+**How to check the fix**
+
+Send data in the old format. It has to be refused.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-008: Privileged workflow runs a stranger's code
-
-| | |
-|---|---|
-| Severity | critical |
-| Confidence | medium |
-| Validation | Potential vulnerability |
-| Domain | ci-cd |
-| CWE | CWE-829 (list version 5.1) |
-| Standards | A08:2025, CICD-SEC-4 |
-| File | `.github/workflows/after.yml:3` |
-| Symbol | not inside a named function |
-| Endpoint | none known |
-| Affected component | .github/workflows/after.yml |
-
-**What was found**
-
-use of fundamentally insecure workflow trigger: workflow\_run is almost always used insecurely
-
-**Exact breakpoint** `.github/workflows/after.yml:3`
-
-`workflow_run:`
-
-The pipeline trusts input or code that an outsider can influence.
-
-**Attacker entry point and prerequisites**
-
-A pull request, issue, comment or third-party action. The ability to open a pull request or issue, or control of the action's repository.
-
-**How it could be exploited**
-
-The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.
-
-**How it was tested**
-
-Workflow file analysis. The code was read and not run. Sources: zizmor (dangerous-triggers).
-
-**Expected secure behavior**
-
-Untrusted input never reaches a shell, and jobs hold the smallest rights they need.
-
-**Observed behavior and evidence**
-
-use of fundamentally insecure workflow trigger: workflow\_run is almost always used insecurely
-
-- SEC-008-E1: code, .github/workflows/after.yml:3, SHA-256 `3dbff0119747a5b8`
-
-**Potential impact**
-
-A pull request from anyone can steal the secrets and change the repository.
-
-**Recommended engineering investigation**
-
-Check who can trigger this workflow and which secrets and permissions it holds.
-
-**Limitations and next verification**
-
-Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
-
-### SEC-009: Outside input picks the address the server calls
+### SEC-008: Outside input picks the address the server calls
 
 | | |
 |---|---|
@@ -1172,8 +1176,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches requests.get() and nothing on the way makes it safe.
 
-- SEC-009-E1: code, api/app.py:80, SHA-256 `005ae484de99ab28`
-- SEC-009-E2: trace, 1 steps from the input to the call, SHA-256 `63787dd9d6adabc9`
+- SEC-008-E1: code, api/app.py:80, SHA-256 `bbdbbd1d93db501a`
+- SEC-008-E2: trace, 1 steps from the input to the call, SHA-256 `021387653b55b755`
 
 **Potential impact**
 
@@ -1183,11 +1187,21 @@ The attacker makes the server call internal services or cloud metadata.
 
 Allow only fixed hosts, check the resolved address, and don't follow redirects.
 
+**How to fix it**
+
+1. Allow only hosts from a fixed list.
+2. Resolve the name, refuse private and link-local addresses, and connect to the address that you checked.
+3. Switch redirects off, or check each new address the same way.
+
+**How to check the fix**
+
+Send http&#58;//127.0.0.1 and http&#58;//169.254.169.254. Both have to be refused before a request goes out.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-010: Debug mode is on
+### SEC-009: Debug mode is on
 
 | | |
 |---|---|
@@ -1232,7 +1246,7 @@ The security-relevant option is set explicitly to its safe value.
 
 The app starts with debug=True, which serves an interactive Python console on errors.
 
-- SEC-010-E1: code, api/app.py:156, SHA-256 `425a999c1bbdf63d`
+- SEC-009-E1: code, api/app.py:156, SHA-256 `52eed74836b1c573`
 
 **Potential impact**
 
@@ -1242,11 +1256,19 @@ Error pages show source and settings, and may offer a console that runs code.
 
 Read the flag from the environment and default to off.
 
+**How to fix it**
+
+1. Switch debug off in production, and read it from the environment with off as the default.
+
+**How to check the fix**
+
+Open an address that doesn't exist. The page must not show code or settings.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-011: Key that signs logins is written in the code
+### SEC-010: Key that signs logins is written in the code
 
 | | |
 |---|---|
@@ -1291,7 +1313,7 @@ The security-relevant option is set explicitly to its safe value.
 
 'secret\_key' is set to a fixed value.
 
-- SEC-011-E1: code, api/app.py:20, SHA-256 `f31af2ddb3e439af`
+- SEC-010-E1: code, api/app.py:20, SHA-256 `bdf99babb24316d0`
 
 **Potential impact**
 
@@ -1301,11 +1323,21 @@ Anyone who reads the code can forge a login.
 
 Load the key from a secret manager and replace the exposed one.
 
+**How to fix it**
+
+1. Make a new random key of at least 32 bytes and read it from the environment.
+2. Refuse to start if it is missing. Don't fall back to a default.
+3. Expect every current login to end.
+
+**How to check the fix**
+
+Start the application without the setting. It has to stop with a clear message.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-012: Text from outsiders is placed in a script
+### SEC-011: Text from outsiders is placed in a script
 
 | | |
 |---|---|
@@ -1350,8 +1382,8 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 'github.event.pull\_request.title' is filled into the script before the shell reads it.
 
-- SEC-012-E1: code, .github/workflows/review.yml:12, SHA-256 `e75277cfb80f6d6f`
-- SEC-012-E2: scanner, OpenSecurityAudit rules (ci.injection), zizmor (template-injection), SHA-256 `7bd1f9225364a1f8`
+- SEC-011-E1: code, .github/workflows/review.yml:12, SHA-256 `912c9b21f17a7211`
+- SEC-011-E2: scanner, OpenSecurityAudit rules (ci.injection), zizmor (template-injection), SHA-256 `437e85996a77fab9`
 
 **Potential impact**
 
@@ -1361,11 +1393,19 @@ A crafted title, branch name or comment runs commands in the job.
 
 Pass the value through an environment variable and quote it.
 
+**How to fix it**
+
+1. Put the value in an env entry, and use it in the script as a quoted shell variable.
+
+**How to check the fix**
+
+Open a pull request with quotes and a dollar sign in the title. The job has to treat them as text.
+
 **Limitations and next verification**
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-013: All secrets are handed to one step
+### SEC-012: All secrets are handed to one step
 
 | | |
 |---|---|
@@ -1410,8 +1450,8 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 The script gets every secret of the repository. The 2026 npm worms added workflows like this.
 
-- SEC-013-E1: code, .github/workflows/review.yml:13, SHA-256 `27dbdbe0c0620e1c`
-- SEC-013-E2: scanner, OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets), SHA-256 `01fb7137876cbcf1`
+- SEC-012-E1: code, .github/workflows/review.yml:13, SHA-256 `ce759fd796bf94c3`
+- SEC-012-E2: scanner, OpenSecurityAudit rules (ci.secret-dump), zizmor (overprovisioned-secrets), SHA-256 `00001043c31c7047`
 
 **Potential impact**
 
@@ -1425,7 +1465,7 @@ Check who can trigger this workflow and which secrets and permissions it holds.
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-014: TLS certificate check is off
+### SEC-013: TLS certificate check is off
 
 | | |
 |---|---|
@@ -1470,8 +1510,8 @@ The security-relevant option is set explicitly to its safe value.
 
 The call accepts any certificate.
 
-- SEC-014-E1: code, api/app.py:144, SHA-256 `97d633da49f4107b`
-- SEC-014-E2: scanner, bandit (B501), python-patterns (py-tls-off), SHA-256 `4ef92c978f9a119e`
+- SEC-013-E1: code, api/app.py:144, SHA-256 `8dda4ae7acb68f03`
+- SEC-013-E2: scanner, bandit (B501), python-patterns (py-tls-off), SHA-256 `29d2502a02e1fc65`
 
 **Potential impact**
 
@@ -1481,11 +1521,20 @@ Someone on the network can read and change this traffic.
 
 Remove the setting, or trust your private CA's certificate.
 
+**How to fix it**
+
+1. Remove the setting.
+2. For a certificate authority of your own, add its certificate to the trusted ones.
+
+**How to check the fix**
+
+Connect to a server with a self-signed certificate. It has to fail.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-015: Security check allows access when it fails
+### SEC-014: Security check allows access when it fails
 
 | | |
 |---|---|
@@ -1530,7 +1579,7 @@ The security-relevant option is set explicitly to its safe value.
 
 When is\_admin\_allowed() hits an error, it returns True.
 
-- SEC-015-E1: code, api/app.py:131, SHA-256 `33ed6e3774aca73c`
+- SEC-014-E1: code, api/app.py:131, SHA-256 `4a2500a86398e0e4`
 
 **Potential impact**
 
@@ -1540,11 +1589,19 @@ An attacker who can cause an error gets in.
 
 Deny on every error.
 
+**How to fix it**
+
+1. Deny in the catch block, and write the error to the log.
+
+**How to check the fix**
+
+Make the check fail, for example by stopping its database. The answer has to be 401 or 503.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-016: Outside input picks a file path
+### SEC-015: Outside input picks a file path
 
 | | |
 |---|---|
@@ -1591,8 +1648,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches open() and nothing on the way makes it safe.
 
-- SEC-016-E1: code, api/app.py:75, SHA-256 `1fbadb068b5921a6`
-- SEC-016-E2: trace, 1 steps from the input to the call, SHA-256 `dc85a934eb284ab1`
+- SEC-015-E1: code, api/app.py:75, SHA-256 `d8698c5808cd2363`
+- SEC-015-E2: trace, 1 steps from the input to the call, SHA-256 `21a4a2fa2af2650f`
 
 **Potential impact**
 
@@ -1602,11 +1659,20 @@ The attacker reads or writes files outside the intended folder.
 
 Resolve the path and check that it stays inside the base folder, or map ids to file names.
 
+**How to fix it**
+
+1. Build the full path, resolve it, and check that it is still inside the allowed folder.
+2. Better: let the user pick an id, and look the file name up yourself.
+
+**How to check the fix**
+
+Ask for a name with ../ in it, plain and encoded. The answer has to be 400 or 404.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-017: XML parser follows external entities
+### SEC-016: XML parser follows external entities
 
 | | |
 |---|---|
@@ -1653,8 +1719,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.data)) reaches lxml.etree.fromstring() and nothing on the way makes it safe.
 
-- SEC-017-E1: code, api/app.py:53, SHA-256 `85eed887ceb74068`
-- SEC-017-E2: trace, 1 steps from the input to the call, SHA-256 `f5c99ae42e7409af`
+- SEC-016-E1: code, api/app.py:53, SHA-256 `d4bd25406438af2b`
+- SEC-016-E2: trace, 1 steps from the input to the call, SHA-256 `3af38e6cbb020100`
 
 **Potential impact**
 
@@ -1668,7 +1734,7 @@ Turn off entity resolution and DTDs in this parser.
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-018: Outside input is part of an LDAP filter
+### SEC-017: Outside input is part of an LDAP filter
 
 | | |
 |---|---|
@@ -1715,8 +1781,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches search\_s() and nothing on the way makes it safe.
 
-- SEC-018-E1: code, api/app.py:59, SHA-256 `c9a60cd8aeabda85`
-- SEC-018-E2: trace, 1 steps from the input to the call, SHA-256 `c110ccef8e7865a7`
+- SEC-017-E1: code, api/app.py:59, SHA-256 `04d0554023037c79`
+- SEC-017-E2: trace, 1 steps from the input to the call, SHA-256 `d295a2fae3513436`
 
 **Potential impact**
 
@@ -1730,7 +1796,7 @@ Escape the value for LDAP filters.
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-019: Outside input is part of an XPath query
+### SEC-018: Outside input is part of an XPath query
 
 | | |
 |---|---|
@@ -1777,8 +1843,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches xpath() and nothing on the way makes it safe.
 
-- SEC-019-E1: code, api/app.py:65, SHA-256 `ce5da76f3346c841`
-- SEC-019-E2: trace, 1 steps from the input to the call, SHA-256 `0c5a60724f940495`
+- SEC-018-E1: code, api/app.py:65, SHA-256 `a9f9f3457e818691`
+- SEC-018-E2: trace, 1 steps from the input to the call, SHA-256 `00f33462fb16dd64`
 
 **Potential impact**
 
@@ -1792,66 +1858,7 @@ Bind the value as an XPath variable.
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-020: Workflow weakness found by zizmor
-
-| | |
-|---|---|
-| Severity | high |
-| Confidence | high |
-| Validation | Potential vulnerability |
-| Domain | ci-cd |
-| CWE | CWE-829 (list version 5.1) |
-| Standards | A08:2025 |
-| File | `.github/workflows/old.yml:8` |
-| Symbol | not inside a named function |
-| Endpoint | none known |
-| Affected component | .github/workflows/old.yml |
-
-**What was found**
-
-execution of insecure workflow commands is enabled: insecure commands enabled here
-
-**Exact breakpoint** `.github/workflows/old.yml:8`
-
-`env:`
-
-The pipeline trusts input or code that an outsider can influence.
-
-**Attacker entry point and prerequisites**
-
-A pull request, issue, comment or third-party action. The ability to open a pull request or issue, or control of the action's repository.
-
-**How it could be exploited**
-
-The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.
-
-**How it was tested**
-
-Workflow file analysis. The code was read and not run. Sources: zizmor (insecure-commands).
-
-**Expected secure behavior**
-
-Untrusted input never reaches a shell, and jobs hold the smallest rights they need.
-
-**Observed behavior and evidence**
-
-execution of insecure workflow commands is enabled: insecure commands enabled here
-
-- SEC-020-E1: code, .github/workflows/old.yml:8, SHA-256 `0ed4074a602c95e1`
-
-**Potential impact**
-
-See the tool's own explanation in the evidence. The usual level for this rule is medium. It was changed because of what was seen in this place.
-
-**Recommended engineering investigation**
-
-Check who can trigger this workflow and which secrets and permissions it holds.
-
-**Limitations and next verification**
-
-Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
-
-### SEC-021: Link in an email is built from the Host header
+### SEC-019: Link in an email is built from the Host header
 
 | | |
 |---|---|
@@ -1896,7 +1903,7 @@ The security-relevant option is set explicitly to its safe value.
 
 The link takes its address from the request's Host header.
 
-- SEC-021-E1: code, api/app.py:106, SHA-256 `e0940ac32435105d`
+- SEC-019-E1: code, api/app.py:106, SHA-256 `60666aec597c073e`
 
 **Potential impact**
 
@@ -1910,7 +1917,7 @@ Build links from a configured address.
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-022: Password hashed with a fast function
+### SEC-020: Password hashed with a fast function
 
 | | |
 |---|---|
@@ -1945,7 +1952,7 @@ After a leak the attacker tries billions of guesses per second on ordinary hardw
 
 **How it was tested**
 
-Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run. Sources: python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash).
+Syntax-tree check. Also reported by OpenSecurityAudit rules. The code was read and not run. Sources: OpenSecurityAudit rules (auth.fast-hash), python-patterns (py-password-hash).
 
 **Expected secure behavior**
 
@@ -1955,8 +1962,8 @@ The security-relevant option is set explicitly to its safe value.
 
 hashlib.md5() is built for speed, so a leaked table can be guessed quickly.
 
-- SEC-022-E1: code, api/app.py:113, SHA-256 `6d38938c922914fb`
-- SEC-022-E2: scanner, python-patterns (py-password-hash), OpenSecurityAudit rules (auth.fast-hash), SHA-256 `02742a1138750599`
+- SEC-020-E1: code, api/app.py:113, SHA-256 `fd1946b77ff8ce1f`
+- SEC-020-E2: scanner, OpenSecurityAudit rules (auth.fast-hash), python-patterns (py-password-hash), SHA-256 `1100a422c4184c1d`
 
 **Potential impact**
 
@@ -1966,70 +1973,20 @@ Most passwords in a leaked table can be guessed quickly.
 
 Use argon2, scrypt or bcrypt.
 
+**How to fix it**
+
+1. Hash passwords with Argon2id, scrypt or bcrypt.
+2. Move the old ones at the next login.
+
+**How to check the fix**
+
+Look at a stored value. It has to start with the name of the new method.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-023: Server action without a login check
-
-| | |
-|---|---|
-| Severity | high |
-| Confidence | medium |
-| Validation | Potential vulnerability |
-| Domain | authentication |
-| CWE | CWE-306 (list version 5.1) |
-| Standards | A01:2025, API5:2023, ASVS 5.0.0: 8.2.1, 8.3.1 |
-| File | `app/actions.ts:15` |
-| Symbol | `removeTeam` |
-| Endpoint | `POST action:removeTeam` |
-| Affected component | app/actions.ts |
-
-**What was found**
-
-2 of 3 routes in this file check who is calling. POST action:removeTeam does not.
-
-**Exact breakpoint** `app/actions.ts:15`
-
-`export async function removeTeam(id: string) {`
-
-No login, role or ownership check was found for this operation.
-
-**Attacker entry point and prerequisites**
-
-The route POST action:removeTeam. No login check was seen on POST action:removeTeam, so perhaps only network access.
-
-**How it could be exploited**
-
-The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.
-
-**How it was tested**
-
-Route and access-control map from the syntax tree. The code was read and not run. Sources: OpenSecurityAudit rules (auth.server-action).
-
-**Expected secure behavior**
-
-The server checks who is calling, and that this caller may touch this object, on every request.
-
-**Observed behavior and evidence**
-
-2 of 3 routes in this file check who is calling. POST action:removeTeam does not.
-
-- SEC-023-E1: code, app/actions.ts:15, SHA-256 `823bed09df602311`
-
-**Potential impact**
-
-A server action is a public endpoint, even when no page links to it.
-
-**Recommended engineering investigation**
-
-Check the session and the rights inside the action.
-
-**Limitations and next verification**
-
-Static analysis can't know the business rule. Runtime proof needs two test identities. The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository. Next step: confirm it in a test system that you own.
-
-### SEC-024: Privileged workflow uses files from an untrusted run
+### SEC-021: Privileged workflow uses files from an untrusted run
 
 | | |
 |---|---|
@@ -2074,7 +2031,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 Job 'publish' takes files from the run that triggered it. A pull request may have made them.
 
-- SEC-024-E1: code, .github/workflows/after.yml:11, SHA-256 `e4dba940a480f49f`
+- SEC-021-E1: code, .github/workflows/after.yml:11, SHA-256 `4b4e081f63c90ba0`
 
 **Potential impact**
 
@@ -2088,7 +2045,7 @@ Check who can trigger this workflow and which secrets and permissions it holds.
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-025: Pull requests run on your own runner
+### SEC-022: Pull requests run on your own runner
 
 | | |
 |---|---|
@@ -2133,7 +2090,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 Job 'build' runs on your own machine when a pull request arrives.
 
-- SEC-025-E1: code, .github/workflows/review.yml:6, SHA-256 `030a3a08287e623e`
+- SEC-022-E1: code, .github/workflows/review.yml:6, SHA-256 `55e3db31b054d0d0`
 
 **Potential impact**
 
@@ -2147,7 +2104,77 @@ Check who can trigger this workflow and which secrets and permissions it holds.
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-026: Any website may call this API with cookies
+### SEC-023: Route changes data without a login check
+
+| | |
+|---|---|
+| Severity | high |
+| Confidence | low |
+| Validation | Potential vulnerability |
+| Domain | authentication |
+| CWE | CWE-306 (list version 5.1) |
+| Standards | A07:2025, API2:2023, ASVS 5.0.0: 8.2.1, 8.3.1 |
+| File | `api/app.py:46` |
+| Symbol | `load` |
+| Endpoint | `POST /load` |
+| Affected component | api/app.py |
+
+**What was found**
+
+Only 1 of 20 flask routes check who is calling, and 3 open ones change data. POST /load is the first. Decide for each one whether it is meant to be public.
+
+**Exact breakpoint** `api/app.py:46`
+
+`def load():`
+
+No login, role or ownership check was found for this operation.
+
+**Attacker entry point and prerequisites**
+
+The route POST /load. No login check was seen on POST /load, so perhaps only network access.
+
+**How it could be exploited**
+
+The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.
+
+Routes: `POST /load`, `POST /xml`, `POST /unpack`
+
+**How it was tested**
+
+Route and access-control map from the syntax tree. The code was read and not run. Sources: OpenSecurityAudit rules (auth.missing).
+
+**Expected secure behavior**
+
+The server checks who is calling, and that this caller may touch this object, on every request.
+
+**Observed behavior and evidence**
+
+Only 1 of 20 flask routes check who is calling, and 3 open ones change data. POST /load is the first. Decide for each one whether it is meant to be public.
+
+- SEC-023-E1: code, api/app.py:46, SHA-256 `f7d0acbe4e26d904`
+
+**Potential impact**
+
+Anyone who can reach the route can change data.
+
+**Recommended engineering investigation**
+
+Confirm whether a gateway, shared middleware or a database policy enforces this. If not, define the rule and where it belongs.
+
+**How to fix it**
+
+1. Put the login check in front of the whole router, and list the public routes by name.
+2. Check inside the handler that this user may do this.
+
+**How to check the fix**
+
+Call it without a login. The answer has to be 401.
+
+**Limitations and next verification**
+
+Static analysis can't know the business rule. Runtime proof needs two test identities. The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository. Next step: confirm it in a test system that you own.
+
+### SEC-024: Any website may call this API with cookies
 
 | | |
 |---|---|
@@ -2192,7 +2219,7 @@ The security-relevant option is set explicitly to its safe value.
 
 Origins are '\*' while credentials are allowed.
 
-- SEC-026-E1: code, api/app.py:21, SHA-256 `37344deacf635bf2`
+- SEC-024-E1: code, api/app.py:21, SHA-256 `2f12efc05eaa6e7c`
 
 **Potential impact**
 
@@ -2202,11 +2229,20 @@ A hostile page can act as a logged-in visitor.
 
 List the exact origins you trust.
 
+**How to fix it**
+
+1. List the sites that may call the API.
+2. Never send back the caller's origin unchecked.
+
+**How to check the fix**
+
+Send the header Origin: https&#58;//other.example. The answer must not allow it.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-027: Job token can write to everything
+### SEC-025: Job token can write to everything
 
 | | |
 |---|---|
@@ -2251,7 +2287,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 Every job gets write access to everything.
 
-- SEC-027-E1: code, .github/workflows/review.yml:3, SHA-256 `239313c6abd64bf9`
+- SEC-025-E1: code, .github/workflows/review.yml:3, SHA-256 `4454b85cddae4ee6`
 
 **Potential impact**
 
@@ -2265,7 +2301,7 @@ Check who can trigger this workflow and which secrets and permissions it holds.
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-028: Third-party action isn't fixed to a commit
+### SEC-026: Third-party action isn't fixed to a commit
 
 | | |
 |---|---|
@@ -2310,8 +2346,8 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 'example/deploy-action' is taken at 'main', which its owner can move at any time.
 
-- SEC-028-E1: code, .github/workflows/review.yml:11, SHA-256 `260b3644cdf7d427`
-- SEC-028-E2: scanner, OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses), SHA-256 `0d8c85986ec85e94`
+- SEC-026-E1: code, .github/workflows/review.yml:11, SHA-256 `5a391add44eb18bb`
+- SEC-026-E2: scanner, OpenSecurityAudit rules (ci.unpinned-action), zizmor (unpinned-uses), SHA-256 `4668b6b1586720c7`
 
 **Potential impact**
 
@@ -2321,70 +2357,16 @@ A moved tag runs new code with your secrets, as in the 2026 Trivy incident.
 
 Pin the full commit id.
 
-**Limitations and next verification**
+**How to fix it**
 
-Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
-
-### SEC-029: Pipeline loads configuration from elsewhere
-
-| | |
-|---|---|
-| Severity | medium |
-| Confidence | high |
-| Validation | Supported by strong code evidence |
-| Domain | ci-cd |
-| CWE | CWE-829 (list version 5.1) |
-| Standards | A03:2025, CICD-SEC-3 |
-| File | `.gitlab-ci.yml:2` |
-| Symbol | not inside a named function |
-| Endpoint | none known |
-| Affected component | .gitlab-ci.yml |
-
-**What was found**
-
-The pipeline loads a file from an address without an integrity hash.
-
-**Exact breakpoint** `.gitlab-ci.yml:2`
-
-`- remote: https://ci.example.net/shared.yml`
-
-The pipeline trusts input or code that an outsider can influence.
-
-**Attacker entry point and prerequisites**
-
-A pull request, issue, comment or third-party action. The ability to open a pull request or issue, or control of the action's repository.
-
-**How it could be exploited**
-
-The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.
-
-**How it was tested**
-
-Workflow file analysis. The code was read and not run. Sources: OpenSecurityAudit rules (ci.remote-include).
-
-**Expected secure behavior**
-
-Untrusted input never reaches a shell, and jobs hold the smallest rights they need.
-
-**Observed behavior and evidence**
-
-The pipeline loads a file from an address without an integrity hash.
-
-- SEC-029-E1: code, .gitlab-ci.yml:2, SHA-256 `546af9196aa08a6f`
-
-**Potential impact**
-
-Whoever controls that file controls your pipeline.
-
-**Recommended engineering investigation**
-
-Check who can trigger this workflow and which secrets and permissions it holds.
+1. Replace the tag with the full commit id and keep the version as a comment.
+2. Let Dependabot or Renovate raise it.
 
 **Limitations and next verification**
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-030: Outside input is placed in a page unescaped
+### SEC-027: Outside input is placed in a page unescaped
 
 | | |
 |---|---|
@@ -2431,8 +2413,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches the page returned by the view() and nothing on the way makes it safe.
 
-- SEC-030-E1: code, api/app.py:85, SHA-256 `6334957b46523e41`
-- SEC-030-E2: trace, 1 steps from the input to the call, SHA-256 `c3a0d1a77af5b61e`
+- SEC-027-E1: code, api/app.py:85, SHA-256 `cf73d38079d60d9e`
+- SEC-027-E2: trace, 1 steps from the input to the call, SHA-256 `623a165671df4d79`
 
 **Potential impact**
 
@@ -2442,11 +2424,21 @@ The attacker runs script in another user's browser and acts as them. The usual l
 
 Let the template engine escape it, or sanitise it with a known library.
 
+**How to fix it**
+
+1. Let the template engine escape the value, or set it as text (textContent).
+2. Where HTML has to be allowed, clean it with a maintained library.
+3. Add a content security policy without 'unsafe-inline' as a second line.
+
+**How to check the fix**
+
+Save &lt;b&gt;test&lt;/b&gt; as a value. The page has to show the characters and not bold text.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-031: Outside input picks where the visitor is sent
+### SEC-028: Outside input picks where the visitor is sent
 
 | | |
 |---|---|
@@ -2493,8 +2485,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches flask.redirect() and nothing on the way makes it safe.
 
-- SEC-031-E1: code, api/app.py:90, SHA-256 `82896735a2ac151d`
-- SEC-031-E2: trace, 1 steps from the input to the call, SHA-256 `0c5be6a1c3fb1e86`
+- SEC-028-E1: code, api/app.py:90, SHA-256 `909563dbe49fdc4f`
+- SEC-028-E2: trace, 1 steps from the input to the call, SHA-256 `a1d0771ae85c76db`
 
 **Potential impact**
 
@@ -2504,11 +2496,20 @@ A trusted link sends visitors to a fake site, or leaks a login code.
 
 Allow only paths on this site or a fixed list of hosts.
 
+**How to fix it**
+
+1. Accept only paths on your own site, or addresses from a list.
+2. Refuse values that start with // or a backslash.
+
+**How to check the fix**
+
+Send another site as the target. The visitor has to stay on yours.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-032: Outside input is compiled as a pattern
+### SEC-029: Outside input is compiled as a pattern
 
 | | |
 |---|---|
@@ -2555,8 +2556,8 @@ Outside input is bound as data, or checked against a fixed list, before it reach
 
 Outside input (web request (request.args)) reaches re.search() and nothing on the way makes it safe.
 
-- SEC-032-E1: code, api/app.py:70, SHA-256 `9d6c587e340b80af`
-- SEC-032-E2: trace, 1 steps from the input to the call, SHA-256 `27cbd2ba7d0be173`
+- SEC-029-E1: code, api/app.py:70, SHA-256 `befa9cc3aa86c60a`
+- SEC-029-E2: trace, 1 steps from the input to the call, SHA-256 `b30ba3a9d1fdb050`
 
 **Potential impact**
 
@@ -2566,11 +2567,20 @@ One crafted pattern can keep a worker busy for minutes.
 
 Escape the value, or use a plain text search.
 
+**How to fix it**
+
+1. Escape the value before it becomes part of a pattern.
+2. Limit its length, or use an engine without backtracking (RE2).
+
+**How to check the fix**
+
+Send a pattern that is slow on purpose to a test system. The answer has to come within a second.
+
 **Limitations and next verification**
 
 Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed. A check in a gateway, a framework setting or a database constraint outside this repository may already stop it. Next step: confirm it in a test system that you own.
 
-### SEC-033: No lockfile for this manifest
+### SEC-030: No lockfile for this manifest
 
 | | |
 |---|---|
@@ -2615,7 +2625,7 @@ Dependencies are locked, verified by hash and free of known flaws.
 
 package.json has dependencies, and none of package-lock.json, yarn.lock, pnpm-lock.yaml is in the repository.
 
-- SEC-033-E1: code, package.json:1, SHA-256 `3bf9e96a10d9b843`
+- SEC-030-E1: code, package.json:1, SHA-256 `20236d49a9dd528c`
 
 **Potential impact**
 
@@ -2625,11 +2635,20 @@ Each install can bring different code.
 
 Check whether the affected feature is used and plan the version change.
 
+**How to fix it**
+
+1. Create the lockfile and commit it.
+2. Install with the strict command in the pipeline (npm ci, uv sync --locked).
+
+**How to check the fix**
+
+Delete the install folder and run the strict command. It has to work without changing the lockfile.
+
 **Limitations and next verification**
 
 Version match only, unless reachability is stated. This isn't proof of an exploitable application. The vulnerable part may not be used by this application. Next step: confirm it in a test system that you own.
 
-### SEC-034: Login token never expires
+### SEC-031: Login token never expires
 
 | | |
 |---|---|
@@ -2656,7 +2675,7 @@ The safe option is not used at this call.
 
 **Attacker entry point and prerequisites**
 
-The route ANY /issue. Whatever this check on ANY /issue asks for: a check in the function or its dependencies.
+The route ANY /issue. Whatever this check on ANY /issue asks for: a check in the function.
 
 **How it could be exploited**
 
@@ -2674,7 +2693,7 @@ The security-relevant option is set explicitly to its safe value.
 
 The token is signed and no 'exp' claim is set nearby.
 
-- SEC-034-E1: code, api/app.py:100, SHA-256 `9a80b1540750a4ed`
+- SEC-031-E1: code, api/app.py:100, SHA-256 `0bb3dfbef1c37429`
 
 **Potential impact**
 
@@ -2684,11 +2703,19 @@ A stolen token works for ever.
 
 Set a short lifetime and a way to revoke.
 
+**How to fix it**
+
+1. Give login tokens a short life, such as 15 minutes, and use refresh tokens that you can revoke.
+
+**How to check the fix**
+
+Use a token after its time. The answer has to be 401.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-035: Predictable random value used for security
+### SEC-032: Predictable random value used for security
 
 | | |
 |---|---|
@@ -2733,7 +2760,7 @@ The security-relevant option is set explicitly to its safe value.
 
 random.random() is predictable, and the surrounding names suggest a token, code or key.
 
-- SEC-035-E1: code, api/app.py:105, SHA-256 `c15f36bc552a6c0a`
+- SEC-032-E1: code, api/app.py:105, SHA-256 `0b295a9f6349ff59`
 
 **Potential impact**
 
@@ -2743,72 +2770,74 @@ An attacker can guess the token, code or key.
 
 Use the platform's cryptographic random generator.
 
+**How to fix it**
+
+1. Use the system's secure generator: crypto.randomBytes, crypto.randomUUID, or Python's secrets.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-036: Login is checked only in Next.js middleware
+### SEC-033: Workflow runs with secrets when an outsider acts
 
 | | |
 |---|---|
 | Severity | medium |
 | Confidence | medium |
 | Validation | Potential vulnerability |
-| Domain | authentication |
-| CWE | CWE-863 (list version 5.1) |
-| Standards | A01:2025, ASVS 5.0.0: 8.3.1 |
-| File | `middleware.ts:4` |
+| Domain | ci-cd |
+| CWE | CWE-829 (list version 5.1) |
+| Standards | A08:2025, CICD-SEC-4 |
+| File | `.github/workflows/after.yml:3` |
 | Symbol | not inside a named function |
-| Endpoint | `POST /api/orders` |
-| Affected component | middleware.ts |
+| Endpoint | none known |
+| Affected component | .github/workflows/after.yml |
 
 **What was found**
 
-1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them.
+use of fundamentally insecure workflow trigger: workflow\_run is almost always used insecurely
 
-**Exact breakpoint** `middleware.ts:4`
+**Exact breakpoint** `.github/workflows/after.yml:3`
 
-`if (!request.cookies.get('session')) return NextResponse.redirect(new URL('/login', request.url));`
+`workflow_run:`
 
-No login, role or ownership check was found for this operation.
+The pipeline trusts input or code that an outsider can influence.
 
 **Attacker entry point and prerequisites**
 
-The route POST /api/orders. A network path to the route, and for ownership gaps any ordinary account.
+A pull request, issue, comment or third-party action. The ability to open a pull request or issue, or control of the action's repository.
 
 **How it could be exploited**
 
-The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.
-
-Routes: `POST /api/orders`
+The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.
 
 **How it was tested**
 
-Route and access-control map from the syntax tree. The code was read and not run. Sources: OpenSecurityAudit rules (auth.middleware-only).
+Workflow file analysis. The code was read and not run. Sources: zizmor (dangerous-triggers).
 
 **Expected secure behavior**
 
-The server checks who is calling, and that this caller may touch this object, on every request.
+Untrusted input never reaches a shell, and jobs hold the smallest rights they need.
 
 **Observed behavior and evidence**
 
-1 handlers that change data, such as POST /api/orders, have no login check of their own. Only this middleware stands in front of them.
+use of fundamentally insecure workflow trigger: workflow\_run is almost always used insecurely
 
-- SEC-036-E1: code, middleware.ts:4, SHA-256 `1b4b05a7f4f7e28d`
+- SEC-033-E1: code, .github/workflows/after.yml:3, SHA-256 `4e172d7db1fe060e`
 
 **Potential impact**
 
-Middleware bypasses such as CVE-2025-29927 leave the data open.
+The job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text.
 
 **Recommended engineering investigation**
 
-Check the session again in each route handler, server action or data function.
+Use pull\_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions.
 
 **Limitations and next verification**
 
-Static analysis can't know the business rule. Runtime proof needs two test identities. The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository. Next step: confirm it in a test system that you own.
+Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-037: Archive can write outside its folder
+### SEC-034: Archive can write outside its folder
 
 | | |
 |---|---|
@@ -2853,8 +2882,8 @@ The security-relevant option is set explicitly to its safe value.
 
 tarfile.extractall() has no filter. Python before 3.14 then follows ../ and links inside the archive.
 
-- SEC-037-E1: code, api/app.py:123, SHA-256 `810946679fc2b3ba`
-- SEC-037-E2: scanner, bandit (B202), python-patterns (py-tar-extract), SHA-256 `6492d018c703fc1c`
+- SEC-034-E1: code, api/app.py:123, SHA-256 `392f5e69e7711e43`
+- SEC-034-E2: scanner, bandit (B202), python-patterns (py-tar-extract), SHA-256 `360c70a004fcf75c`
 
 **Potential impact**
 
@@ -2868,7 +2897,7 @@ Pass filter='data'.
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-038: File made writable for everyone
+### SEC-035: File made writable for everyone
 
 | | |
 |---|---|
@@ -2913,7 +2942,7 @@ The security-relevant option is set explicitly to its safe value.
 
 Everybody may write to this file.
 
-- SEC-038-E1: code, api/app.py:124, SHA-256 `415a22177816f329`
+- SEC-035-E1: code, api/app.py:124, SHA-256 `827e5cad85aa8cff`
 
 **Potential impact**
 
@@ -2927,7 +2956,7 @@ Use the narrowest mode that works.
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-039: Workflow weakness found by zizmor
+### SEC-036: Workflow weakness found by zizmor
 
 | | |
 |---|---|
@@ -2972,7 +3001,7 @@ Untrusted input never reaches a shell, and jobs hold the smallest rights they ne
 
 credential persistence through GitHub Actions artifacts: does not set persist-credentials: false
 
-- SEC-039-E1: code, .github/workflows/review.yml:8, SHA-256 `1f1a8a27e93cd9aa`
+- SEC-036-E1: code, .github/workflows/review.yml:8, SHA-256 `283511f1d4552404`
 
 **Potential impact**
 
@@ -2986,7 +3015,7 @@ Check who can trigger this workflow and which secrets and permissions it holds.
 
 Only the workflow file was read. Organisation settings, environments and runner setup are not visible. Repository or organisation settings may restrict who can trigger it. Next step: confirm it in a test system that you own.
 
-### SEC-040: Password or token is written to the log
+### SEC-037: Password or token is written to the log
 
 | | |
 |---|---|
@@ -3031,7 +3060,7 @@ The security-relevant option is set explicitly to its safe value.
 
 A value named like a credential is written to the log.
 
-- SEC-040-E1: code, api/app.py:114, SHA-256 `8b4a0671b574a5ed`
+- SEC-037-E1: code, api/app.py:114, SHA-256 `dd5bb32574a55b40`
 
 **Potential impact**
 
@@ -3041,11 +3070,16 @@ Everyone with log access gets the credential.
 
 Log an id instead.
 
+**How to fix it**
+
+1. Log an id or the last four characters.
+2. Clean the old logs, and replace the credential if others could read them.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-041: Internal error text is sent to the caller
+### SEC-038: Internal error text is sent to the caller
 
 | | |
 |---|---|
@@ -3090,7 +3124,7 @@ The security-relevant option is set explicitly to its safe value.
 
 The view returns the exception text.
 
-- SEC-041-E1: code, api/app.py:152, SHA-256 `ef6b7ebf2c7b50ce`
+- SEC-038-E1: code, api/app.py:152, SHA-256 `fa71cb643a009bdd`
 
 **Potential impact**
 
@@ -3100,11 +3134,19 @@ Attackers learn table names, paths and versions.
 
 Log the detail and return a general message.
 
+**How to fix it**
+
+1. Send a general text and an error id. Write the detail to the log.
+
+**How to check the fix**
+
+Cause an error. The answer must not name tables, files or versions.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-042: Login cookie readable by page scripts
+### SEC-039: Login cookie readable by page scripts
 
 | | |
 |---|---|
@@ -3149,7 +3191,7 @@ The security-relevant option is set explicitly to its safe value.
 
 Cookie 'session\_token' looks like a login cookie and httponly is not set.
 
-- SEC-042-E1: code, api/app.py:116, SHA-256 `115473c7cf1fe0c8`
+- SEC-039-E1: code, api/app.py:116, SHA-256 `bcc69e0cc3a0a996`
 
 **Potential impact**
 
@@ -3159,11 +3201,19 @@ One script injection is enough to steal the session.
 
 Set HttpOnly.
 
+**How to fix it**
+
+1. Set HttpOnly, Secure and SameSite on the login cookie.
+
+**How to check the fix**
+
+Type document.cookie in the browser console. The login cookie must not be listed.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-043: Login cookie also sent over plain HTTP
+### SEC-040: Login cookie also sent over plain HTTP
 
 | | |
 |---|---|
@@ -3208,7 +3258,7 @@ The security-relevant option is set explicitly to its safe value.
 
 Cookie 'session\_token' looks like a login cookie and secure is not set.
 
-- SEC-043-E1: code, api/app.py:116, SHA-256 `b56bc33b2ab33f95`
+- SEC-040-E1: code, api/app.py:116, SHA-256 `8731e4679fd2b04a`
 
 **Potential impact**
 
@@ -3222,7 +3272,7 @@ Set Secure.
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-044: Race on a temporary file
+### SEC-041: Race on a temporary file
 
 | | |
 |---|---|
@@ -3267,8 +3317,8 @@ The security-relevant option is set explicitly to its safe value.
 
 mktemp() returns a name without creating the file.
 
-- SEC-044-E1: code, api/app.py:122, SHA-256 `3756666a1a19966c`
-- SEC-044-E2: scanner, bandit (B306), python-patterns (py-mktemp), SHA-256 `1117bbd2ab450de5`
+- SEC-041-E1: code, api/app.py:122, SHA-256 `acac885d9ae18974`
+- SEC-041-E2: scanner, bandit (B306), python-patterns (py-mktemp), SHA-256 `7da5618c40c84650`
 
 **Potential impact**
 
@@ -3282,7 +3332,7 @@ Use a function that creates and opens the file in one step.
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-045: Login route without a visible attempt limit
+### SEC-042: Login route without a visible attempt limit
 
 | | |
 |---|---|
@@ -3327,7 +3377,7 @@ The security-relevant option is set explicitly to its safe value.
 
 ANY /token checks a login, and nothing in the repository limits attempts.
 
-- SEC-045-E1: code, api/app.py:94, SHA-256 `bffb5d8b71dcddba`
+- SEC-042-E1: code, api/app.py:94, SHA-256 `279c2e24151f0733`
 
 **Potential impact**
 
@@ -3337,11 +3387,19 @@ Passwords can be guessed at full speed.
 
 Look for a limit in the gateway. If there is none, add one per account and per address.
 
+**How to fix it**
+
+1. Limit attempts for each account and for each address, in a store that all servers share.
+
+**How to check the fix**
+
+Try a wrong password 20 times. Later tries have to get 429.
+
 **Limitations and next verification**
 
 Judged from this call and the code around it. It may be development-only code, or the value may be harmless in this place. Next step: confirm it in a test system that you own.
 
-### SEC-046: Error in a security function is ignored
+### SEC-043: Error in a security function is ignored
 
 | | |
 |---|---|
@@ -3386,7 +3444,7 @@ The security-relevant option is set explicitly to its safe value.
 
 verify\_signature() ignores its errors.
 
-- SEC-046-E1: code, api/app.py:138, SHA-256 `679a3ac92dcce208`
+- SEC-043-E1: code, api/app.py:138, SHA-256 `1be21088c2933040`
 
 **Potential impact**
 
@@ -3405,18 +3463,16 @@ Judged from this call and the code around it. It may be development-only code, o
 0 packages: none with a fixed version.
 
 - SEC-002 Privileged workflow runs a stranger's code: `.github/workflows/review.yml:10`
-- SEC-008 Privileged workflow runs a stranger's code: `.github/workflows/after.yml:3`
-- SEC-012 Text from outsiders is placed in a script: `.github/workflows/review.yml:12`
-- SEC-013 All secrets are handed to one step: `.github/workflows/review.yml:13`
-- SEC-014 TLS certificate check is off: `api/app.py:144`
-- SEC-020 Workflow weakness found by zizmor: `.github/workflows/old.yml:8`
-- SEC-024 Privileged workflow uses files from an untrusted run: `.github/workflows/after.yml:11`
-- SEC-025 Pull requests run on your own runner: `.github/workflows/review.yml:6`
-- SEC-027 Job token can write to everything: `.github/workflows/review.yml:3`
-- SEC-028 Third-party action isn't fixed to a commit: `.github/workflows/review.yml:11`
-- SEC-029 Pipeline loads configuration from elsewhere: `.gitlab-ci.yml:2`
-- SEC-033 No lockfile for this manifest: `package.json:1`
-- SEC-039 Workflow weakness found by zizmor: `.github/workflows/review.yml:8`
+- SEC-011 Text from outsiders is placed in a script: `.github/workflows/review.yml:12`
+- SEC-012 All secrets are handed to one step: `.github/workflows/review.yml:13`
+- SEC-013 TLS certificate check is off: `api/app.py:144`
+- SEC-021 Privileged workflow uses files from an untrusted run: `.github/workflows/after.yml:11`
+- SEC-022 Pull requests run on your own runner: `.github/workflows/review.yml:6`
+- SEC-025 Job token can write to everything: `.github/workflows/review.yml:3`
+- SEC-026 Third-party action isn't fixed to a commit: `.github/workflows/review.yml:11`
+- SEC-030 No lockfile for this manifest: `package.json:1`
+- SEC-033 Workflow runs with secrets when an outsider acts: `.github/workflows/after.yml:3`
+- SEC-036 Workflow weakness found by zizmor: `.github/workflows/review.yml:8`
 
 The full package list is in sbom.cdx.json (CycloneDX 1.7).
 
@@ -3441,8 +3497,9 @@ No earlier decisions were given.
 
 For a person to look at:
 
-- SEC-039 (Workflow weakness found by zizmor, .github/workflows/review.yml:8): Check who can trigger this workflow and which secrets and permissions it holds.
-- SEC-040 (Password or token is written to the log, api/app.py:114): Log an id instead.
+- SEC-023 (Route changes data without a login check, api/app.py:46): Confirm whether a gateway, shared middleware or a database policy enforces this. If not, define the rule and where it belongs.
+- SEC-036 (Workflow weakness found by zizmor, .github/workflows/review.yml:8): Check who can trigger this workflow and which secrets and permissions it holds.
+- SEC-037 (Password or token is written to the log, api/app.py:114): Log an id instead.
 
 ## 12. Prioritized Engineering Investigation Roadmap and Final Assessment
 
@@ -3458,51 +3515,48 @@ For a person to look at:
 
 ### Next
 
-- Outside input picks the address the server calls (SEC-009): Allow only fixed hosts, check the resolved address, and don't follow redirects.
-- Debug mode is on (SEC-010): Read the flag from the environment and default to off.
-- Key that signs logins is written in the code (SEC-011): Load the key from a secret manager and replace the exposed one.
-- Text from outsiders is placed in a script (SEC-012): Pass the value through an environment variable and quote it.
-- All secrets are handed to one step (SEC-013): Check who can trigger this workflow and which secrets and permissions it holds.
-- TLS certificate check is off (SEC-014): Remove the setting, or trust your private CA's certificate.
-- Security check allows access when it fails (SEC-015): Deny on every error.
-- Outside input picks a file path (SEC-016): Resolve the path and check that it stays inside the base folder, or map ids to file names.
-- XML parser follows external entities (SEC-017): Turn off entity resolution and DTDs in this parser.
-- Outside input is part of an LDAP filter (SEC-018): Escape the value for LDAP filters.
-- Outside input is part of an XPath query (SEC-019): Bind the value as an XPath variable.
+- Outside input picks the address the server calls (SEC-008): Allow only fixed hosts, check the resolved address, and don't follow redirects.
+- Debug mode is on (SEC-009): Read the flag from the environment and default to off.
+- Key that signs logins is written in the code (SEC-010): Load the key from a secret manager and replace the exposed one.
+- Text from outsiders is placed in a script (SEC-011): Pass the value through an environment variable and quote it.
+- All secrets are handed to one step (SEC-012): Check who can trigger this workflow and which secrets and permissions it holds.
+- TLS certificate check is off (SEC-013): Remove the setting, or trust your private CA's certificate.
+- Security check allows access when it fails (SEC-014): Deny on every error.
+- Outside input picks a file path (SEC-015): Resolve the path and check that it stays inside the base folder, or map ids to file names.
+- XML parser follows external entities (SEC-016): Turn off entity resolution and DTDs in this parser.
+- Outside input is part of an LDAP filter (SEC-017): Escape the value for LDAP filters.
+- Outside input is part of an XPath query (SEC-018): Bind the value as an XPath variable.
 
 ### Then confirm
 
-- Privileged workflow runs a stranger's code (SEC-008): Check who can trigger this workflow and which secrets and permissions it holds.
-- Workflow weakness found by zizmor (SEC-020): Check who can trigger this workflow and which secrets and permissions it holds.
-- Link in an email is built from the Host header (SEC-021): Build links from a configured address.
-- Password hashed with a fast function (SEC-022): Use argon2, scrypt or bcrypt.
-- Server action without a login check (SEC-023): Check the session and the rights inside the action.
-- Privileged workflow uses files from an untrusted run (SEC-024): Check who can trigger this workflow and which secrets and permissions it holds.
-- Pull requests run on your own runner (SEC-025): Check who can trigger this workflow and which secrets and permissions it holds.
+- Link in an email is built from the Host header (SEC-019): Build links from a configured address.
+- Password hashed with a fast function (SEC-020): Use argon2, scrypt or bcrypt.
+- Privileged workflow uses files from an untrusted run (SEC-021): Check who can trigger this workflow and which secrets and permissions it holds.
+- Pull requests run on your own runner (SEC-022): Check who can trigger this workflow and which secrets and permissions it holds.
+- Route changes data without a login check (SEC-023): Confirm whether a gateway, shared middleware or a database policy enforces this. If not, define the rule and where it belongs.
 
 ### Later
 
-- Any website may call this API with cookies (SEC-026): List the exact origins you trust.
-- Job token can write to everything (SEC-027): Check who can trigger this workflow and which secrets and permissions it holds.
-- Third-party action isn't fixed to a commit (SEC-028): Pin the full commit id.
-- Pipeline loads configuration from elsewhere (SEC-029): Check who can trigger this workflow and which secrets and permissions it holds.
-- Outside input is placed in a page unescaped (SEC-030): Let the template engine escape it, or sanitise it with a known library.
-- Outside input picks where the visitor is sent (SEC-031): Allow only paths on this site or a fixed list of hosts.
-- Outside input is compiled as a pattern (SEC-032): Escape the value, or use a plain text search.
-- No lockfile for this manifest (SEC-033): Check whether the affected feature is used and plan the version change.
-- Login token never expires (SEC-034): Set a short lifetime and a way to revoke.
-- Predictable random value used for security (SEC-035): Use the platform's cryptographic random generator.
-- Login is checked only in Next.js middleware (SEC-036): Check the session again in each route handler, server action or data function.
-- Archive can write outside its folder (SEC-037): Pass filter='data'.
-- File made writable for everyone (SEC-038): Use the narrowest mode that works.
-- Workflow weakness found by zizmor (SEC-039): Check who can trigger this workflow and which secrets and permissions it holds.
-- Password or token is written to the log (SEC-040): Log an id instead.
-- Internal error text is sent to the caller (SEC-041): Log the detail and return a general message.
-- Login cookie readable by page scripts (SEC-042): Set HttpOnly.
-- Login cookie also sent over plain HTTP (SEC-043): Set Secure.
-- Race on a temporary file (SEC-044): Use a function that creates and opens the file in one step.
-- Login route without a visible attempt limit (SEC-045): Look for a limit in the gateway. If there is none, add one per account and per address.
-- Error in a security function is ignored (SEC-046): Handle or log the error, and deny.
+- Any website may call this API with cookies (SEC-024): List the exact origins you trust.
+- Job token can write to everything (SEC-025): Check who can trigger this workflow and which secrets and permissions it holds.
+- Third-party action isn't fixed to a commit (SEC-026): Pin the full commit id.
+- Outside input is placed in a page unescaped (SEC-027): Let the template engine escape it, or sanitise it with a known library.
+- Outside input picks where the visitor is sent (SEC-028): Allow only paths on this site or a fixed list of hosts.
+- Outside input is compiled as a pattern (SEC-029): Escape the value, or use a plain text search.
+- No lockfile for this manifest (SEC-030): Check whether the affected feature is used and plan the version change.
+- Login token never expires (SEC-031): Set a short lifetime and a way to revoke.
+- Predictable random value used for security (SEC-032): Use the platform's cryptographic random generator.
+- Workflow runs with secrets when an outsider acts (SEC-033): Use pull\_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions.
+- Archive can write outside its folder (SEC-034): Pass filter='data'.
+- File made writable for everyone (SEC-035): Use the narrowest mode that works.
+- Workflow weakness found by zizmor (SEC-036): Check who can trigger this workflow and which secrets and permissions it holds.
+- Password or token is written to the log (SEC-037): Log an id instead.
+- Internal error text is sent to the caller (SEC-038): Log the detail and return a general message.
+- Login cookie readable by page scripts (SEC-039): Set HttpOnly.
+- Login cookie also sent over plain HTTP (SEC-040): Set Secure.
+- Race on a temporary file (SEC-041): Use a function that creates and opens the file in one step.
+- Login route without a visible attempt limit (SEC-042): Look for a limit in the gateway. If there is none, add one per account and per address.
+- Error in a security function is ignored (SEC-043): Handle or log the error, and deny.
 
 ### Final assessment
 

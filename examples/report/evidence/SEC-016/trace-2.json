@@ -1,13 +1,13 @@
 {
   "finding": "SEC-016",
-  "rule": "inj.path",
+  "rule": "inj.xxe",
   "kind": "trace",
   "steps": [
     {
       "file": "api/app.py",
-      "line": 75,
-      "note": "web request (request.args)",
-      "code": "return open(\"/srv/files/\" + request.args[\"name\"]).read()"
+      "line": 53,
+      "note": "web request (request.data)",
+      "code": "return etree.fromstring(request.data, parser).tag"
     }
   ]
 }

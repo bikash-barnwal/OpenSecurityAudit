@@ -1,5 +1,5 @@
 {
-  "finding": "SEC-032",
+  "finding": "SEC-029",
   "rule": "inj.regex",
   "kind": "trace",
   "steps": [

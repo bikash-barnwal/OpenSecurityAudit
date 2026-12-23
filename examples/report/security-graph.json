@@ -232,41 +232,6 @@
       "line": 148
     },
     {
-      "id": "route:POST action:rename",
-      "type": "Route",
-      "label": "POST action:rename",
-      "file": "app/actions.ts",
-      "line": 5
-    },
-    {
-      "id": "route:POST action:invite",
-      "type": "Route",
-      "label": "POST action:invite",
-      "file": "app/actions.ts",
-      "line": 10
-    },
-    {
-      "id": "route:POST action:removeTeam",
-      "type": "Route",
-      "label": "POST action:removeTeam",
-      "file": "app/actions.ts",
-      "line": 15
-    },
-    {
-      "id": "route:GET /api/orders",
-      "type": "Route",
-      "label": "GET /api/orders",
-      "file": "app/api/orders/route.ts",
-      "line": 3
-    },
-    {
-      "id": "route:POST /api/orders",
-      "type": "Route",
-      "label": "POST /api/orders",
-      "file": "app/api/orders/route.ts",
-      "line": 7
-    },
-    {
       "id": "finding:SEC-001",
       "type": "Finding",
       "label": "SEC-001 Token signature is not checked",
@@ -318,133 +283,126 @@
     {
       "id": "finding:SEC-008",
       "type": "Finding",
-      "label": "SEC-008 Privileged workflow runs a stranger's code",
-      "file": ".github/workflows/after.yml",
-      "line": 3
-    },
-    {
-      "id": "finding:SEC-009",
-      "type": "Finding",
-      "label": "SEC-009 Outside input picks the address the server calls",
+      "label": "SEC-008 Outside input picks the address the server calls",
       "file": "api/app.py",
       "line": 80
     },
     {
-      "id": "finding:SEC-010",
+      "id": "finding:SEC-009",
       "type": "Finding",
-      "label": "SEC-010 Debug mode is on",
+      "label": "SEC-009 Debug mode is on",
       "file": "api/app.py",
       "line": 156
     },
     {
-      "id": "finding:SEC-011",
+      "id": "finding:SEC-010",
       "type": "Finding",
-      "label": "SEC-011 Key that signs logins is written in the code",
+      "label": "SEC-010 Key that signs logins is written in the code",
       "file": "api/app.py",
       "line": 20
     },
     {
-      "id": "finding:SEC-012",
+      "id": "finding:SEC-011",
       "type": "Finding",
-      "label": "SEC-012 Text from outsiders is placed in a script",
+      "label": "SEC-011 Text from outsiders is placed in a script",
       "file": ".github/workflows/review.yml",
       "line": 12
     },
     {
-      "id": "finding:SEC-013",
+      "id": "finding:SEC-012",
       "type": "Finding",
-      "label": "SEC-013 All secrets are handed to one step",
+      "label": "SEC-012 All secrets are handed to one step",
       "file": ".github/workflows/review.yml",
       "line": 13
     },
     {
-      "id": "finding:SEC-015",
+      "id": "finding:SEC-014",
       "type": "Finding",
-      "label": "SEC-015 Security check allows access when it fails",
+      "label": "SEC-014 Security check allows access when it fails",
       "file": "api/app.py",
       "line": 131
     },
     {
-      "id": "finding:SEC-016",
+      "id": "finding:SEC-015",
       "type": "Finding",
-      "label": "SEC-016 Outside input picks a file path",
+      "label": "SEC-015 Outside input picks a file path",
       "file": "api/app.py",
       "line": 75
     },
     {
-      "id": "finding:SEC-017",
+      "id": "finding:SEC-016",
       "type": "Finding",
-      "label": "SEC-017 XML parser follows external entities",
+      "label": "SEC-016 XML parser follows external entities",
       "file": "api/app.py",
       "line": 53
     },
     {
-      "id": "finding:SEC-021",
+      "id": "finding:SEC-019",
       "type": "Finding",
-      "label": "SEC-021 Link in an email is built from the Host header",
+      "label": "SEC-019 Link in an email is built from the Host header",
       "file": "api/app.py",
       "line": 106
     },
     {
-      "id": "finding:SEC-022",
+      "id": "finding:SEC-020",
       "type": "Finding",
-      "label": "SEC-022 Password hashed with a fast function",
+      "label": "SEC-020 Password hashed with a fast function",
       "file": "api/app.py",
       "line": 113
     },
     {
-      "id": "finding:SEC-023",
+      "id": "finding:SEC-021",
       "type": "Finding",
-      "label": "SEC-023 Server action without a login check",
-      "file": "app/actions.ts",
-      "line": 15
-    },
-    {
-      "id": "finding:SEC-024",
-      "type": "Finding",
-      "label": "SEC-024 Privileged workflow uses files from an untrusted run",
+      "label": "SEC-021 Privileged workflow uses files from an untrusted run",
       "file": ".github/workflows/after.yml",
       "line": 11
     },
     {
-      "id": "finding:SEC-025",
+      "id": "finding:SEC-022",
       "type": "Finding",
-      "label": "SEC-025 Pull requests run on your own runner",
+      "label": "SEC-022 Pull requests run on your own runner",
       "file": ".github/workflows/review.yml",
       "line": 6
     },
     {
-      "id": "finding:SEC-026",
+      "id": "finding:SEC-023",
       "type": "Finding",
-      "label": "SEC-026 Any website may call this API with cookies",
+      "label": "SEC-023 Route changes data without a login check",
+      "file": "api/app.py",
+      "line": 46
+    },
+    {
+      "id": "finding:SEC-024",
+      "type": "Finding",
+      "label": "SEC-024 Any website may call this API with cookies",
       "file": "api/app.py",
       "line": 21
     },
     {
-      "id": "finding:SEC-027",
+      "id": "finding:SEC-025",
       "type": "Finding",
-      "label": "SEC-027 Job token can write to everything",
+      "label": "SEC-025 Job token can write to everything",
       "file": ".github/workflows/review.yml",
       "line": 3
     },
     {
-      "id": "finding:SEC-030",
+      "id": "finding:SEC-027",
       "type": "Finding",
-      "label": "SEC-030 Outside input is placed in a page unescaped",
+      "label": "SEC-027 Outside input is placed in a page unescaped",
       "file": "api/app.py",
       "line": 85
     },
     {
-      "id": "finding:SEC-037",
+      "id": "finding:SEC-034",
       "type": "Finding",
-      "label": "SEC-037 Archive can write outside its folder",
+      "label": "SEC-034 Archive can write outside its folder",
       "file": "api/app.py",
       "line": 123
     },
     {
-      "id": "finding:SEC-042",
+      "id": "finding:SEC-039",
       "type": "Finding",
-      "label": "SEC-042 Login cookie readable by page scripts",
+      "label": "SEC-039 Login cookie readable by page scripts",
       "file": "api/app.py",
       "line": 116
     }
@@ -571,36 +529,6 @@
       "note": "ANY /broken can be reached from the internet"
     },
     {
-      "source": "entry:internet",
-      "target": "route:POST action:rename",
-      "provenance": "unverified_assumption",
-      "note": "POST action:rename can be reached from the internet"
-    },
-    {
-      "source": "entry:internet",
-      "target": "route:POST action:invite",
-      "provenance": "unverified_assumption",
-      "note": "POST action:invite can be reached from the internet"
-    },
-    {
-      "source": "entry:internet",
-      "target": "route:POST action:removeTeam",
-      "provenance": "unverified_assumption",
-      "note": "POST action:removeTeam can be reached from the internet"
-    },
-    {
-      "source": "entry:internet",
-      "target": "route:GET /api/orders",
-      "provenance": "unverified_assumption",
-      "note": "GET /api/orders can be reached from the internet"
-    },
-    {
-      "source": "entry:internet",
-      "target": "route:POST /api/orders",
-      "provenance": "unverified_assumption",
-      "note": "POST /api/orders can be reached from the internet"
-    },
-    {
       "source": "route:ANY /token",
       "target": "finding:SEC-001",
       "provenance": "static_proven",
@@ -685,91 +613,91 @@
       "note": ""
     },
     {
-      "source": "entry:contributor",
-      "target": "finding:SEC-008",
-      "provenance": "unverified_assumption",
-      "note": "Outsiders may open pull requests or issues"
-    },
-    {
-      "source": "finding:SEC-008",
-      "target": "state:pipeline",
-      "provenance": "unverified_assumption",
-      "note": "SEC-008 is real: potential vulnerability"
-    },
-    {
       "source": "route:ANY /fetch",
-      "target": "finding:SEC-009",
+      "target": "finding:SEC-008",
       "provenance": "static_proven",
       "note": ""
     },
     {
-      "source": "finding:SEC-009",
+      "source": "finding:SEC-008",
       "target": "state:internal",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "entry:internet",
-      "target": "finding:SEC-010",
+      "target": "finding:SEC-009",
       "provenance": "unverified_assumption",
       "note": "The code at api/app.py:156 can be reached from outside"
     },
     {
-      "source": "finding:SEC-010",
+      "source": "finding:SEC-009",
       "target": "state:commands",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "entry:reader",
-      "target": "finding:SEC-011",
+      "target": "finding:SEC-010",
       "provenance": "unverified_assumption",
       "note": "Someone unwanted can read the repository or a copy"
     },
     {
-      "source": "finding:SEC-011",
+      "source": "finding:SEC-010",
       "target": "state:account",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "entry:contributor",
-      "target": "finding:SEC-012",
+      "target": "finding:SEC-011",
       "provenance": "unverified_assumption",
       "note": "Outsiders may open pull requests or issues"
     },
     {
-      "source": "finding:SEC-012",
+      "source": "finding:SEC-011",
       "target": "state:pipeline",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "state:pipeline",
-      "target": "finding:SEC-013",
+      "target": "finding:SEC-012",
       "provenance": "config_inferred",
       "note": "The affected parts run together with .github/workflows/review.yml"
     },
     {
-      "source": "finding:SEC-013",
+      "source": "finding:SEC-012",
       "target": "state:cloud",
       "provenance": "config_inferred",
       "note": ""
     },
     {
       "source": "entry:internet",
-      "target": "finding:SEC-015",
+      "target": "finding:SEC-014",
       "provenance": "unverified_assumption",
       "note": "The code at api/app.py:131 can be reached from outside"
     },
     {
-      "source": "finding:SEC-015",
+      "source": "finding:SEC-014",
       "target": "state:account",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "route:ANY /file",
+      "target": "finding:SEC-015",
+      "provenance": "static_proven",
+      "note": ""
+    },
+    {
+      "source": "finding:SEC-015",
+      "target": "state:files",
+      "provenance": "static_proven",
+      "note": ""
+    },
+    {
+      "source": "route:POST /xml",
       "target": "finding:SEC-016",
       "provenance": "static_proven",
       "note": ""
@@ -781,43 +709,55 @@
       "note": ""
     },
     {
-      "source": "route:POST /xml",
-      "target": "finding:SEC-017",
-      "provenance": "static_proven",
-      "note": ""
-    },
-    {
-      "source": "finding:SEC-017",
-      "target": "state:files",
-      "provenance": "static_proven",
-      "note": ""
-    },
-    {
       "source": "route:ANY /reset",
-      "target": "finding:SEC-021",
+      "target": "finding:SEC-019",
       "provenance": "static_proven",
       "note": ""
     },
     {
-      "source": "finding:SEC-021",
+      "source": "finding:SEC-019",
       "target": "state:account",
       "provenance": "unverified_assumption",
-      "note": "SEC-021 is real: potential vulnerability"
+      "note": "SEC-019 is real: potential vulnerability"
     },
     {
       "source": "state:database",
-      "target": "finding:SEC-022",
+      "target": "finding:SEC-020",
       "provenance": "config_inferred",
       "note": "The affected parts run together with api/app.py"
     },
     {
-      "source": "finding:SEC-022",
+      "source": "finding:SEC-020",
       "target": "state:account",
       "provenance": "config_inferred",
       "note": ""
     },
     {
-      "source": "route:POST action:removeTeam",
+      "source": "entry:contributor",
+      "target": "finding:SEC-021",
+      "provenance": "unverified_assumption",
+      "note": "Outsiders may open pull requests or issues"
+    },
+    {
+      "source": "finding:SEC-021",
+      "target": "state:pipeline",
+      "provenance": "unverified_assumption",
+      "note": "SEC-021 is real: potential vulnerability"
+    },
+    {
+      "source": "entry:contributor",
+      "target": "finding:SEC-022",
+      "provenance": "unverified_assumption",
+      "note": "Outsiders may open pull requests or issues"
+    },
+    {
+      "source": "finding:SEC-022",
+      "target": "state:pipeline",
+      "provenance": "unverified_assumption",
+      "note": "SEC-022 is real: potential vulnerability"
+    },
+    {
+      "source": "route:POST /load",
       "target": "finding:SEC-023",
       "provenance": "static_proven",
       "note": ""
@@ -829,85 +769,61 @@
       "note": "SEC-023 is real: potential vulnerability"
     },
     {
-      "source": "entry:contributor",
-      "target": "finding:SEC-024",
-      "provenance": "unverified_assumption",
-      "note": "Outsiders may open pull requests or issues"
-    },
-    {
-      "source": "finding:SEC-024",
-      "target": "state:pipeline",
-      "provenance": "unverified_assumption",
-      "note": "SEC-024 is real: potential vulnerability"
-    },
-    {
-      "source": "entry:contributor",
-      "target": "finding:SEC-025",
-      "provenance": "unverified_assumption",
-      "note": "Outsiders may open pull requests or issues"
-    },
-    {
-      "source": "finding:SEC-025",
-      "target": "state:pipeline",
-      "provenance": "unverified_assumption",
-      "note": "SEC-025 is real: potential vulnerability"
-    },
-    {
       "source": "entry:internet",
-      "target": "finding:SEC-026",
+      "target": "finding:SEC-024",
       "provenance": "unverified_assumption",
       "note": "The code at api/app.py:21 can be reached from outside"
     },
     {
-      "source": "finding:SEC-026",
+      "source": "finding:SEC-024",
       "target": "state:account",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "state:pipeline",
-      "target": "finding:SEC-027",
+      "target": "finding:SEC-025",
       "provenance": "config_inferred",
       "note": "The affected parts run together with .github/workflows/review.yml"
     },
     {
-      "source": "finding:SEC-027",
+      "source": "finding:SEC-025",
       "target": "state:admin",
       "provenance": "config_inferred",
       "note": ""
     },
     {
       "source": "route:ANY /greet",
-      "target": "finding:SEC-030",
+      "target": "finding:SEC-027",
       "provenance": "static_proven",
       "note": ""
     },
     {
-      "source": "finding:SEC-030",
+      "source": "finding:SEC-027",
       "target": "state:script",
       "provenance": "static_proven",
       "note": ""
     },
     {
       "source": "route:POST /unpack",
-      "target": "finding:SEC-037",
+      "target": "finding:SEC-034",
       "provenance": "static_proven",
       "note": ""
     },
     {
-      "source": "finding:SEC-037",
+      "source": "finding:SEC-034",
       "target": "state:files",
       "provenance": "unverified_assumption",
-      "note": "SEC-037 is real: potential vulnerability"
+      "note": "SEC-034 is real: potential vulnerability"
     },
     {
       "source": "state:script",
-      "target": "finding:SEC-042",
+      "target": "finding:SEC-039",
       "provenance": "config_inferred",
       "note": "The affected parts run together with api/app.py"
     },
     {
-      "source": "finding:SEC-042",
+      "source": "finding:SEC-039",
       "target": "state:account",
       "provenance": "config_inferred",
       "note": ""
@@ -916,12 +832,12 @@
   "attack_paths": [
     {
       "id": "AP-01",
-      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-002 and SEC-013",
+      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-002 and SEC-012",
       "nodes": [
         "entry:contributor",
         "finding:SEC-002",
         "state:pipeline",
-        "finding:SEC-013",
+        "finding:SEC-012",
         "state:cloud"
       ],
       "edges": [
@@ -939,12 +855,12 @@
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-013",
+          "target": "finding:SEC-012",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-013",
+          "source": "finding:SEC-012",
           "target": "state:cloud",
           "provenance": "config_inferred",
           "note": ""
@@ -952,7 +868,7 @@
       ],
       "findings": [
         "SEC-002",
-        "SEC-013"
+        "SEC-012"
       ],
       "entry": "A pull request, issue, comment or third-party action.",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
@@ -965,12 +881,12 @@
     },
     {
       "id": "AP-02",
-      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-002 and SEC-027",
+      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-002 and SEC-025",
       "nodes": [
         "entry:contributor",
         "finding:SEC-002",
         "state:pipeline",
-        "finding:SEC-027",
+        "finding:SEC-025",
         "state:admin"
       ],
       "edges": [
@@ -988,12 +904,12 @@
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-027",
+          "target": "finding:SEC-025",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-027",
+          "source": "finding:SEC-025",
           "target": "state:admin",
           "provenance": "config_inferred",
           "note": ""
@@ -1001,7 +917,7 @@
       ],
       "findings": [
         "SEC-002",
-        "SEC-027"
+        "SEC-025"
       ],
       "entry": "A pull request, issue, comment or third-party action.",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
@@ -1014,13 +930,13 @@
     },
     {
       "id": "AP-03",
-      "title": "Someone on the internet: acts as another user through SEC-003 and SEC-022",
+      "title": "Someone on the internet: acts as another user through SEC-003 and SEC-020",
       "nodes": [
         "entry:internet",
         "route:ANY /user",
         "finding:SEC-003",
         "state:database",
-        "finding:SEC-022",
+        "finding:SEC-020",
         "state:account"
       ],
       "edges": [
@@ -1044,12 +960,12 @@
         },
         {
           "source": "state:database",
-          "target": "finding:SEC-022",
+          "target": "finding:SEC-020",
           "provenance": "config_inferred",
           "note": "The affected parts run together with api/app.py"
         },
         {
-          "source": "finding:SEC-022",
+          "source": "finding:SEC-020",
           "target": "state:account",
           "provenance": "config_inferred",
           "note": ""
@@ -1057,7 +973,7 @@
       ],
       "findings": [
         "SEC-003",
-        "SEC-022"
+        "SEC-020"
       ],
       "entry": "web request (request.args)",
       "privilege": "No login check was seen on ANY /user, so perhaps only network access.",
@@ -1343,43 +1259,43 @@
     },
     {
       "id": "AP-11",
-      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-012 and SEC-013",
+      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-011 and SEC-012",
       "nodes": [
         "entry:contributor",
-        "finding:SEC-012",
+        "finding:SEC-011",
         "state:pipeline",
-        "finding:SEC-013",
+        "finding:SEC-012",
         "state:cloud"
       ],
       "edges": [
         {
           "source": "entry:contributor",
-          "target": "finding:SEC-012",
+          "target": "finding:SEC-011",
           "provenance": "unverified_assumption",
           "note": "Outsiders may open pull requests or issues"
         },
         {
-          "source": "finding:SEC-012",
+          "source": "finding:SEC-011",
           "target": "state:pipeline",
           "provenance": "static_proven",
           "note": ""
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-013",
+          "target": "finding:SEC-012",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-013",
+          "source": "finding:SEC-012",
           "target": "state:cloud",
           "provenance": "config_inferred",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-012",
-        "SEC-013"
+        "SEC-011",
+        "SEC-012"
       ],
       "entry": "github.event.pull_request.title",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
@@ -1392,43 +1308,43 @@
     },
     {
       "id": "AP-12",
-      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-012 and SEC-027",
+      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-011 and SEC-025",
       "nodes": [
         "entry:contributor",
-        "finding:SEC-012",
+        "finding:SEC-011",
         "state:pipeline",
-        "finding:SEC-027",
+        "finding:SEC-025",
         "state:admin"
       ],
       "edges": [
         {
           "source": "entry:contributor",
-          "target": "finding:SEC-012",
+          "target": "finding:SEC-011",
           "provenance": "unverified_assumption",
           "note": "Outsiders may open pull requests or issues"
         },
         {
-          "source": "finding:SEC-012",
+          "source": "finding:SEC-011",
           "target": "state:pipeline",
           "provenance": "static_proven",
           "note": ""
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-027",
+          "target": "finding:SEC-025",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-027",
+          "source": "finding:SEC-025",
           "target": "state:admin",
           "provenance": "config_inferred",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-012",
-        "SEC-027"
+        "SEC-011",
+        "SEC-025"
       ],
       "entry": "github.event.pull_request.title",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
@@ -1441,28 +1357,28 @@
     },
     {
       "id": "AP-13",
-      "title": "Someone on the internet: runs commands on the server through SEC-010",
+      "title": "Someone on the internet: runs commands on the server through SEC-009",
       "nodes": [
         "entry:internet",
-        "finding:SEC-010",
+        "finding:SEC-009",
         "state:commands"
       ],
       "edges": [
         {
           "source": "entry:internet",
-          "target": "finding:SEC-010",
+          "target": "finding:SEC-009",
           "provenance": "unverified_assumption",
           "note": "The code at api/app.py:156 can be reached from outside"
         },
         {
-          "source": "finding:SEC-010",
+          "source": "finding:SEC-009",
           "target": "state:commands",
           "provenance": "static_proven",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-010"
+        "SEC-009"
       ],
       "entry": "Any user of the affected feature.",
       "privilege": "Depends on where the code is reachable.",
@@ -1474,28 +1390,28 @@
     },
     {
       "id": "AP-14",
-      "title": "Someone on the internet: acts as another user through SEC-015",
+      "title": "Someone on the internet: acts as another user through SEC-014",
       "nodes": [
         "entry:internet",
-        "finding:SEC-015",
+        "finding:SEC-014",
         "state:account"
       ],
       "edges": [
         {
           "source": "entry:internet",
-          "target": "finding:SEC-015",
+          "target": "finding:SEC-014",
           "provenance": "unverified_assumption",
           "note": "The code at api/app.py:131 can be reached from outside"
         },
         {
-          "source": "finding:SEC-015",
+          "source": "finding:SEC-014",
           "target": "state:account",
           "provenance": "static_proven",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-015"
+        "SEC-014"
       ],
       "entry": "Any user of the affected feature.",
       "privilege": "Depends on where the code is reachable.",
@@ -1507,28 +1423,28 @@
     },
     {
       "id": "AP-15",
-      "title": "Anyone who can open a pull request or issue: runs code in the build pipeline through SEC-012",
+      "title": "Anyone who can open a pull request or issue: runs code in the build pipeline through SEC-011",
       "nodes": [
         "entry:contributor",
-        "finding:SEC-012",
+        "finding:SEC-011",
         "state:pipeline"
       ],
       "edges": [
         {
           "source": "entry:contributor",
-          "target": "finding:SEC-012",
+          "target": "finding:SEC-011",
           "provenance": "unverified_assumption",
           "note": "Outsiders may open pull requests or issues"
         },
         {
-          "source": "finding:SEC-012",
+          "source": "finding:SEC-011",
           "target": "state:pipeline",
           "provenance": "static_proven",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-012"
+        "SEC-011"
       ],
       "entry": "github.event.pull_request.title",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
@@ -1540,28 +1456,28 @@
     },
     {
       "id": "AP-16",
-      "title": "Anyone who can read the repository: acts as another user through SEC-011",
+      "title": "Anyone who can read the repository: acts as another user through SEC-010",
       "nodes": [
         "entry:reader",
-        "finding:SEC-011",
+        "finding:SEC-010",
         "state:account"
       ],
       "edges": [
         {
           "source": "entry:reader",
-          "target": "finding:SEC-011",
+          "target": "finding:SEC-010",
           "provenance": "unverified_assumption",
           "note": "Someone unwanted can read the repository or a copy"
         },
         {
-          "source": "finding:SEC-011",
+          "source": "finding:SEC-010",
           "target": "state:account",
           "provenance": "static_proven",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-011"
+        "SEC-010"
       ],
       "entry": "Any user of the affected feature.",
       "privilege": "Depends on where the code is reachable.",
@@ -1573,11 +1489,11 @@
     },
     {
       "id": "AP-17",
-      "title": "Someone on the internet: reads or writes server files through SEC-017",
+      "title": "Someone on the internet: reads or writes server files through SEC-016",
       "nodes": [
         "entry:internet",
         "route:POST /xml",
-        "finding:SEC-017",
+        "finding:SEC-016",
         "state:files"
       ],
       "edges": [
@@ -1589,46 +1505,6 @@
         },
         {
           "source": "route:POST /xml",
-          "target": "finding:SEC-017",
-          "provenance": "static_proven",
-          "note": ""
-        },
-        {
-          "source": "finding:SEC-017",
-          "target": "state:files",
-          "provenance": "static_proven",
-          "note": ""
-        }
-      ],
-      "findings": [
-        "SEC-017"
-      ],
-      "entry": "web request (request.data)",
-      "privilege": "No login check was seen on POST /xml, so perhaps only network access.",
-      "impact": "Reads or writes server files. The attacker reads local files or makes the server call internal addresses.",
-      "assumptions": [
-        "POST /xml can be reached from the internet"
-      ],
-      "demonstrated": false
-    },
-    {
-      "id": "AP-18",
-      "title": "Someone on the internet: reads or writes server files through SEC-016",
-      "nodes": [
-        "entry:internet",
-        "route:ANY /file",
-        "finding:SEC-016",
-        "state:files"
-      ],
-      "edges": [
-        {
-          "source": "entry:internet",
-          "target": "route:ANY /file",
-          "provenance": "unverified_assumption",
-          "note": "ANY /file can be reached from the internet"
-        },
-        {
-          "source": "route:ANY /file",
           "target": "finding:SEC-016",
           "provenance": "static_proven",
           "note": ""
@@ -1643,6 +1519,46 @@
       "findings": [
         "SEC-016"
       ],
+      "entry": "web request (request.data)",
+      "privilege": "No login check was seen on POST /xml, so perhaps only network access.",
+      "impact": "Reads or writes server files. The attacker reads local files or makes the server call internal addresses.",
+      "assumptions": [
+        "POST /xml can be reached from the internet"
+      ],
+      "demonstrated": false
+    },
+    {
+      "id": "AP-18",
+      "title": "Someone on the internet: reads or writes server files through SEC-015",
+      "nodes": [
+        "entry:internet",
+        "route:ANY /file",
+        "finding:SEC-015",
+        "state:files"
+      ],
+      "edges": [
+        {
+          "source": "entry:internet",
+          "target": "route:ANY /file",
+          "provenance": "unverified_assumption",
+          "note": "ANY /file can be reached from the internet"
+        },
+        {
+          "source": "route:ANY /file",
+          "target": "finding:SEC-015",
+          "provenance": "static_proven",
+          "note": ""
+        },
+        {
+          "source": "finding:SEC-015",
+          "target": "state:files",
+          "provenance": "static_proven",
+          "note": ""
+        }
+      ],
+      "findings": [
+        "SEC-015"
+      ],
       "entry": "web request (request.args)",
       "privilege": "No login check was seen on ANY /file, so perhaps only network access.",
       "impact": "Reads or writes server files. The attacker reads or writes files outside the intended folder.",
@@ -1653,100 +1569,100 @@
     },
     {
       "id": "AP-19",
-      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-024 and SEC-013",
+      "title": "Anyone who can open a pull request or issue: holds cloud credentials through SEC-021 and SEC-012",
       "nodes": [
         "entry:contributor",
-        "finding:SEC-024",
+        "finding:SEC-021",
         "state:pipeline",
-        "finding:SEC-013",
+        "finding:SEC-012",
         "state:cloud"
       ],
       "edges": [
         {
           "source": "entry:contributor",
-          "target": "finding:SEC-024",
+          "target": "finding:SEC-021",
           "provenance": "unverified_assumption",
           "note": "Outsiders may open pull requests or issues"
         },
         {
-          "source": "finding:SEC-024",
+          "source": "finding:SEC-021",
           "target": "state:pipeline",
           "provenance": "unverified_assumption",
-          "note": "SEC-024 is real: potential vulnerability"
+          "note": "SEC-021 is real: potential vulnerability"
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-013",
+          "target": "finding:SEC-012",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-013",
+          "source": "finding:SEC-012",
           "target": "state:cloud",
           "provenance": "config_inferred",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-024",
-        "SEC-013"
+        "SEC-021",
+        "SEC-012"
       ],
       "entry": "A pull request, issue, comment or third-party action.",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
       "impact": "Holds cloud credentials. One hostile step or log line leaks every secret.",
       "assumptions": [
         "Outsiders may open pull requests or issues",
-        "SEC-024 is real: potential vulnerability",
+        "SEC-021 is real: potential vulnerability",
         "The affected parts run together with .github/workflows/review.yml"
       ],
       "demonstrated": false
     },
     {
       "id": "AP-20",
-      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-024 and SEC-027",
+      "title": "Anyone who can open a pull request or issue: uses administrator functions through SEC-021 and SEC-025",
       "nodes": [
         "entry:contributor",
-        "finding:SEC-024",
+        "finding:SEC-021",
         "state:pipeline",
-        "finding:SEC-027",
+        "finding:SEC-025",
         "state:admin"
       ],
       "edges": [
         {
           "source": "entry:contributor",
-          "target": "finding:SEC-024",
+          "target": "finding:SEC-021",
           "provenance": "unverified_assumption",
           "note": "Outsiders may open pull requests or issues"
         },
         {
-          "source": "finding:SEC-024",
+          "source": "finding:SEC-021",
           "target": "state:pipeline",
           "provenance": "unverified_assumption",
-          "note": "SEC-024 is real: potential vulnerability"
+          "note": "SEC-021 is real: potential vulnerability"
         },
         {
           "source": "state:pipeline",
-          "target": "finding:SEC-027",
+          "target": "finding:SEC-025",
           "provenance": "config_inferred",
           "note": "The affected parts run together with .github/workflows/review.yml"
         },
         {
-          "source": "finding:SEC-027",
+          "source": "finding:SEC-025",
           "target": "state:admin",
           "provenance": "config_inferred",
           "note": ""
         }
       ],
       "findings": [
-        "SEC-024",
-        "SEC-027"
+        "SEC-021",
+        "SEC-025"
       ],
       "entry": "A pull request, issue, comment or third-party action.",
       "privilege": "The ability to open a pull request or issue, or control of the action's repository.",
       "impact": "Uses administrator functions. Any compromised step can change code or releases.",
       "assumptions": [
         "Outsiders may open pull requests or issues",
-        "SEC-024 is real: potential vulnerability",
+        "SEC-021 is real: potential vulnerability",
         "The affected parts run together with .github/workflows/review.yml"
       ],
       "demonstrated": false
@@ -1961,7 +1877,7 @@
       "handler_file": "",
       "handler_line": 0,
       "auth": [
-        "a check in the function or its dependencies"
+        "a check in the function"
       ],
       "inputs": []
     },
@@ -2030,89 +1946,6 @@
       "file": "api/app.py",
       "line": 148,
       "symbol": "broken",
-      "handler_file": "",
-      "handler_line": 0,
-      "auth": [],
-      "inputs": []
-    },
-    {
-      "framework": "next.js server action",
-      "methods": [
-        "POST"
-      ],
-      "path": "action:rename",
-      "file": "app/actions.ts",
-      "line": 5,
-      "symbol": "rename",
-      "handler_file": "",
-      "handler_line": 0,
-      "auth": [
-        "auth",
-        "session.user"
-      ],
-      "inputs": [
-        "id: string",
-        "name: string"
-      ]
-    },
-    {
-      "framework": "next.js server action",
-      "methods": [
-        "POST"
-      ],
-      "path": "action:invite",
-      "file": "app/actions.ts",
-      "line": 10,
-      "symbol": "invite",
-      "handler_file": "",
-      "handler_line": 0,
-      "auth": [
-        "auth",
-        "session.user"
-      ],
-      "inputs": [
-        "email: string"
-      ]
-    },
-    {
-      "framework": "next.js server action",
-      "methods": [
-        "POST"
-      ],
-      "path": "action:removeTeam",
-      "file": "app/actions.ts",
-      "line": 15,
-      "symbol": "removeTeam",
-      "handler_file": "",
-      "handler_line": 0,
-      "auth": [],
-      "inputs": [
-        "id: string"
-      ]
-    },
-    {
-      "framework": "next.js",
-      "methods": [
-        "GET"
-      ],
-      "path": "/api/orders",
-      "file": "app/api/orders/route.ts",
-      "line": 3,
-      "symbol": "GET",
-      "handler_file": "",
-      "handler_line": 0,
-      "auth": [],
-      "inputs": []
-    },
-    {
-      "framework": "next.js",
-      "methods": [
-        "POST"
-      ],
-      "path": "/api/orders",
-      "file": "app/api/orders/route.ts",
-      "line": 7,
-      "symbol": "POST",
       "handler_file": "",
       "handler_line": 0,
       "auth": [],

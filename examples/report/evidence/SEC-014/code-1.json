@@ -1,9 +1,9 @@
 {
   "finding": "SEC-014",
-  "rule": "crypto.tls-off",
+  "rule": "fail.open-auth",
   "kind": "code",
   "file": "api/app.py",
-  "line": 144,
-  "code": "return requests.get(\"https://partner.example\", verify=False).text",
+  "line": 131,
+  "code": "except Exception:",
   "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
 }

@@ -1,16 +1,16 @@
 {
-  "finding": "SEC-028",
-  "rule": "ci.unpinned-action",
+  "finding": "SEC-011",
+  "rule": "ci.injection",
   "kind": "scanner",
   "sources": [
     {
       "engine": "OpenSecurityAudit rules",
-      "rule": "ci.unpinned-action",
-      "version": "1.0.0"
+      "rule": "ci.injection",
+      "version": "1.2.0"
     },
     {
       "engine": "zizmor",
-      "rule": "unpinned-uses",
+      "rule": "template-injection",
       "version": "1.33.1"
     }
   ]

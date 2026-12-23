@@ -37,14 +37,15 @@ flowchart LR
 
 ## Engines
 
-- **Python**: data flow across files, with models for Flask, Django and FastAPI.
-- **JavaScript and TypeScript**: data flow across files on tree-sitter, with models for Express, NestJS, Next.js and browser code.
+- **Python**: data flow across files, with models for Flask, Django and FastAPI. `python_guards.py` and `python_django.py` work out which routes need a login.
+- **JavaScript and TypeScript**: data flow across files on tree-sitter, with models for Express, Hono, Fastify, Koa, Elysia, NestJS, Next.js and browser code.
 - **Go, Java, PHP, Ruby, C#**: own rules on Semgrep or Opengrep, inside one function.
+- **Cloud**: Terraform, CloudFormation, SAM, Serverless Framework and CDK become one model of AWS resources, and the checks read only that model.
 - **Packages**: own matcher on the OSV format for npm, PyPI, Maven, Go, RubyGems, crates.io, Packagist and NuGet.
 - **Bandit and zizmor** add a second opinion.
 
 ## Add a rule
 
-1. Add the record to `core/registry.py`.
+1. Add the record to `core/registry.py`, its fix steps to `core/remedies.py` and its attack story to `core/scenarios.py`.
 2. Report it from a file in `analyzers/`, or write a flow rule in `rules/flow.yml`.
 3. Add a flawed sample with `expect: rule.id` and a safe one in `tests/fixtures/`. The tests fail without both.

@@ -1,5 +1,5 @@
 {
-  "finding": "SEC-031",
+  "finding": "SEC-028",
   "rule": "inj.redirect",
   "kind": "trace",
   "steps": [

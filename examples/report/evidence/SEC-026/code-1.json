@@ -1,9 +1,9 @@
 {
   "finding": "SEC-026",
-  "rule": "api.cors-any",
+  "rule": "ci.unpinned-action",
   "kind": "code",
-  "file": "api/app.py",
-  "line": 21,
-  "code": "CORS(app, origins=\"*\", supports_credentials=True)",
-  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+  "file": ".github/workflows/review.yml",
+  "line": 11,
+  "code": "- uses: example/deploy-action@main",
+  "file_digest": "sha256:d2edd9e53e869e4decc6e4020e4274864451947992b5cee21fbd5be4580b0cc4"
 }

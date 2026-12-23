@@ -1,6 +1,6 @@
 # Coverage and limits
 
-158 rules in 23 domains. Every report has the state of each domain, language and step in section 4 and in `coverage.json`.
+180 rules in 23 domains. Every report has the state of each domain, language and step in section 4 and in `coverage.json`.
 
 ## Languages
 
@@ -11,6 +11,17 @@
 | Patterns | Kotlin, Rust, Swift, Scala, C, C++, Vue, Svelte, HTML | Single lines and short blocks |
 | Settings only | Shell, SQL, Terraform, PowerShell, Firebase rules | Settings, secrets, malware signs |
 | Unsupported | All others | Secrets, malware signs and packages |
+
+## AWS
+
+Read from Terraform, CloudFormation, SAM, Serverless Framework and CDK code:
+
+- rights that can grow into administrator rights, and roles that anyone may take
+- storage, queues, snapshots, functions and other resources that are open to every account
+- APIs and functions without a login, open network ports, public databases and EKS control addresses
+- missing encryption and backups, old TLS, and weak audit logs
+
+It reads the code, not your live account. Changes made by hand in the console are not seen. Google Cloud and Azure files get general checks only.
 
 ## What it can't see
 
@@ -24,11 +35,11 @@
 
 ## Wrong alarms
 
-"Strong evidence" findings were right in 85 to 88% of the cases in Python and 52 to 58% in JavaScript, see [RESULTS](RESULTS.md). Findings under "possible" need a look by a person: about half of them are wrong.
+"Strong evidence" findings were right in 86 to 89% of the cases in Python and 63 to 64% in JavaScript, see [RESULTS](RESULTS.md). Findings under "possible" need a look by a person: 6 of 10 in Python and 7 of 10 in JavaScript didn't match a known flaw.
 
 ## Missed flaws
 
-On test applications it finds about a quarter to a third of the labelled flaws in Python and a quarter in JavaScript. **Most flaws in a real application are not found by this tool**, or by any other static scanner that was compared. Use it next to a review by a person and tests with two accounts.
+On test applications it finds about a third of the labelled flaws in Python and JavaScript, and 8% in Java. **Most flaws in a real application are not found by this tool.** Use it next to a review by a person and tests with two accounts.
 
 ## Files that are left out
 

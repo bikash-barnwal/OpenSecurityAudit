@@ -1,9 +1,9 @@
 {
   "finding": "SEC-033",
-  "rule": "dep.no-lockfile",
+  "rule": "ci.risky-trigger",
   "kind": "code",
-  "file": "package.json",
-  "line": 1,
-  "code": "{",
-  "file_digest": "sha256:4f75462d3231a5326fbef35182bfe4c06f4561c347acadbc5467375a0f54e0af"
+  "file": ".github/workflows/after.yml",
+  "line": 3,
+  "code": "workflow_run:",
+  "file_digest": "sha256:6046317506b6f0ceb0b613f3fd1a3ea598b6d59d5c612c0193505806259864fd"
 }

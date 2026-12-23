@@ -1,9 +1,9 @@
 {
   "finding": "SEC-021",
-  "rule": "auth.reset-host",
+  "rule": "ci.untrusted-artifact",
   "kind": "code",
-  "file": "api/app.py",
-  "line": 106,
-  "code": "reset_link = \"https://\" + request.host + \"/reset/\" + reset_token",
-  "file_digest": "sha256:805331f798a14bda191e11bd13b03224e833562ab8476a53f9d69048b4e6520e"
+  "file": ".github/workflows/after.yml",
+  "line": 11,
+  "code": "- uses: actions/download-artifact@v5",
+  "file_digest": "sha256:6046317506b6f0ceb0b613f3fd1a3ea598b6d59d5c612c0193505806259864fd"
 }
