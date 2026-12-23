@@ -1,0 +1,16 @@
+service: shop
+provider:
+  name: aws
+  runtime: nodejs14.x # expect: dep.end-of-life
+  iam:
+    role:
+      statements:
+        - Effect: Allow # expect: infra.iam-escalation
+          Action: [iam:PutRolePolicy]
+          Resource: "*"
+functions:
+  orders:
+    handler: orders.main
+    url: true # expect: infra.open-function
+    events:
+      - httpApi: "POST /orders" # expect: infra.open-api

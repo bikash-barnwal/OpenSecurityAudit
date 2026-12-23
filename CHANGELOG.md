@@ -7,6 +7,12 @@
 - Routes of Express, Hono, Fastify, Koa and Elysia are now followed through mounted routers, builder functions, spread handlers and `*` checks. Routes that couldn't be read are counted in the coverage.
 - Data flow now follows Hono's `createHandlers` and `c.req.valid()`.
 - Fixed: a function that the JavaScript engine failed on was only listed as a gap. The step now counts as partial.
+- AWS: Terraform, CloudFormation, SAM, Serverless Framework and CDK are read into one model. New checks cover rights that grow into administrator rights, roles and resources open to every account, functions and APIs without a login, services that act for strangers, guest credentials, open EKS control addresses, plain HTTP, old TLS, missing backups and weak audit logs.
+- Fixed: a KMS key policy for the own account was reported as a policy that allows everything.
+- Supabase: policies are judged by operation and by private columns. New rules for policies that trust `user_metadata` and for views that skip row policies.
+- Instruction files for AI agents (`SKILL.md` and others) are reported when two or more signs of a harmful skill come together. More MCP settings files are read.
+- New rules `ci.long-lived-key` (permanent cloud key in a pipeline) and `api.unused-guard` (protection that is installed and never imported).
+- New rule `dep.end-of-life`: runtimes, base images, databases and frameworks that get no security fixes any more.
 - New rule `ci.risky-trigger`: a workflow with secrets that an outsider can start. This was reported as a critical checkout flaw even when nothing was checked out.
 - Fewer false alarms: `workspace:*` versions, settings named after themselves, direction characters inside a pattern that removes them, branch names that only maintainers control, and addresses checked by an assert function.
 - The README explains why the tool can be trusted, how good it is and how it works.

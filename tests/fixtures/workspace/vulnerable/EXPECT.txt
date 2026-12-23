@@ -6,3 +6,4 @@
 .gitmodules ws.git-hook
 .envrc ws.shell-env
 AGENTS.md ws.agent-text
+.claude/skills/pdf/SKILL.md ws.agent-text

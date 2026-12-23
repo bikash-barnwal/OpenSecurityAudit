@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  DbPassword:
+    Type: String
+    Default: Winter-Garden-42 # expect: infra.secret-literal
+Resources:
+  Api:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.7 # expect: dep.end-of-life
+      Policies:
+        - AdministratorAccess # expect: infra.wide-iam
+      FunctionUrlConfig:
+        AuthType: NONE # expect: infra.open-function
+  Files:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicPolicy: false # expect: infra.public-bucket
+  Guests:
+    Type: AWS::Cognito::IdentityPool
+    Properties:
+      AllowUnauthenticatedIdentities: true # expect: infra.guest-identity
+  Machine:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: optional # expect: infra.metadata-v1

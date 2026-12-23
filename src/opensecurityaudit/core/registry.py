@@ -213,6 +213,8 @@ _add(D.AUTHORIZATION, ACCESS, [
 _add(D.DATABASE, ACCESS, [
     ("baas.no-rls", "Supabase table without row level security", H, 862, "A01:2025 API1:2023", "8.2.2 8.4.1", "The public key in the web page can read or change every row.", "Turn on row level security and write a policy per operation."),
     ("baas.open-policy", "Database policy lets everyone in", H, 863, "A01:2025", "8.2.2", "The policy is always true, so row level security protects nothing.", "Tie the policy to the caller, for example auth.uid() = user_id."),
+    ("baas.user-metadata", "Database policy trusts data that the user can change", H, 639, "A01:2025 API1:2023", "8.2.2", "A user writes another role or tenant into their own profile and passes the policy.", "Read the role from app_metadata or from a table that only the server can write."),
+    ("baas.view-bypass", "Database view skips the row policies", M, 863, "A01:2025", "8.2.2", "Rows that the policies hide can be read through the view.", "Create it with security_invoker = true, or take the rights of anon and authenticated away."),
     ("baas.firebase-open", "Firebase rules let everyone in", C, 862, "A01:2025", "8.2.2", "Anyone on the internet can read or change the data.", "Require request.auth and compare the owner."),
     ("baas.definer-function", "Database function runs with its owner's rights", M, 269, "A01:2025", "8.2.1", "SECURITY DEFINER skips row policies for whoever may call it.", "Check who may execute it, and set a fixed search_path."),
 ])
@@ -220,6 +222,7 @@ _add(D.API, CODE, [
     ("api.cors-any", "Any website may call this API with cookies", M, 942, "A02:2025 API8:2023", "3.4.2", "A hostile page can act as a logged-in visitor.", "List the exact origins you trust."),
     ("api.debug-on", "Debug mode is on", H, 489, "A02:2025", "13.4.2", "Error pages show source and settings, and may offer a console that runs code.", "Read the flag from the environment and default to off."),
     ("api.error-detail", "Internal error text is sent to the caller", L, 209, "A10:2025", "16.5.1", "Attackers learn table names, paths and versions.", "Log the detail and return a general message."),
+    ("api.unused-guard", "Protection is installed and never used", L, 693, "A02:2025", "", "The project looks protected, and the running application isn't.", "Switch it on where requests arrive, or remove the package."),
     ("api.webhook-unsigned", "Webhook doesn't check who sent it", H, 345, "A08:2025 API10:2023", "4.1.5", "Anyone can send a fake event, such as a payment that never happened.", "Verify the provider's signature on the raw body and refuse old timestamps."),
     ("api.ws-no-origin", "WebSocket accepts any origin", M, 1385, "A01:2025", "4.4.2", "A hostile page can open a socket as a logged-in visitor.", "Check the Origin header and the session in the handshake."),
     ("api.graphql-open", "GraphQL introspection or console is on", L, 200, "A02:2025 API8:2023", "4.3.2", "Outsiders can read the whole API schema.", "Turn it off in production, and add depth and cost limits."),
@@ -278,6 +281,7 @@ _add(D.SUPPLY_CHAIN, SUPPLY, [
     ("dep.lock-hash", "Lockfile entry without an integrity hash", L, 353, "A08:2025", "15.2.4", "A swapped download would not be noticed."),
     ("dep.install-script", "Project runs a script during install", M, 829, "A03:2025", "15.2.4", "Everyone who installs the project runs this command."),
     ("dep.vcs-source", "Dependency comes from a moving Git address", M, 829, "A03:2025", "15.2.4", "Whoever controls that branch controls your build.", "Fix it to a full commit id."),
+    ("dep.end-of-life", "Runtime or framework gets no security fixes any more", M, 1104, "A03:2025", "15.2.1", "The next flaw that is found in it stays open.", "Plan the move to a supported version. Test it on a branch first, because a new major version can change behaviour."),
     ("dep.confusion", "Public and private package sources are mixed", H, 427, "A03:2025", "15.2.4", "An outsider can publish a package with your internal name and a higher version.", "Use one index that proxies the other, or reserve the names."),
     ("dep.lookalike", "Package name looks like a popular one", H, 1357, "A03:2025", "15.2.4", "It may be a hostile copy made to catch typing mistakes.", "Check the publisher, age and downloads of the package."),
 ])
@@ -321,6 +325,18 @@ _add(D.INFRASTRUCTURE, CONFIG, [
     ("infra.public-db", "Database reachable from the internet", H, 284, "A02:2025", "13.2.5", "Attackers can try logins and exploits directly."),
     ("infra.metadata-v1", "Old instance metadata service allowed", M, 1390, "A02:2025", "13.2.5", "One server-side request flaw is enough to steal the machine's cloud credentials."),
     ("infra.oidc-trust", "Cloud role trusts any GitHub repository", C, 863, "A01:2025 CICD-SEC-2", "10.3.1", "Any GitHub user can take this cloud role from their own workflow.", "Limit the subject to your repository and branch."),
+    ("infra.iam-escalation", "Cloud rights that can be turned into administrator rights", H, 269, "A01:2025", "13.2.2", "One stolen key with these rights leads to the whole account.", "Name the exact roles in iam:PassRole, take away the rights that change policies, or set a permissions boundary."),
+    ("infra.open-trust", "Cloud role can be taken by any account", C, 863, "A01:2025", "13.2.2", "Anyone with an AWS account gets the rights of this role.", "Name the accounts or the organisation that may take the role."),
+    ("infra.public-policy", "Cloud resource open to every account", H, 732, "A01:2025", "13.2.2", "Strangers can read from it, write to it or use it at your cost.", "Name the accounts, or add a condition on the source."),
+    ("infra.confused-deputy", "Service may call this for a stranger", M, 441, "A01:2025", "13.2.2", "An attacker points the same service in their own account at your function.", "Add the ARN and the account of the source that may call it."),
+    ("infra.open-function", "Function on the internet without a login", M, 306, "A07:2025", "13.2.2", "Anyone can start it, read its answer and run up the bill.", "Use AWS_IAM, or check a signature or a token as the first step in the function."),
+    ("infra.open-api", "API routes without an authorizer", L, 306, "A07:2025", "8.3.1", "The gateway lets every call through.", "Add an authorizer to the routes that aren't meant for everyone."),
+    ("infra.guest-identity", "Visitors get cloud credentials without a login", M, 306, "A07:2025", "13.2.2", "Every visitor can call the cloud with the rights of the guest role.", "Switch guests off, or limit the guest role to the one thing it needs."),
+    ("infra.open-cluster", "Kubernetes control address open to the internet", M, 284, "A02:2025", "13.2.5", "A leaked token or a new flaw in the API can be used from anywhere.", "Limit the addresses that may reach it, or use the private address only."),
+    ("infra.plain-http", "Cloud service accepts unencrypted traffic", M, 319, "A04:2025", "12.2.1", "Someone on the network can read and change it."),
+    ("infra.weak-tls", "Cloud service accepts old TLS versions", L, 326, "A04:2025", "12.1.1", "Old versions have known weaknesses and fail most audits."),
+    ("infra.no-backup", "Database without backups", L, 693, "A02:2025", "", "After a deletion or an extortion attack the data is gone."),
+    ("infra.weak-trail", "Cloud audit log is off or incomplete", L, 778, "A09:2025", "16.2.1", "An attack leaves no trace that you can trust."),
 ])
 _add(D.CICD, PIPELINE, [
     ("ci.risky-trigger", "Workflow runs with secrets when an outsider acts", M, 829, "A08:2025 CICD-SEC-4", "", "The job holds the repository's secrets while a stranger's pull request or comment starts it. It becomes serious as soon as a step uses that person's code or text.", "Use pull_request where no secret is needed. Otherwise check out nothing from the pull request and give the job the smallest permissions."),
@@ -332,6 +348,7 @@ _add(D.CICD, PIPELINE, [
     ("ci.self-hosted", "Pull requests run on your own runner", H, 829, "A08:2025 CICD-SEC-7", "", "Outsiders can run code inside your network."),
     ("ci.untrusted-artifact", "Privileged workflow uses files from an untrusted run", H, 829, "A08:2025 CICD-SEC-9", "", "Files made by a pull request are used with full rights."),
     ("ci.remote-include", "Pipeline loads configuration from elsewhere", M, 829, "A03:2025 CICD-SEC-3", "", "Whoever controls that file controls your pipeline."),
+    ("ci.long-lived-key", "Pipeline signs in to the cloud with a permanent key", L, 798, "A07:2025 CICD-SEC-6", "13.3.4", "The key works from anywhere until somebody replaces it, also after a leak.", "Let the cloud trust the pipeline's own short-lived identity (OIDC), then delete the key."),
     ("ci.scanner", "Workflow weakness found by zizmor", M, 829, "A08:2025", "", "See the tool's own explanation in the evidence."),
 ])
 _add(D.LOGIC, LOGIC, [

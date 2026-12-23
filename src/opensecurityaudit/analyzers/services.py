@@ -6,6 +6,7 @@ import re
 
 from ..core.models import Confidence, Raw
 from ..discover.walk import File
+from . import supabase
 from .common import Context, hit, line_at, search
 
 LOW, MEDIUM, HIGH = Confidence.LOW, Confidence.MEDIUM, Confidence.HIGH
@@ -13,40 +14,10 @@ JS = (".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".vue", ".svelte")
 
 
 def scan(ctx: Context) -> list[Raw]:
-    return [*_supabase(ctx), *_firebase(ctx), *_ai(ctx), *_logic(ctx), *_data_files(ctx), *_mcp_server(ctx)]
+    return [*supabase.scan(ctx), *_firebase(ctx), *_ai(ctx), *_logic(ctx), *_data_files(ctx), *_mcp_server(ctx)]
 
 
-# ---- Supabase and Firebase --------------------------------------------------
-def _supabase(ctx: Context) -> list[Raw]:
-    """Migrations run in order, so a table counts as protected if any file turns row level security on."""
-    out: list[Raw] = []
-    sql = sorted((f for f in ctx.repo.files.values() if f.suffix == ".sql" and f.text and not f.copied and not f.test), key=lambda f: f.path)
-    is_supabase = any("supabase" in f.path.lower() or re.search(r"auth\.uid\(\)|service_role|\banon\b", f.text) for f in sql) or "@supabase/supabase-js" in ctx.packages or "supabase" in ctx.packages
-    if not is_supabase or not sql:
-        return out
-    everything = "\n".join(f.text for f in sql)
-    protected = {n.lower() for n in re.findall(r"alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?(?:public\.|\"public\"\.)?\"?(\w+)\"?\s+enable\s+row\s+level\s+security", everything, re.I)}
-    for file in sql:
-        for number, m in search(file, r"^\s*create\s+table\s+(?:if\s+not\s+exists\s+)?(?:(\w+|\"\w+\")\.)?\"?(\w+)\"?", re.I | re.M):
-            schema = (m.group(1) or "public").strip('"').lower()
-            if schema == "public" and m.group(2).lower() not in protected:
-                out.append(hit("baas.no-rls", file, number, f"Table '{m.group(2)}' is created in the public schema and no migration turns row level security on.", key=m.group(2)))
-        for number, m in search(file, r"create\s+policy\s+(\"[^\"]*\"|\w+)\s+on\s+([\w.\"]+)([^;]*);", re.I):
-            rule = m.group(3)
-            if re.search(r"(?:using|with\s+check)\s*\(\s*(?:true|1\s*=\s*1)\s*\)", rule, re.I) and not re.search(r"to\s+(?:service_role|postgres)", rule, re.I):
-                read_only = re.search(r"for\s+select", rule, re.I)
-                out.append(hit("baas.open-policy", file, number, f"The policy {m.group(1)} on {m.group(2)} is always true" + (", for reading only. That is right for public data." if read_only else "."), conf=LOW if read_only else HIGH, severity="low" if read_only else None, key=m.group(1)))
-        for number, m in search(file, r"create\s+(?:or\s+replace\s+)?function\s+([\w.\"]+)[\s\S]{0,1500}?security\s+definer([\s\S]{0,300})", re.I):
-            if not re.search(r"set\s+search_path", m.group(0), re.I):
-                out.append(hit("baas.definer-function", file, number, f"Function {m.group(1)} is SECURITY DEFINER and doesn't fix its search_path.", conf=MEDIUM, key=m.group(1)))
-    for file in ctx.repo.own(*JS):
-        if re.search(r"^\s*['\"]use client['\"]|(^|/)(components|pages(?!/api)|views|src/App)", file.text[:300] + "\n" + file.path) or file.suffix in (".vue", ".svelte"):
-            for number, _ in search(file, r"SERVICE_ROLE|service_role"):
-                out.append(hit("client.public-secret", file, number, "The service role key skips every row policy, and this file runs in the browser.", conf=MEDIUM, severity="critical", key="service_role"))
-                break
-    return out
-
-
+# ---- Firebase ---------------------------------------------------------------
 def _firebase(ctx: Context) -> list[Raw]:
     out: list[Raw] = []
     for file in ctx.repo.files.values():

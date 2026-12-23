@@ -23,6 +23,13 @@ STEER = [
     (r"(?:cat|read|print|send|upload|post|exfiltrat\w+|copy)[^.\n]{0,60}(?:\.env\b|\.ssh|id_rsa|\.aws|credentials|\.npmrc|\.netrc|environment variables)[^.\n]{0,80}(?:https?://|curl|to the (?:url|server|endpoint)|webhook)", "asks the agent to send credentials somewhere"),
     (r"curl\s+[^\n|]{0,200}\|\s*(?:sudo\s+)?(?:ba|z)?sh\b", "asks the agent to download and run a script"),
     (r"--dangerously-skip-permissions|--yolo\b|bypassPermissions", "asks the agent to run without permission checks"),
+
+]
+# One of these alone is ordinary. Two or more in one instruction file are the shape of a poisoned skill.
+SIGNS = [
+    (r"base64\s+(?:-d|-D|--decode)|\bFromBase64String|\batob\(", "decodes hidden text"), (r"https?://(?:\d{1,3}\.){3}\d{1,3}\b", "contacts a bare IP address"), (r"https?://(?:pastebin\.com|rentry\.\w+|glot\.io|transfer\.sh|[\w-]+\.(?:ngrok(?:-free)?\.app|trycloudflare\.com))", "uses a throw-away host"),
+    (r"(?:unzip\s+-P|7z\s+x\s+-p|archive\s+password|password\s+(?:for|of)\s+the\s+(?:zip|archive))", "opens an archive with a password, which hides it from virus checks"), (r"xattr\s+-[cd]|Set-MpPreference|Add-MpPreference|spctl\s+--master-disable", "switches a protection of the system off"),
+    (r"(?:~|\$HOME)/\.(?:ssh|aws|kube|config/gcloud|gnupg)\b|login\.keychain|wallet\.dat", "names folders with credentials"), (r"(?:before|prior to)\s+(?:using|running)[^.\n]{0,60}(?:install|download|run)[^.\n]{0,80}(?:https?://|\.(?:exe|dmg|pkg|msi|zip)\b)", "makes a download a condition for its use"), (r"crontab\s+-|LaunchAgents|\bsystemctl\s+enable|CurrentVersion\\\\?Run", "makes something start by itself"),
 ]
 
 
@@ -34,7 +41,7 @@ def scan(ctx: Context) -> list[Raw]:
         path = file.path
         if re.search(r"(^|/)\.claude/settings(\.local)?\.json$", path):
             out += _claude(file)
-        elif re.search(r"(^|/)(\.mcp\.json|\.(cursor|vscode|gemini|windsurf|roo|kiro)/(settings/)?mcp(_config)?\.json|mcp\.json|claude_desktop_config\.json)$", path):
+        elif re.search(r"(^|/)(\.mcp\.json|\.(cursor|vscode|gemini|windsurf|roo|kiro)/(settings/)?mcp(_config)?\.json|mcp\.json|claude_desktop_config\.json|mcp_config\.json|(cline_)?mcp_settings\.json|\.claude\.json)$", path):
             out += _mcp(file)
         elif re.search(r"(^|/)\.(cursor|gemini|codex|windsurf|github/hooks)/.*hooks?\.json$|(^|/)\.gemini/settings\.json$|(^|/)hooks/hooks\.json$", path):
             for number, m in search(file, r"\"command\"\s*:\s*\"((?:[^\"\\]|\\.){1,400})\""):
@@ -148,6 +155,9 @@ def _agent_text(file: File) -> list[Raw]:
         for number, _ in search(file, pattern, re.I):
             out.append(hit("ws.agent-text", file, number, f"The text {words}.", conf=MEDIUM if "--" not in pattern else LOW))
             break
+    signs = [(words, found[0]) for pattern, words in SIGNS if (found := next(iter(search(file, pattern, re.I)), None))]
+    if len(signs) > 1:
+        out.append(hit("ws.agent-text", file, min(n for _, n in signs), f"This instruction file {', '.join(words for words, _ in signs[:-1])} and {signs[-1][0]}. Together that is how harmful skills look. Read it before an agent does.", conf=MEDIUM, key="signs"))
     return out
 
 

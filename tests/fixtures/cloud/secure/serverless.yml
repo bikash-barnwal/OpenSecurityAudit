@@ -1,0 +1,15 @@
+service: shop
+provider:
+  name: aws
+  environment:
+    API_TOKEN: ${ssm:/shop/api-token}
+functions:
+  orders:
+    handler: orders.main
+    url:
+      authorizer: aws_iam
+    events:
+      - http:
+          path: orders
+          method: post
+          authorizer: aws_iam

@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .adapters import run as outside
-from .analyzers import access, code, credentials, infra, malware, pipeline, services, templates, workspace
+from .analyzers import access, code, credentials, infra, malware, pipeline, services, templates, unused, workspace
 from .analyzers.common import Context, hit
 from .core.models import Confidence, CoverageRow, CoverageStatus, Raw
 from .core.text import clean, line, sha
@@ -25,10 +25,10 @@ from .engines.js.parse import SUFFIXES as JS_FILES
 from .engines.js.parse import Project as JsProject
 from .engines.js.results import collect
 from .engines.js.routes import routes as js_routes
-from .sca import flaws, hygiene, manifests
+from .sca import flaws, hygiene, lifetime, manifests
 from .sca.advisories import Advisories
 
-ANALYZERS: dict[str, Callable[[Context], list[Raw]]] = {"access rules": access.scan, "code patterns": code.scan, "templates": templates.scan, "cloud and container files": infra.scan, "pipelines": pipeline.scan, "workspace files": workspace.scan, "malware signs": malware.scan, "data and AI services": services.scan}
+ANALYZERS: dict[str, Callable[[Context], list[Raw]]] = {"access rules": access.scan, "code patterns": code.scan, "templates": templates.scan, "cloud and container files": infra.scan, "pipelines": pipeline.scan, "workspace files": workspace.scan, "malware signs": malware.scan, "data and AI services": services.scan, "unused protection": unused.scan}
 FAST = {"access rules", "code patterns", "cloud and container files", "pipelines", "workspace files", "malware signs"}
 
 
@@ -183,7 +183,7 @@ def _history(root: Path, stages: Stages, options: dict, current: set[str], key: 
 
 
 def _packages(ctx: Context, parts: list, stages: Stages, options: dict) -> list[Raw]:
-    out = stages.run("package hygiene", lambda: hygiene.scan(ctx, parts), [])
+    out = stages.run("package hygiene", lambda: hygiene.scan(ctx, parts), []) + stages.run("end of life", lambda: lifetime.scan(ctx, parts), [])
     if not options.get("db"):
         stages.note("known flaws in packages", CoverageStatus.NOT_RUN, "Database unavailable — vulnerability enrichment not performed")
         return out

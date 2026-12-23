@@ -61,6 +61,9 @@ def _github(ctx: Context, file: File) -> list[Raw]:
         out.append(hit("ci.wide-token", file, at(doc, "permissions"), "Every job gets write access to everything."))
     elif top is None and triggers != {"action"} and not all("permissions" in j for j in jobs.values()):
         out.append(hit("ci.wide-token", file, at(doc, "jobs"), "No permissions are set, so the token gets the repository's default, which is write access in older repositories.", conf=LOW, severity="low"))
+    for number, _ in search(file, r"^\s*(?:aws-access-key-id|AWS_ACCESS_KEY_ID)\s*:\s*['\"]?\$\{\{\s*secrets\.", re.M):
+        out.append(hit("ci.long-lived-key", file, number, "This workflow uses an AWS access key from the secrets. Such a key doesn't expire.", conf=MEDIUM))
+        break
     for name, job in jobs.items():
         if job.get("permissions") == "write-all":
             out.append(hit("ci.wide-token", file, at(job, "permissions"), f"Job '{name}' gets write access to everything.", key=name))
