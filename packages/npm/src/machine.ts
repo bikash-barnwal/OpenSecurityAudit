@@ -1,13 +1,16 @@
 /** Where the scanner runs: on this system, or on Windows inside WSL 2. Nothing goes through a shell. */
 import { spawn, spawnSync } from "node:child_process";
 import { constants, homedir } from "node:os";
-import { fullPath, startFolder } from "./folders.js";
+import { fullPath, safePath, startFolder } from "./folders.js";
 import { Problem } from "./problem.js";
 
 const windows = process.platform === "win32";
+// By full path, because Windows looks in the current folder first, and that is the project.
+const WSL = `${process.env.SystemRoot ?? "C:\\Windows"}\\System32\\wsl.exe`;
+process.env.PATH = safePath(process.env.PATH ?? "", windows);
 
-const place = (program: string, args: readonly string[]): [string, string[]] =>
-  windows ? ["wsl.exe", ["--exec", program, ...args]] : [program, [...args]];
+const place = (program: string, args: readonly string[], folder?: string): [string, string[]] =>
+  windows ? [WSL, [...(folder ? ["--cd", folder] : []), "--exec", program, ...args]] : [program, [...args]];
 
 /** The answer of a short command, or nothing when it failed or doesn't exist. */
 export function ask(program: string, ...args: string[]): string | undefined {
@@ -16,12 +19,12 @@ export function ask(program: string, ...args: string[]): string | undefined {
   return answer.status === 0 ? answer.stdout.trim() : undefined;
 }
 
-/** Runs a command that people can watch, and gives back its exit code. */
-export function run(program: string, args: readonly string[], quiet = false): Promise<number> {
-  const [file, list] = place(program, args);
+/** Runs a command that people can watch, and gives back its exit code. With a folder it starts there, quietly. */
+export function run(program: string, args: readonly string[], folder?: string): Promise<number> {
+  const [file, list] = place(program, args, folder);
   return new Promise((resolve, reject) => {
     // Progress goes to stderr, so that stdout holds the scanner's answer only.
-    const child = spawn(file, list, { stdio: quiet ? ["ignore", 2, 2] : "inherit" });
+    const child = spawn(file, list, folder ? { stdio: ["ignore", 2, 2], ...(windows ? {} : { cwd: folder }) } : { stdio: "inherit" });
     const forward = (signal: NodeJS.Signals) => child.kill(signal);
     process.on("SIGTERM", forward).on("SIGINT", () => {}); // Ctrl+C reaches the child by itself
     child.on("error", reject);
