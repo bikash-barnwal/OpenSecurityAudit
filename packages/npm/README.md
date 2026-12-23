@@ -8,6 +8,14 @@ npx opensecurityaudit scan .
 
 Then open `FIX-FIRST.md` in the report folder that it prints: one page with what to fix first, how, and how to check the fix.
 
+## Code from strangers
+
+`npx` obeys the folder it is started in. A project can bring its own program with this name, or its own download address in `.npmrc`. For code that you don't trust, start in your home folder and give the path:
+
+```bash
+cd ~ && npx opensecurityaudit@latest scan /path/to/project
+```
+
 ## What you need
 
 - Linux, or Windows with WSL 2. macOS has code for it but was never tested.

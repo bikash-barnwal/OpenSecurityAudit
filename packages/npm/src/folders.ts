@@ -1,4 +1,4 @@
-/** Which folder a person means on Windows. No access to the system, so that it can be tested everywhere. */
+/** Folders and search paths. No access to the system, so that it can be tested everywhere. */
 import { win32 } from "node:path";
 import { Problem } from "./problem.js";
 
@@ -10,6 +10,13 @@ export function startFolder(current: string, windowsFolder: string, remembered: 
   if (win32.relative(windowsFolder, current) !== "") return current;
   return remembered?.startsWith("\\\\") ? remembered : undefined;
 }
+
+/** npx puts the `node_modules/.bin` of the project in front. A project could bring its own `test` or `python3.13` there. */
+export const safePath = (path: string, windows: boolean): string =>
+  path
+    .split(windows ? ";" : ":")
+    .filter((folder) => (windows ? win32.isAbsolute(folder) : folder.startsWith("/")) && !/[\\/]node_modules([\\/]|$)/.test(folder))
+    .join(windows ? ";" : ":");
 
 export function fullPath(path: string, start: string | undefined): string {
   if (win32.isAbsolute(path)) return path;

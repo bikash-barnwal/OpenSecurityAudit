@@ -36,6 +36,8 @@ The tool can't check that the named person really agreed. That stays your respon
 
 ## Limits
 
+- `npx` runs before this tool does, and it obeys the folder it is started in: a project can ship its own `node_modules/.bin/opensecurityaudit`, or a download address in `.npmrc`. For code that you don't trust, start `npx` in your home folder and give the path of the project.
+- Up to version 1.2.1, the npm package started Python in the project folder while it installed the scanner. It also took programs such as `test` from the `node_modules/.bin` of the project, and on Windows a `wsl.exe` in the project folder. A hostile project could run code that way. Later versions don't look in the project.
 - A flaw in the Linux kernel could break the sandbox. For code that you believe is hostile, use a throwaway machine as well.
 - The sandbox has no process space of its own. The names and start commands of your running programs can be read inside it. Their environment settings can't, that was tested.
 - macOS uses `sandbox-exec`, which blocks the network and writes but not reading your home folder. It was never run there.

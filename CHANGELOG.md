@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.2.2
+
+- Security fix in the npm package: while the scanner was installed on first use, Python started in the project folder. A project with its own `venv.py` could run code outside the sandbox. All set-up steps now start in a neutral folder and ignore the project. With `npx`, programs from the project's `node_modules/.bin` could be used too, and on Windows a `wsl.exe` in the project. Both are no longer looked at. Versions 1.2.0 and 1.2.1 are affected.
+- Fixed: on Windows, the first use ended without a report when the output went to another program or a build log.
+- The docs say how to start `npx` safely for code from strangers.
+
 ## 1.2.1
 
 - Fixed: on Windows, `npx opensecurityaudit scan .` in a folder below `\\wsl.localhost` scanned the Windows folder instead of the project. When the folder isn't known, the command stops and asks for the full path.
