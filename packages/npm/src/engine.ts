@@ -2,7 +2,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { ask, dataFolder, here, Problem, run } from "./machine.js";
+import { ask, dataFolder, here, run } from "./machine.js";
+import { Problem } from "./problem.js";
 
 type Manifest = { version: string; wheel: string; sha256: Record<string, string> };
 
@@ -40,7 +41,7 @@ export async function engine(): Promise<string> {
   if (ask("test", "-f", mark) !== undefined) return command;
 
   const python = findPython();
-  const file = (name: string) => here(fileURLToPath(new URL(name, folder)));
+  const file = (name: string) => here(fileURLToPath(new URL(name, folder)), undefined);
   console.error(`First use of version ${version}: installing the scanner to ${home}\nThis downloads about 100 MB from pypi.org and needs about 460 MB of space.\n`);
   await step(python, ["-m", "venv", "--clear", home], "Python couldn't make a separate environment. On Ubuntu: sudo apt install python3-venv");
   const pip = ["-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--no-input"];

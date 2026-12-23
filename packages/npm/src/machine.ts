@@ -1,10 +1,10 @@
 /** Where the scanner runs: on this system, or on Windows inside WSL 2. Nothing goes through a shell. */
 import { spawn, spawnSync } from "node:child_process";
-import { constants } from "node:os";
+import { constants, homedir } from "node:os";
+import { fullPath, startFolder } from "./folders.js";
+import { Problem } from "./problem.js";
 
 const windows = process.platform === "win32";
-
-export class Problem extends Error {}
 
 const place = (program: string, args: readonly string[]): [string, string[]] =>
   windows ? ["wsl.exe", ["--exec", program, ...args]] : [program, [...args]];
@@ -38,10 +38,22 @@ export function checkMachine(): void {
   }
 }
 
+/** Goes to the folder where the person started, so that the scanner works there too. Gives nothing back when that isn't known. */
+export function enterStartFolder(): string | undefined {
+  if (!windows) return process.cwd();
+  const start = startFolder(process.cwd(), process.env.SystemRoot ?? "C:\\Windows", process.env.INIT_CWD);
+  try {
+    process.chdir(start ?? homedir()); // reports must not land in the Windows folder
+  } catch {
+    throw new Problem(`Can't open the folder where you started: ${start ?? homedir()}`);
+  }
+  return start;
+}
+
 /** A path as the scanner sees it. `C:\work\app` is `/mnt/c/work/app` inside WSL. */
-export function here(path: string): string {
+export function here(path: string, start: string | undefined): string {
   if (!windows) return path;
-  const answer = ask("wslpath", "-a", "-u", path.replaceAll("\\", "/"));
+  const answer = ask("wslpath", "-a", "-u", fullPath(path, start).replaceAll("\\", "/"));
   if (!answer) throw new Problem(`WSL can't open this path: ${path}`);
   return answer;
 }
