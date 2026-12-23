@@ -41,10 +41,10 @@ def _yaml(ctx: Context, file: File) -> list[Raw]:
     if ".github/" in file.path or file.name == ".gitlab-ci.yml":
         return []
     text = file.text
-    if not cloudformation.is_serverless(file) and not re.search(r"^\s*(services|kind|apiVersion|Resources)\s*:", text, re.M):
+    if not cloudformation.is_serverless(file) and not re.search(r"^[ \t]*(services|kind|apiVersion|Resources)\s*:", text, re.M):
         return []
     if "{{" in text and "/templates/" in file.path:
-        text = re.sub(r"^\s*\{\{[^}]*\}\}\s*$", "", text, flags=re.M)  # Helm: drop control lines, keep line numbers
+        text = re.sub(r"^[ \t]*\{\{[^}]*\}\}\s*$", "", text, flags=re.M)  # Helm: drop control lines, keep line numbers
         text = re.sub(r"\{\{[^}]*\}\}", "x", text)
     try:
         docs = load_yaml(text)
@@ -79,17 +79,17 @@ def _nginx(file: File) -> list[Raw]:
     if not re.search(r"\b(server|location|proxy_pass|upstream)\b", file.text):
         return []
     out: list[Raw] = []
-    for number, m in search(file, r"^\s*location\s+(?:\^~\s+)?(/[^\s{]*[^/\s{])\s*\{[^}]*?\balias\s+([^;]+/)\s*;", re.M):
+    for number, m in search(file, r"^[ \t]*location\s+(?:\^~\s+)?(/[^\s{]*[^/\s{])\s*\{[^}]*?\balias\s+([^;]+/)\s*;", re.M):
         out.append(hit("proxy.alias-traversal", file, number, f"Location '{m.group(1)}' has no slash at its end and its alias has one, so '{m.group(1)}../' climbs out of the folder."))
-    for number, _ in search(file, r"^\s*proxy_set_header\s+Host\s+\$http_host", re.M):
+    for number, _ in search(file, r"^[ \t]*proxy_set_header\s+Host\s+\$http_host", re.M):
         out.append(hit("proxy.host-trust", file, number, "The backend gets the Host header just as the visitor sent it.", conf=LOW))
-    for number, _ in search(file, r"^\s*(?:return\s+30\d|rewrite|add_header)\s+[^;]*\$(?:uri|document_uri)\b", re.M):
+    for number, _ in search(file, r"^[ \t]*(?:return\s+30\d|rewrite|add_header)\s+[^;]*\$(?:uri|document_uri)\b", re.M):
         out.append(hit("proxy.crlf", file, number, "$uri holds the decoded path, line breaks included.", conf=MEDIUM))
-    for number, m in search(file, r"^\s*ssl_protocols\s+([^;]*(?:SSLv3|TLSv1(?:\.1)?(?=[\s;]))[^;]*);", re.M):
+    for number, m in search(file, r"^[ \t]*ssl_protocols\s+([^;]*(?:SSLv3|TLSv1(?:\.1)?(?=[\s;]))[^;]*);", re.M):
         out.append(hit("proxy.weak-tls", file, number, f"ssl_protocols allows {' '.join(m.group(1).split())}."))
-    for number, _ in search(file, r"^\s*autoindex\s+on\s*;", re.M):
+    for number, _ in search(file, r"^[ \t]*autoindex\s+on\s*;", re.M):
         out.append(hit("proxy.listing", file, number, "autoindex is on.", conf=MEDIUM))
-    for number, _ in search(file, r"^\s*proxy_cache\s+(?!off)\w+\s*;", re.M):
+    for number, _ in search(file, r"^[ \t]*proxy_cache\s+(?!off)\w+\s*;", re.M):
         if not re.search(r"proxy_(?:no_cache|cache_bypass|cache_key)[^;]*\$(?:cookie|http_authorization|http_cookie)", file.text):
             out.append(hit("proxy.cache-auth", file, number, "The cache is on, and neither the key nor a bypass looks at the login cookie or the Authorization header.", conf=LOW))
     return out

@@ -7,7 +7,6 @@ So the calls are collected first. Then each route asks its router, and the route
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
@@ -15,50 +14,13 @@ from ...core.models import Route
 from . import know
 from .checks import body_checks
 from .parse import FUNCTIONS, Module, Project, string, walk
+from .router_map import Entry, Key, Map, Mount, Use
 
 REFERENCE = ("identifier", "member_expression")
 FRAMEWORKS = {"hono": "hono", "@hono/zod-openapi": "hono", "fastify": "fastify", "koa": "koa", "@koa/router": "koa", "express": "express", "elysia": "elysia"}
 CREATED = re.compile(r"^new\s+(?:OpenAPI)?(?:Hono|Elysia|Router|KoaRouter)\b|^(?:express|fastify|Fastify|Router|express\.Router)\s*\(")
 CLIENT = re.compile(r"axios|from ['\"]react|vue['\"]|createApi|HttpClient")
 MAX_MOUNTS = 6
-
-Key = tuple[str, int, str]  # file, start of the function that owns the router (0: the file), its name
-
-
-@dataclass(slots=True)
-class Use:
-    at: int
-    prefix: str
-    name: str
-
-
-@dataclass(slots=True)
-class Mount:
-    parent: Key
-    at: int
-    prefix: str
-    checks: list[str]
-
-
-@dataclass(slots=True)
-class Entry:
-    key: Key
-    module: Module
-    at: int
-    line: int
-    verb: str
-    path: str
-    items: list[Node]
-
-
-@dataclass(slots=True)
-class Map:
-    uses: dict[Key, list[Use]] = field(default_factory=dict)
-    entries: list[Entry] = field(default_factory=list)
-    children: list[tuple[Mount, Module, Node]] = field(default_factory=list)
-    above: dict[Key, list[Mount]] = field(default_factory=dict)
-    unread: list[str] = field(default_factory=list)
-
 
 def routes(project: Project) -> tuple[list[tuple[Route, str]], list[str]]:
     """Routes with the text of their handler, and the places that look like a route and couldn't be read."""

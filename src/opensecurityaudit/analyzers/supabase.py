@@ -31,7 +31,7 @@ def scan(ctx: Context) -> list[Raw]:
 
 def _tables(file: File, protected: set[str]) -> list[Raw]:
     out = []
-    for number, m in search(file, r"^\s*create\s+table\s+(?:if\s+not\s+exists\s+)?(?:(\w+|\"\w+\")\.)?\"?(\w+)\"?", re.I | re.M):
+    for number, m in search(file, r"^[ \t]*create\s+table\s+(?:if\s+not\s+exists\s+)?(?:(\w+|\"\w+\")\.)?\"?(\w+)\"?", re.I | re.M):
         schema = (m.group(1) or "public").strip('"').lower()
         if schema == "public" and m.group(2).lower() not in protected:
             out.append(hit("baas.no-rls", file, number, f"Table '{m.group(2)}' is created in the public schema and no migration turns row level security on.", key=m.group(2)))
@@ -66,7 +66,7 @@ def _functions(file: File) -> list[Raw]:
 
 def _views(file: File, everything: str) -> list[Raw]:
     out = []
-    for number, m in search(file, rf"^\s*create\s+(?:or\s+replace\s+)?view\s+{NAME}\s*(with\s*\([^)]*\))?\s*as\b", re.I | re.M):
+    for number, m in search(file, rf"^[ \t]*create\s+(?:or\s+replace\s+)?view\s+{NAME}\s*(with\s*\([^)]*\))?\s*as\b", re.I | re.M):
         later = re.search(rf"alter\s+view\s+(?:if\s+exists\s+)?(?:public\.)?\"?{re.escape(m.group(1))}\"?\s+set\s*\(\s*security_invoker|revoke\s+[^;]*\bon\s+(?:public\.)?\"?{re.escape(m.group(1))}\"?\s+from\s+[^;]*anon", everything, re.I)
         if not re.search(r"security_invoker\s*(?:=\s*(?:true|on|1))?", m.group(2) or "", re.I) and not later:
             out.append(hit("baas.view-bypass", file, number, f"The view '{m.group(1)}' runs with its owner's rights, so the row policies of the tables behind it don't apply.", conf=MEDIUM, key=m.group(1)))
@@ -76,7 +76,7 @@ def _views(file: File, everything: str) -> list[Raw]:
 def _browser(ctx: Context) -> list[Raw]:
     out = []
     for file in ctx.repo.own(*JS):
-        if re.search(r"^\s*['\"]use client['\"]|(^|/)(components|pages(?!/api)|views|src/App)", file.text[:300] + "\n" + file.path) or file.suffix in (".vue", ".svelte"):
+        if re.search(r"^[ \t]*['\"]use client['\"]|(^|/)(components|pages(?!/api)|views|src/App)", file.text[:300] + "\n" + file.path) or file.suffix in (".vue", ".svelte"):
             for number, _ in search(file, r"SERVICE_ROLE|service_role"):
                 out.append(hit("client.public-secret", file, number, "The service role key skips every row policy, and this file runs in the browser.", conf=MEDIUM, severity="critical", key="service_role"))
                 break

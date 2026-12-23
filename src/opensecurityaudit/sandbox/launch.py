@@ -78,11 +78,15 @@ def run(job: Job) -> Answer:
     secret.write(b"a scanner must not be able to read this")
     secret.close()
     listener = socket.create_server(("127.0.0.1", 0))
+    door = Path(tempfile.mkdtemp(prefix="opensecurityaudit-door-"))
+    local = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     try:
+        local.bind(str(door / "s"))
+        local.listen(1)
         spec = {
             "mode": job.mode, "target": str(target), "scratch": str(scratch), "write": [str(scratch), "/dev/null", *map(str, job.write)], "read": [*SYSTEM_READ, *map(str, job.read)],
             "run": [*SYSTEM_RUN, *_python_paths(), *map(str, job.run)], "limits": {k: getattr(job.limits, k) for k in ("memory_mb", "cpu_s", "processes", "file_mb")},
-            "canary_port": listener.getsockname()[1], "canary_file": secret.name, "allow_weak": job.allow_weak, "argv": job.argv, "payload": job.payload,
+            "canary_port": listener.getsockname()[1], "canary_socket": str(door / "s"), "canary_file": secret.name, "allow_weak": job.allow_weak, "argv": job.argv, "payload": job.payload,
         }
         command = [sys.executable, "-I", "-B", str(INSIDE)]
         if sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").exists():
@@ -91,6 +95,8 @@ def run(job: Job) -> Answer:
         return _start(command, spec, scratch, job.limits.wall_s)
     finally:
         listener.close()
+        local.close()
+        shutil.rmtree(door, ignore_errors=True)
         os.unlink(secret.name)
         shutil.rmtree(scratch, ignore_errors=True)
 

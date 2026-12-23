@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass
 
+from .families import ACCESS, CODE, CONFIG, INDICATOR, LOGIC, PIPELINE, SECRET, SUPPLY, SUPPRESS, TAINT, Family
 from .models import Domain, Severity
 
 CWE_VERSION = "5.1"
@@ -15,19 +16,6 @@ STANDARDS = {
     "OWASP Top 10": "2025", "OWASP API Security Top 10": "2023", "OWASP Top 10 for LLM Applications": "2026", "OWASP Top 10 for Agentic Applications": "2026 (published December 2025)",
     "OWASP ASVS": "5.0.0", "OWASP Top 10 CI/CD Security Risks": "1.0", "CWE": CWE_VERSION, "SARIF": "2.1.0", "CycloneDX": "1.7", "CVSS": "4.0",
 }
-
-
-@dataclass(frozen=True, slots=True)
-class Family:
-    control: str
-    expected: str
-    investigate: str
-    benign: str
-    limits: str
-    entry: str
-    needs: str
-    how: str
-    method: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,107 +31,6 @@ class Rule:
     impact: str
     fix: str = ""  # what the engineers should look at, if the family text is too general
 
-
-TAINT = Family(
-    control="No validation, encoding or parameter binding was seen between the input and the call.",
-    expected="Outside input is bound as data, or checked against a fixed list, before it reaches this call.",
-    investigate="Follow the listed path. Decide where the value must be bound as a parameter, checked against a list, or refused.",
-    benign="A check in a gateway, a framework setting or a database constraint outside this repository may already stop it.",
-    limits="Read from the code, not run. Reflection, generated code and calls into unknown packages are not followed.",
-    entry="The request value named in the trace.", needs="The ability to send that request. See the route's login checks.",
-    how="An attacker sends a crafted value in this input. It arrives at the call unchanged and is read as part of the command, query, path or page.",
-    method="Data-flow analysis on the syntax tree",
-)
-CONFIG = Family(
-    control="The setting is missing or set to an unsafe value.",
-    expected="The setting is explicit and restrictive.",
-    investigate="Check the value that is really deployed, then decide on the safe setting.",
-    benign="A platform policy, an overlay or another file may override it when it is deployed.",
-    limits="This is what the file declares. The live system was not looked at.",
-    entry="Whoever can reach the deployed resource.", needs="Network access to the resource, or a foothold in a neighbouring one.",
-    how="The attacker uses the open or over-privileged setting directly, or to go further after another break-in.",
-    method="Parsed configuration check",
-)
-CODE = Family(
-    control="The safe option is not used at this call.",
-    expected="The security-relevant option is set explicitly to its safe value.",
-    investigate="Check how this code is used in production and whether the unsafe behaviour is intended.",
-    benign="It may be development-only code, or the value may be harmless in this place.",
-    limits="Judged from this call and the code around it.",
-    entry="Any user of the affected feature.", needs="Depends on where the code is reachable.",
-    how="The attacker relies on the missing protection, for example by forging, replaying or reading the value.",
-    method="Syntax-tree check",
-)
-ACCESS = Family(
-    control="No login, role or ownership check was found for this operation.",
-    expected="The server checks who is calling, and that this caller may touch this object, on every request.",
-    investigate="Confirm whether a gateway, shared middleware or a database policy enforces this. If not, define the rule and where it belongs.",
-    benign="The route may be public on purpose, or the check may live in a gateway or in database row policies outside this repository.",
-    limits="Static analysis can't know the business rule. Runtime proof needs two test identities.",
-    entry="The HTTP route named above.", needs="A network path to the route, and for ownership gaps any ordinary account.",
-    how="The attacker calls the route directly, or changes the identifier to one that belongs to somebody else.",
-    method="Route and access-control map from the syntax tree",
-)
-SECRET = Family(
-    control="The value is stored in the code or in a file in the repository.",
-    expected="Secrets come from a secret manager or the environment, and are never in the repository.",
-    investigate="Find out whether the value is live, rotate it if it is, and check the history for older copies.",
-    benign="It may be a placeholder, a revoked key or a test value.",
-    limits="The value was not tried against any service.",
-    entry="Anyone who can read the repository, a build artefact or its history.", needs="Read access to the code.",
-    how="The reader copies the value and uses it directly.",
-    method="Format match and randomness check, with the value redacted",
-)
-SUPPLY = Family(
-    control="The dependency isn't fixed to a known, verified version.",
-    expected="Dependencies are locked, verified by hash and free of known flaws.",
-    investigate="Check whether the affected feature is used and plan the version change.",
-    benign="The vulnerable part may not be used by this application.",
-    limits="Version match only, unless reachability is stated. This isn't proof of an exploitable application.",
-    entry="Depends on the package and on how the application uses it.", needs="The vulnerable feature must be reachable.",
-    how="The attacker uses the published flaw in the package, if the application exposes that feature.",
-    method="Manifest and lockfile check against the local advisory copy",
-)
-INDICATOR = Family(
-    control="Unexpected behaviour that deserves a person's look.",
-    expected="Code that starts processes, downloads or hides text has a documented reason.",
-    investigate="Read the code without running it. Find who added it, when, and why.",
-    benign="Installers, build tools, packers, tests and security tools do the same things for good reasons.",
-    limits="An indicator, not proof of malware. Nothing was executed.",
-    entry="A developer's or build machine that runs or opens the project.", needs="Someone installs, opens or builds the project.",
-    how="The code runs with that person's rights and can read their credentials or change the build.",
-    method="Behaviour patterns and text checks",
-)
-PIPELINE = Family(
-    control="The pipeline trusts input or code that an outsider can influence.",
-    expected="Untrusted input never reaches a shell, and jobs hold the smallest rights they need.",
-    investigate="Check who can trigger this workflow and which secrets and permissions it holds.",
-    benign="Repository or organisation settings may restrict who can trigger it.",
-    limits="Only the workflow file was read. Organisation settings, environments and runner setup are not visible.",
-    entry="A pull request, issue, comment or third-party action.", needs="The ability to open a pull request or issue, or control of the action's repository.",
-    how="The attacker puts commands in the untrusted field or action, and the runner executes them with the job's token and secrets.",
-    method="Workflow file analysis",
-)
-LOGIC = Family(
-    control="No matching check was seen in this function.",
-    expected="The server decides prices, states and limits, and does it in one atomic step.",
-    investigate="Walk through the business rule with someone who knows it, and test with two parallel requests in staging.",
-    benign="A database constraint, a queue or an upstream service may enforce the rule.",
-    limits="A lead for review, not a claim that the rule is missing.",
-    entry="The operation named above.", needs="An ordinary account.",
-    how="The attacker sends an unexpected value, repeats the request or sends two at the same time.",
-    method="Syntax-tree heuristics",
-)
-SUPPRESS = Family(
-    control="Part of a security check is switched off from inside the repository.",
-    expected="Each suppression has an owner, a reason and an expiry date.",
-    investigate="Read each suppressed line again and decide whether the reason still holds.",
-    benign="Many suppressions are reviewed false alarms.",
-    limits="This audit ignores the directive. Other tools in your pipeline may obey it.",
-    entry="Not an entry point by itself.", needs="Not applicable.",
-    how="A flaw behind the directive stays invisible to the tool that obeys it.",
-    method="Directive inventory",
-)
 
 D = Domain
 C, H, M, L, I = Severity.CRITICAL, Severity.HIGH, Severity.MEDIUM, Severity.LOW, Severity.INFO
@@ -192,6 +79,8 @@ _add(D.AUTHENTICATION, CODE, [
     ("auth.fixed-key", "Key that signs logins is written in the code", H, 321, "A07:2025", "13.3.1 9.1.3", "Anyone who reads the code can forge a login.", "Load the key from a secret manager and replace the exposed one."),
     ("auth.plain-password", "Passwords appear to be stored as plain text", H, 256, "A07:2025", "11.4.2", "A database leak exposes every password.", "Store argon2, scrypt or bcrypt hashes."),
     ("auth.fast-hash", "Password hashed with a fast function", H, 916, "A04:2025", "11.4.2", "Most passwords in a leaked table can be guessed quickly.", "Use argon2, scrypt or bcrypt."),
+    ("auth.weak-cost", "Password hash is too cheap to compute", M, 916, "A04:2025", "11.4.2", "Passwords in a leaked table can be guessed many times faster than they should.", "Raise the cost: bcrypt 12, or PBKDF2 with 600,000 rounds. Hash again at the next login."),
+    ("log.whole-request", "Whole request is written to the log", L, 532, "A09:2025", "16.2.5", "Passwords, card numbers and tokens in the request end up in the log.", "Log an id and the fields that you need."),
     ("auth.weak-random", "Predictable random value used for security", M, 330, "A04:2025", "11.5.1", "An attacker can guess the token, code or key.", "Use the platform's cryptographic random generator."),
     ("auth.default-credentials", "Default account in the code", H, 1392, "A07:2025", "6.3.2", "Anyone who tries the well-known login gets in.", "Remove the account or force a new password at first start."),
     ("auth.cookie-httponly", "Login cookie readable by page scripts", L, 1004, "A02:2025", "3.3.4", "One script injection is enough to steal the session.", "Set HttpOnly."),
@@ -269,6 +158,8 @@ _add(D.CRYPTO, CODE, [
     ("crypto.fixed-iv", "Fixed nonce or IV", M, 329, "A04:2025", "11.3.4", "Equal messages look equal, and with GCM the key can be recovered.", "Generate a new random nonce for each message."),
     ("crypto.tls-off", "TLS certificate check is off", H, 295, "A04:2025", "12.3.2", "Someone on the network can read and change this traffic.", "Remove the setting, or trust your private CA's certificate."),
     ("crypto.short-key", "Key is too short", M, 326, "A04:2025", "11.2.3", "The key can be broken with known methods.", "Use RSA 3072 or more, or an elliptic curve."),
+    ("crypto.no-integrity", "Encrypted data can be changed unnoticed", M, 353, "A04:2025", "11.3.3", "Someone who can send encrypted data may change it, or read it with many tries.", "Use AES-GCM, or check an HMAC before decrypting."),
+    ("crypto.plain-http", "Key sent without encryption", M, 319, "A04:2025", "12.3.1", "Someone on the network can read the key and use it.", "Call the https address, and send the key in a header."),
     ("crypto.timing", "Secret compared with ==", L, 208, "A04:2025", "11.2.4", "Response times can leak the value piece by piece.", "Use a constant-time compare."),
 ])
 _add(D.SUPPLY_CHAIN, SUPPLY, [

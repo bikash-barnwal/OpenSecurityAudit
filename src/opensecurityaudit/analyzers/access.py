@@ -63,17 +63,22 @@ def _missing(ctx: Context, framework: str, group: list[Route], middleware: tuple
     by_file = defaultdict(list)
     for route in group:
         by_file[route.file].append(route)
-    out = []
+    out, unsure = [], []
     for route in bare:
         near = by_file[route.file]
         checked = [r for r in near if r.auth]
         strong = len(near) >= 3 and len(checked) * 2 >= len(near)
         share = f"{len(checked)} of {len(near)} routes in this file" if strong else f"{len(guarded)} of {len(group)} {framework} routes in the project"
         if not strong and len(guarded) * 2 < len(group):
+            unsure.append(route)
             continue
         out.append(hit(rule, route.file, route.line, f"{share} check who is calling. {route.label} does not.", repo=ctx.repo, conf=Confidence.MEDIUM, route=route.label, symbol=route.symbol))
     if len(out) > 10:
         out = _per_file(out)
+    if unsure:
+        first = unsure[0]
+        out.append(hit(rule, first.file, first.line, f"Only {len(guarded)} of {len(group)} {framework} routes check who is calling, and {len(unsure)} open ones change data. {first.label} is the first. Decide for each one whether it is meant to be public.",
+                       repo=ctx.repo, conf=Confidence.LOW, route=first.label, symbol=first.symbol, key=framework, extra={"routes": [r.label for r in unsure[:40]]}))
     return out
 
 

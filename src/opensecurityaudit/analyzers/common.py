@@ -10,7 +10,7 @@ import yaml
 
 from ..core.models import Confidence, Inventory, Raw, Route, Validation
 from ..core.prefilter import possible
-from ..discover.walk import File, Repo
+from ..discover.walk import PIECES, File, Repo
 
 
 @dataclass
@@ -38,7 +38,7 @@ def hit(rule: str, file: File | str, line: int, what: str, *, sure: bool = True,
     code = more.pop("code", None)
     if code is None:
         rows = file.lines if isinstance(file, File) else (repo.files[path].lines if repo and path in repo.files else [])
-        code = rows[line - 1].strip()[:240] if 0 < line <= len(rows) else ""
+        code = rows[line - 1].strip()[:4000] if 0 < line <= len(rows) else ""
     confidence = conf or (Confidence.HIGH if sure else Confidence.MEDIUM)
     validation = more.pop("validation", None) or (Validation.STRONG if confidence is Confidence.HIGH else Validation.POTENTIAL)
     return Raw(rule=rule, file=path, line=line, what=what, code=code, confidence=confidence, validation=validation, engine=more.pop("engine", "OpenSecurityAudit rules"), engine_rule=more.pop("engine_rule", rule), **more)
@@ -51,10 +51,16 @@ def line_at(text: str, position: int) -> int:
 def search(file: File, pattern: str, flags: int = 0):
     """Matches with their line numbers."""
     text = file.searchable
-    if not possible(pattern, flags, text, file.folded):
-        return
-    for m in re.compile(pattern, flags).finditer(text):
-        yield line_at(text, m.start()), m
+    if possible(pattern, flags, text, file.folded):
+        for m in re.compile(pattern, flags).finditer(text):
+            yield line_at(text, m.start()), m
+    if not file.copied:
+        for number, piece in file.pieces()[:PIECES]:
+            for m in re.compile(pattern, flags).finditer(piece):
+                yield number, m
+
+
+MAX_NODES = 500_000
 
 
 class LineDict(dict):
@@ -96,16 +102,27 @@ def _tagged(loader: _Loader, suffix: str, node: yaml.Node) -> Any:
 
 def load_yaml(text: str, limit: int = 40) -> list[Any]:
     """Every document, with line numbers. Refuses files whose aliases would grow without end."""
-    if text.count("*") > 2000 and text.count("&") > 20:
-        raise yaml.YAMLError("too many aliases")
-    if len(re.findall(r"^\s*(?:-\s+)?[\w.-]*:?\s*&\w+\s*\[?\s*\*", text, re.M)) > 5:
-        raise yaml.YAMLError("nested aliases")
-    out = []
-    for doc in yaml.load_all(text, Loader=_Loader):
-        out.append(doc)
-        if len(out) >= limit:
-            break
+    out: list[Any] = []
+    loader = _Loader(text)
+    try:
+        while loader.check_node() and len(out) < limit:
+            node = loader.get_node()
+            if "*" in text and _size(node, {}) > MAX_NODES:
+                raise yaml.YAMLError("the aliases would grow without end")
+            out.append(loader.construct_document(node))
+    finally:
+        loader.dispose()
     return out
+
+
+def _size(node: yaml.Node, known: dict[int, int]) -> int:
+    """How many values this is once every alias is written out."""
+    if id(node) in known:
+        return known[id(node)]
+    known[id(node)] = MAX_NODES + 1  # an alias to something around itself never ends
+    parts = [x for pair in node.value for x in pair] if isinstance(node, yaml.MappingNode) else node.value if isinstance(node, yaml.SequenceNode) else []
+    known[id(node)] = min(1 + sum(_size(part, known) for part in parts), MAX_NODES + 1)
+    return known[id(node)]
 
 
 def yes(value: Any) -> bool:

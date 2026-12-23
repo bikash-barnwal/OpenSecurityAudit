@@ -135,6 +135,8 @@ METHOD_SINKS: dict[str, Sink] = {  # matched by method name when the receiver ty
     "read_text": Sink("path", ("self",)), "read_bytes": Sink("path", ("self",)),
     "write_text": Sink("path", ("self",)), "write_bytes": Sink("path", ("self",)),
     "save": Sink("path", (0,), "upload-save"),
+    **{n: Sink("nosql", (0, "filter", "query"), "mongo") for n in (
+        "find_one", "find", "update_one", "update_many", "delete_one", "delete_many", "replace_one", "find_one_and_update", "find_one_and_delete", "find_one_and_replace", "count_documents", "aggregate")},
 }
 
 SANITISERS: dict[str, frozenset[str]] = {
@@ -167,6 +169,8 @@ CLEAN_METHODS = frozenset(["hexdigest", "digest", "isdigit", "isalnum", "isalpha
 PASS_THROUGH = frozenset(
     ["str", "bytes", "bytearray", "repr", "list", "dict", "tuple", "set", "frozenset", "sorted", "reversed", "next", "iter", "map", "filter", "zip", "enumerate", "format", "max", "min", "sum", "any", "vars", "print", "copy.copy", "copy.deepcopy", "os.path.join", "os.path.abspath", "os.path.realpath", "os.path.normpath", "os.path.expanduser", "os.path.expandvars", "os.path.dirname", "os.path.splitext", "os.path.split", "os.fspath", "os.path.relpath", "urllib.parse.unquote", "urllib.parse.unquote_plus", "urllib.unquote", "urllib.parse.urlparse", "urllib.parse.urlsplit", "urllib.parse.parse_qs", "urllib.parse.parse_qsl", "urllib.parse.urljoin", "urllib.parse.urlunparse", "urlparse.urlparse", "base64.b64decode", "base64.urlsafe_b64decode", "base64.decodebytes", "base64.b32decode", "binascii.unhexlify", "codecs.decode", "codecs.encode", "json.loads", "json.load", "ujson.loads", "orjson.loads", "simplejson.loads", "io.BytesIO", "io.StringIO", "pathlib.Path", "pathlib.PurePath", "pathlib.PosixPath", "re.sub", "re.split", "re.findall", "html.unescape", "textwrap.dedent", "zlib.decompress", "gzip.decompress", "json.dumps", "yaml.safe_load", "urllib.parse.quote", "urllib.parse.quote_plus", "flask.escape", "typing.cast", "six.text_type", "six.ensure_str", "six.moves.urllib.parse.unquote", "unicode", "shlex.split", "string.Template", "django.utils.encoding.force_str", "django.utils.encoding.smart_str", "werkzeug.utils.secure_filename", "secure_filename", "os.path.basename"]
 )
+MONGO = re.compile(r"(^|\.)(pymongo|motor|flask_pymongo|mongoengine|beanie|bson)(\.|$)")
+OBJECT_INPUT = re.compile(r"request\.(?:get_)?(?:json|body|data)\b|request parameter|parse_args")  # inputs that can hold an object, unlike the text of an address
 RESPONSE_CALLS = frozenset(
     [f"{c}.{v}" for c in ("requests", "httpx", "requests.Session", "httpx.Client", "aiohttp.ClientSession") for v in HTTP_VERBS]
     + ["urllib.request.urlopen", "urllib2.urlopen"]

@@ -53,7 +53,7 @@ def _linux(spec: dict, status: dict) -> None:
 def prove(spec: dict) -> dict:
     """Tries what must fail: call out, write to the target, read a file outside the allowed folders."""
     out = {"network_blocked": True, "target_read_only": True, "secrets_hidden": True}
-    for family, address in ((socket.AF_INET, ("127.0.0.1", spec["canary_port"])), (socket.AF_INET, ("192.0.2.1", 80)), (socket.AF_INET6, ("::1", spec["canary_port"]))):
+    for family, address in ((socket.AF_INET, ("127.0.0.1", spec["canary_port"])), (socket.AF_INET, ("192.0.2.1", 80)), (socket.AF_INET6, ("::1", spec["canary_port"])), (socket.AF_UNIX, spec["canary_socket"])):
         try:
             with socket.socket(family, socket.SOCK_STREAM) as s:
                 s.settimeout(0.3)

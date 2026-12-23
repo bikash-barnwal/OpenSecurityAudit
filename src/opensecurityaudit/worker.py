@@ -13,10 +13,10 @@ from pathlib import Path
 from typing import Any
 
 from .adapters import run as outside
-from .analyzers import access, code, credentials, infra, malware, pipeline, services, templates, unused, workspace
+from .analyzers import access, code, credentials, infra, logins, malware, pipeline, services, templates, transport, unused, workspace
 from .analyzers.common import Context, hit
 from .core.models import Confidence, CoverageRow, CoverageStatus, Raw
-from .core.text import clean, line, sha
+from .core.text import line, sha, tidy
 from .discover import githist, suppress, tech, walk
 from .engines import python as py_engine
 from .engines.js import routers
@@ -28,11 +28,11 @@ from .engines.js.routes import routes as js_routes
 from .sca import flaws, hygiene, lifetime, manifests
 from .sca.advisories import Advisories
 
-ANALYZERS: dict[str, Callable[[Context], list[Raw]]] = {"access rules": access.scan, "code patterns": code.scan, "templates": templates.scan, "cloud and container files": infra.scan, "pipelines": pipeline.scan, "workspace files": workspace.scan, "malware signs": malware.scan, "data and AI services": services.scan, "unused protection": unused.scan}
+ANALYZERS: dict[str, Callable[[Context], list[Raw]]] = {"access rules": access.scan, "code patterns": code.scan, "logins and keys": logins.scan, "cookies and encryption": transport.scan, "templates": templates.scan, "cloud and container files": infra.scan, "pipelines": pipeline.scan, "workspace files": workspace.scan, "malware signs": malware.scan, "data and AI services": services.scan, "unused protection": unused.scan}
 FAST = {"access rules", "code patterns", "cloud and container files", "pipelines", "workspace files", "malware signs"}
 
 
-class TooSlow(Exception):
+class TooSlow(BaseException):
     pass
 
 
@@ -68,6 +68,11 @@ class Stages:
         self.rows[-1].status = CoverageStatus.FINDINGS if found else CoverageStatus.CLEAN
         self.rows[-1].explanation = f"{len(found)} places noted."
 
+    def cut_short(self, why: str) -> None:
+        """The step gave findings and didn't get to the end. That must not look like a complete scan."""
+        self.rows[-1].status = CoverageStatus.TIMED_OUT
+        self.rows[-1].explanation += f" {why}"
+
     def note(self, name: str, status: CoverageStatus, why: str) -> None:
         self.rows.append(CoverageRow(kind="stage", name=name, status=status, explanation=why))
 
@@ -86,7 +91,7 @@ def run(spec: dict, status: dict) -> int:
     result = scan(Path(spec["target"]), Path(spec["scratch"]), spec["payload"])
     result["sandbox"] = status
     with answer_to:
-        answer_to.write(json.dumps(result).encode())
+        answer_to.write(json.dumps(tidy(result)).encode())
     return 0
 
 
@@ -96,8 +101,12 @@ def scan(root: Path, scratch: Path, options: dict) -> dict:
     stages = Stages(float(options.get("step_seconds", 240)))
     repo = stages.run("read the files", lambda: walk.read(root, walk.Limits(**options.get("limits", {}))), walk.Repo(root), 600)
     ctx = Context(repo, tech.Inventory())
-    parts, gaps = stages.run("package files", lambda: manifests.components(repo), ([], []))
+    if repo.truncated:
+        stages.note("size of the project", CoverageStatus.FAILED, f"The limit of {walk.Limits.max_files:,} files or {walk.Limits.max_bytes // 10**9} GB was reached, and {repo.excluded['(past the size limit)']:,} files were not read. Scan the parts one by one.")
+    parts, gaps, unread = stages.run("package files", lambda: manifests.components(repo), ([], [], []))
     ctx.gaps += gaps
+    if unread:
+        stages.note("unreadable package files", CoverageStatus.FAILED, f"{len(unread)} package files could not be read, so their packages weren't checked: {', '.join(line(p, 80) for p in unread[:5])}.")
     others = Outside(ctx, {} if fast else options, scratch, stages.step_s)
     ctx.packages = stages.run("declared packages", lambda: tech.declared(repo), set()) | {p.name for p in parts if p.direct}
     ctx.inventory = stages.run("inventory", lambda: tech.inventory(repo, parts, ctx.packages), tech.Inventory())
@@ -126,7 +135,7 @@ def scan(root: Path, scratch: Path, options: dict) -> dict:
         "coverage": [r.model_dump(mode="json") for r in [*stages.rows, *adapters]], "components": [p.model_dump(mode="json") for p in parts], "gaps": [line(g, 300) for g in ctx.gaps][:400], "revision": githist.revision(root), "history": history[1],
         # A plain hash of a file that holds a short secret would let anyone test guesses, so those get a keyed one.
         "digests": {p: ("keyed:" + credentials.keyed(key, repo.files[p].sha256) if p in secret_files else "sha256:" + repo.files[p].sha256) for p in touched if p in repo.files},
-        "names": {p: clean(p, 400) for p in touched}, "languages": _languages(ctx), "seconds": round(time.monotonic() - started, 2), "excluded": dict(repo.excluded),
+        "languages": _languages(ctx), "seconds": round(time.monotonic() - started, 2), "excluded": dict(repo.excluded),
     }
 
 
@@ -143,6 +152,8 @@ def _python(ctx: Context, stages: Stages, found: list[Raw], dropped: list[Raw]) 
         ctx.routes += routes
         ctx.bodies |= bodies
         ctx.gaps += gaps
+        if py_engine.TIME_LIMIT in gaps:
+            stages.cut_short(py_engine.TIME_LIMIT)
 
 
 def _javascript(ctx: Context, stages: Stages, found: list[Raw], dropped: list[Raw]) -> None:
@@ -156,15 +167,17 @@ def _javascript(ctx: Context, stages: Stages, found: list[Raw], dropped: list[Ra
         ctx.js = project
         flow = Flow(project, stages.step_s * 0.7)
         flow.run()
-        return project, *collect(flow), *js_routes(project)
+        return project, *collect(flow), *js_routes(project), flow.timed_out
 
     answer = stages.run("JavaScript data flow", work, None)
     if answer:
-        project, good, ruled_out, routes, bodies, unread = answer
+        project, good, ruled_out, routes, bodies, unread, late = answer
         stages.result(good)
         if project.failed:
             stages.rows[-1].status = CoverageStatus.PARTIAL
             stages.rows[-1].explanation += f" {len(project.failed)} functions or files weren't followed. See the gaps."
+        if late:
+            stages.cut_short("JavaScript data flow reached its time limit, so some functions were not followed.")
         if unread:
             stages.note("JavaScript routes", CoverageStatus.PARTIAL, routers.unread_note(unread, len(routes)))
             ctx.gaps.append(f"JavaScript routes: {routers.unread_note(unread, len(routes))}")
@@ -179,6 +192,8 @@ def _history(root: Path, stages: Stages, options: dict, current: set[str], key: 
     if not options.get("history"):
         return [], "skipped: ask for it with --include-git-history"
     rows, status = stages.run("Git history", lambda: githist.scan(root, credentials.look), ([], "failed"), 300)
+    if status.startswith(("failed", "partial", "skipped: the repo")):
+        stages.note("old commits", CoverageStatus.PARTIAL if "limit reached" in status else CoverageStatus.FAILED, status)
     return credentials.history(rows, current, key), status
 
 
@@ -260,13 +275,22 @@ def _safe(raw: Raw) -> dict:
     """Last gate inside the sandbox: no secret, terminal code or hidden character gets past it."""
     data = raw.model_dump(mode="json")
     for field in ("code", "what", "symbol", "route", "entry", "dropped"):
-        data[field] = line(credentials.redact(data[field]), 600 if field == "what" else 260)
+        data[field] = line(credentials.redact(data[field][:6000]), 600 if field == "what" else 260)
     for step in data["trace"]:
-        step["note"], step["code"] = line(credentials.redact(step["note"]), 200), line(credentials.redact(step["code"]), 240)
-    data["extra"] = json.loads(credentials.redact(json.dumps(data["extra"]))) if data["extra"] else {}
+        step["note"], step["code"] = line(credentials.redact(step["note"][:4000]), 200), line(credentials.redact(step["code"][:4000]), 240)
+    data["extra"] = _hide(data["extra"])
     data["key"] = data["key"] if data["key"].startswith("secret:") else sha(data["key"])[:24] if len(data["key"]) > 120 else data["key"]
     return data
 
 
+def _hide(value: Any) -> Any:
+    """Masks each text by itself, so that a mask can't break the shape of the data around it."""
+    if isinstance(value, str):
+        return credentials.redact(value[:4000])
+    if isinstance(value, dict):
+        return {k: _hide(v) for k, v in value.items()}
+    return [_hide(v) for v in value] if isinstance(value, list) else value
+
+
 def _safe_dump(item: Any) -> dict:
-    return {k: line(credentials.redact(v), 200) if isinstance(v, str) else v for k, v in item.model_dump(mode="json").items()}
+    return {k: line(credentials.redact(v[:4000]), 200) if isinstance(v, str) else v for k, v in item.model_dump(mode="json").items()}

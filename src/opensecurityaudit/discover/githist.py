@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 import time
 from pathlib import Path
 
@@ -71,11 +73,18 @@ def _commit(repo, sha: bytes) -> bytes:
     return obj.id
 
 
+def _small(path: Path, limit: int) -> str:
+    """A pipe with the name of a Git file would block the scan for ever."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as fh:
+        return fh.read(limit).decode("utf-8", "replace") if stat.S_ISREG(os.fstat(fd).st_mode) else ""
+
+
 def revision(root: Path) -> str:
     """The commit that is checked out, read from plain files."""
     git = root / ".git"
     try:
-        head = (git / "HEAD").read_text("utf-8", "replace").strip()[:300]
+        head = _small(git / "HEAD", 4096).strip()[:300]
         if not head.startswith("ref: "):
             return head if len(head) == 40 and head.isalnum() else ""
         ref = head[5:]
@@ -83,8 +92,8 @@ def revision(root: Path) -> str:
             return ""
         loose = git / ref
         if loose.is_file() and not loose.is_symlink():
-            return loose.read_text("ascii", "replace").strip()[:40]
-        for row in (git / "packed-refs").read_text("utf-8", "replace").splitlines():
+            return _small(loose, 4096).strip()[:40]
+        for row in _small(git / "packed-refs", 20_000_000).splitlines():
             if row.endswith(" " + ref):
                 return row[:40]
     except OSError:

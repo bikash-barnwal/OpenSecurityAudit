@@ -24,6 +24,15 @@ def clean(text: str, limit: int = 2000) -> str:
     return text if len(text) <= limit else text[:limit] + " [cut]"
 
 
+def tidy(value):
+    """The same data without control characters and half characters in any text or key. For names, which can't be cut."""
+    if isinstance(value, str):
+        return value if value.isprintable() else CONTROL.sub(lambda m: f"\\x{ord(m.group()):02x}", value).encode("utf-8", "backslashreplace").decode("utf-8")
+    if isinstance(value, dict):
+        return {tidy(k): tidy(v) for k, v in value.items()}
+    return [tidy(v) for v in value] if isinstance(value, (list, tuple)) else value
+
+
 def line(text: str, limit: int = MAX_EXCERPT) -> str:
     return " ".join(clean(text, limit).split())
 

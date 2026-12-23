@@ -7,7 +7,8 @@ import re
 from collections.abc import Iterator
 
 from .models import Category, Finding, Severity, Verdict
-from .pytaint.indexer import Func, Module, Project, decorator_names, dotted
+from .python_guards import Guards
+from .pytaint.indexer import Module, Project, decorator_names, dotted
 from .secrets import is_real_secret
 
 SECRET_NAME = re.compile(r"(secret|passw(or)?d|passwd|pwd|api_?key|access_?key|private_?key|auth_?token|access_?token|signing_?key|encryption_?key)", re.I)
@@ -15,7 +16,6 @@ NOT_SECRET_NAME = re.compile(r"(_(url|uri|name|field|header|prefix|type|path|fil
 SIGNING_NAME = re.compile(r"^(app\.)?(flask_)?(secret_key|jwt_secret(_key)?|jwt_key|session_secret|cookie_secret)$", re.I)
 SECURITY_WORD = re.compile(r"(token|secret|session|passw|otp|nonce|csrf|salt|api_?key|verification|reset_?code|auth)", re.I)
 RANDOM_CALLS = {f"random.{n}" for n in ("random", "randint", "choice", "choices", "randrange", "getrandbits", "sample", "uniform")}
-AUTH_MARK = re.compile(r"(login|auth|permission|jwt|token_required|token_auth|require|protected|admin|current_user|get_user|verify|role|principal|access|session)", re.I)
 WRITE_VERBS = re.compile(r"(post|put|patch|delete)", re.I)
 OPEN_ROUTE = re.compile(r"(login|log_in|signin|sign_in|register|signup|sign_up|logout|health|ping|webhook|callback|forgot|reset|token|index|home|public|refresh|contact|subscribe)", re.I)
 
@@ -23,6 +23,7 @@ OPEN_ROUTE = re.compile(r"(login|log_in|signin|sign_in|register|signup|sign_up|l
 class Checker:
     def __init__(self, project: Project) -> None:
         self.p = project
+        self.guards = Guards(project)
         self.web = any(f.routes for f in project.funcs.values())
         self.routes = {id(f.node) for f in project.funcs.values() if f.routes or f.params[:1] == ["request"]}
 
@@ -196,7 +197,7 @@ class Checker:
     def unguarded_routes(self, m: Module) -> Iterator[Finding]:
         """A route that changes data with no login check, in a file where most routes have one."""
         routes = [f for f in m.funcs.values() if f.routes]
-        guarded = [f for f in routes if _has_auth(f)]
+        guarded = [f for f in routes if self.guards.marks(f)]
         if len(routes) < 3 or len(guarded) * 2 < len(routes):
             return
         for func in routes:
@@ -286,15 +287,3 @@ def _secret_name(name: str) -> bool:
 
 def _mask(code: str) -> str:
     return re.sub(r"(['\"])([^'\"]{3})[^'\"]{2,}(['\"])(?!.*['\"])", r"\1\2***\3", code)
-
-
-def _has_auth(func: Func) -> bool:
-    marks = [d for d in decorator_names(func.node) if d.rpartition(".")[2] not in ("route", "get", "post", "put", "delete", "patch")]
-    if any(AUTH_MARK.search(d) for d in marks):
-        return True
-    defaults = [*func.node.args.defaults, *[d for d in func.node.args.kw_defaults if d], *[a.annotation for a in func.node.args.args if a.annotation]]
-    if any(AUTH_MARK.search(ast.unparse(d)) and "Depends" in ast.unparse(d) for d in defaults):
-        return True
-    decorators = " ".join(ast.unparse(d) for d in func.node.decorator_list)
-    body = " ".join(ast.unparse(s) for s in func.node.body[:6])
-    return "Depends" in decorators or bool(re.search(r"current_user|session\[|session\.get|request\.user|verify_token|is_authenticated|get_jwt|authorization", body, re.I))

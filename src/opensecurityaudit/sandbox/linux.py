@@ -24,11 +24,13 @@ FS_EXECUTE, FS_WRITE_FILE, FS_READ_FILE, FS_READ_DIR = 1, 2, 4, 8
 FS_ALL = {1: (1 << 13) - 1, 2: (1 << 14) - 1, 3: (1 << 15) - 1, 4: (1 << 15) - 1}
 FS_FILE_ONLY = FS_EXECUTE | FS_WRITE_FILE | FS_READ_FILE | (1 << 14) | (1 << 15)
 SYSCALLS = {  # calls that a scanner has no reason to make
-    "x86_64": {"socket": 41, "ptrace": 101, "mount": 165, "umount2": 166, "swapon": 167, "reboot": 169, "init_module": 175, "add_key": 248, "request_key": 249, "keyctl": 250, "unshare": 272,
+    "x86_64": {"socket": 41, "connect": 42, "bind": 49, "listen": 50, "ptrace": 101, "mount": 165, "umount2": 166, "swapon": 167, "reboot": 169, "init_module": 175, "add_key": 248, "request_key": 249, "keyctl": 250, "unshare": 272,
                "perf_event_open": 298, "open_by_handle_at": 304, "setns": 308, "process_vm_readv": 310, "process_vm_writev": 311, "finit_module": 313, "kexec_file_load": 320, "bpf": 321, "userfaultfd": 323, "io_uring_setup": 425},
-    "aarch64": {"socket": 198, "ptrace": 117, "mount": 40, "umount2": 39, "swapon": 224, "reboot": 142, "init_module": 105, "add_key": 217, "request_key": 218, "keyctl": 219, "unshare": 97,
+    "aarch64": {"socket": 198, "connect": 203, "bind": 200, "listen": 201, "ptrace": 117, "mount": 40, "umount2": 39, "swapon": 224, "reboot": 142, "init_module": 105, "add_key": 217, "request_key": 218, "keyctl": 219, "unshare": 97,
                 "perf_event_open": 241, "open_by_handle_at": 265, "setns": 268, "process_vm_readv": 270, "process_vm_writev": 271, "finit_module": 273, "kexec_file_load": 294, "bpf": 280, "userfaultfd": 282, "io_uring_setup": 425},
 }
+PAIR, CLONE_CALL, CLONE3 = {"x86_64": 53, "aarch64": 199}, {"x86_64": 56, "aarch64": 220}, 435
+NEW_SPACES = 0x7E020000  # every flag that makes a new namespace
 AUDIT_ARCH = {"x86_64": 0xC000003E, "aarch64": 0xC00000B7}
 
 
@@ -101,21 +103,26 @@ def no_new_privileges() -> None:
 
 
 def seccomp() -> None:
-    """Refuses network sockets of every family but local ones, and calls that change the kernel or other processes."""
+    """Refuses calls that reach outside, change the kernel or touch other processes.
+
+    No socket of any family: a local one can reach the Docker service or the desktop bus through a path, which a network namespace doesn't stop.
+    Connected pairs between own processes stay, apart from the kind that can be pointed at another address later.
+    """
     machine = platform.machine()
     if machine not in SYSCALLS:
         raise OSError(f"no system-call list for {machine}")
     numbers = SYSCALLS[machine]
     load, jump_eq, jump_ge, ret = 0x20, 0x15, 0x35, 0x06
-    allow, refuse, kill = 0x7FFF0000, 0x00050000 | 1, 0x80000000
+    equal_bits, any_bit = 0x54, 0x45
+    allow, refuse, unknown, kill = 0x7FFF0000, 0x00050000 | 1, 0x00050000 | 38, 0x80000000
     code: list[tuple[int, int, int, int]] = [(load, 0, 0, 4), (jump_eq, 1, 0, AUDIT_ARCH[machine]), (ret, 0, 0, kill), (load, 0, 0, 0)]
     if machine == "x86_64":  # the x32 call table would get round the numbers below
         code += [(jump_ge, 0, 1, 0x40000000), (ret, 0, 0, refuse)]
-    for name, number in numbers.items():
-        if name == "socket":
-            code += [(jump_eq, 0, 4, number), (load, 0, 0, 16), (jump_eq, 1, 0, 1), (ret, 0, 0, refuse), (load, 0, 0, 0)]
-        else:
-            code += [(jump_eq, 0, 1, number), (ret, 0, 0, refuse)]
+    for number in numbers.values():
+        code += [(jump_eq, 0, 1, number), (ret, 0, 0, refuse)]
+    code += [(jump_eq, 0, 5, PAIR[machine]), (load, 0, 0, 24), (equal_bits, 0, 0, 0xF), (jump_eq, 0, 1, 2), (ret, 0, 0, refuse), (load, 0, 0, 0)]  # datagram pairs
+    code += [(jump_eq, 0, 4, CLONE_CALL[machine]), (load, 0, 0, 16), (any_bit, 0, 1, NEW_SPACES), (ret, 0, 0, refuse), (load, 0, 0, 0)]
+    code += [(jump_eq, 0, 1, CLONE3), (ret, 0, 0, unknown)]  # its flags can't be read here; without it the system library uses clone
     code.append((ret, 0, 0, allow))
     program = b"".join(struct.pack("HBBI", *line) for line in code)
     keep = ctypes.create_string_buffer(program, len(program))

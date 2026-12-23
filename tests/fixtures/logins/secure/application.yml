@@ -1,0 +1,10 @@
+app:
+  jwt-secret: ${JWT_SECRET}
+  webhook-secret: ${WEBHOOK_SECRET:?set this before the start}
+  issuer: ${JWT_ISSUER:https://login.example.org}
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${COOKIE_SECURE:true}

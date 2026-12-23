@@ -10,7 +10,7 @@ import re
 from typing import Any
 
 TOKEN = re.compile(r"""
-    (?P<space>[ \t\r]+|\#[^\n]*|//[^\n]*|/\*[\s\S]*?\*/)
+    (?P<space>[ \t\r]+|\#[^\n]*|//[^\n]*|/\*[\s\S]*?(?:\*/|\Z))
   | (?P<line>\n)
   | (?P<heredoc><<-?\s*"?(?P<tag>\w+)"?[ \t]*\r?\n)
   | (?P<number>-?\d+(?:\.\d+)?(?![\w.]))
@@ -254,7 +254,7 @@ def _end_of_string(text: str, position: int) -> int:
 
 
 def _plain(text: str) -> str:
-    whole = re.fullmatch(r"\$\{\s*([^{}]*?)\s*\}", text)  # "${var.x}" is the same as var.x
+    whole = re.fullmatch(r"\$\{([^{}]*)\}", text)  # "${var.x}" is the same as var.x
     if whole:
-        return Unknown(whole.group(1))
+        return Unknown(whole.group(1).strip())
     return text.replace('\\"', '"').replace("\\\\", "\\") if "\\" in text else text

@@ -85,13 +85,13 @@ def _imported(ctx: Context, part: Component) -> bool | None:
 
 def _npm_imports(ctx: Context) -> set[str]:
     if "npm_imports" not in ctx.cache:
-        rx = re.compile(r"""(?:from\s+|require\(\s*|import\(\s*|^\s*import\s+)["']((?:@[\w.-]+/)?[\w.-]+)""", re.M)
+        rx = re.compile(r"""(?:from\s+|require\(\s*|import\(\s*|^[ \t]*import\s+)["']((?:@[\w.-]+/)?[\w.-]+)""", re.M)
         ctx.cache["npm_imports"] = {m.group(1) for f in ctx.repo.own(".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte") for m in rx.finditer(f.text)}
     return ctx.cache["npm_imports"]
 
 
 def _python_imports(ctx: Context) -> set[str]:
     if "py_imports" not in ctx.cache:
-        rx = re.compile(r"^\s*(?:from|import)\s+(\w+)", re.M)
+        rx = re.compile(r"^[ \t]*(?:from|import)\s+(\w+)", re.M)
         ctx.cache["py_imports"] = {m.group(1) for f in ctx.repo.own(".py") for m in rx.finditer(f.text)}
     return ctx.cache["py_imports"]

@@ -125,6 +125,8 @@ def _call(flow, node: Node, truth: bool, env: Env) -> list[Guard]:
         listed = know.LIST_NAME.search(owner.rpartition(".")[2]) or owner.startswith(("[", "new Set")) or _is_list(flow, callee, env)
         if truth and listed and not tainted_list and args[0].type not in ("string",):
             return _named(flow, first, know.ALL, env)
+        if not truth and tainted_list and args[0].type == "string" and first.strip("'\"") == "/":
+            return [(owner, frozenset({"path"}), "")]  # without a slash a name can't leave its folder
         if not truth and tainted_list and args[0].type == "string" and first.strip("'\"") in ("..", "../"):
             return [(owner, NONE, "a check for '..'")]
         return []

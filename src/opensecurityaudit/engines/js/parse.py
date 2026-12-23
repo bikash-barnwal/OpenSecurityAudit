@@ -16,7 +16,8 @@ _TS = Language(tree_sitter_typescript.language_typescript())
 _TSX = Language(tree_sitter_typescript.language_tsx())
 FUNCTIONS = {"function_declaration", "function_expression", "arrow_function", "method_definition", "generator_function", "generator_function_declaration"}
 CLASSES = {"class_declaration", "abstract_class_declaration", "class"}
-SCRIPT = re.compile(r"<script\b[^>]*>([\s\S]*?)</script>", re.I)
+SCRIPT = re.compile(r"<script\b[^>]{0,2000}>([\s\S]*?)(?:</script>|\Z)", re.I)
+HEAD = r"\s*(?:(?://[^\n]*\n|/\*(?:[^*]|\*(?!/))*+\*/)\s*)*+"  # comments before the first line; written so that it can match in one way only
 MAX_DEPTH = 220
 
 
@@ -81,8 +82,8 @@ def parse(path: str, text: str) -> Module:
     root = Parser(language).parse(source).root_node
     module = Module(path, source, root, text.split("\n"))
     head = text[:600]
-    module.use_server = bool(re.match(r"\s*(//[^\n]*\n|/\*[\s\S]*?\*/|\s)*['\"]use server['\"]", head))
-    module.use_client = bool(re.match(r"\s*(//[^\n]*\n|/\*[\s\S]*?\*/|\s)*['\"]use client['\"]", head))
+    module.use_server = bool(re.match(HEAD + r"['\"]use server['\"]", head))
+    module.use_client = bool(re.match(HEAD + r"['\"]use client['\"]", head))
     _index(module)
     return module
 

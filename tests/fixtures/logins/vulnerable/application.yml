@@ -1,0 +1,9 @@
+app:
+  jwt-secret: ${JWT_SECRET:local-signing-text-please-change}  # expect: auth.fixed-key
+  webhook-secret: ${WEBHOOK_SECRET:local-webhook-text}
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: false  # expect: auth.cookie-httponly
+        secure: ${COOKIE_SECURE:false}  # expect: auth.cookie-secure

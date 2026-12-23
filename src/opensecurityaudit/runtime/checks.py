@@ -13,8 +13,8 @@ from ..core.text import line
 from .gate import Blocked, Gate, Reply, Stopped
 from .scope import PROBES, Scope, Target, load, refuse
 
-LEAKS = re.compile(r"Traceback \(most recent call last\)|Werkzeug Debugger|at [\w.<>]+ \(/[^)]+:\d+:\d+\)|<title>[^<]*(?:DEBUG = True|Whoops)|DJANGO_SETTINGS_MODULE|SQLSTATE\[|java\.lang\.\w+Exception", re.I)
-SHAPES = [re.compile(r"^\s*[A-Z][A-Z0-9_]+\s*=", re.M), re.compile(r"^ref: refs/"), re.compile(r"^\[core\]", re.M)]
+LEAKS = re.compile(r"Traceback \(most recent call last\)|Werkzeug Debugger|\bat [\w.<>]{1,200} \(/[^)\n]{1,300}:\d{1,9}:\d{1,9}\)|<title>[^<]{0,300}(?:DEBUG = True|Whoops)|DJANGO_SETTINGS_MODULE|SQLSTATE\[|java\.lang\.\w+Exception", re.I)
+SHAPES = [re.compile(r"^[ \t]*[A-Z][A-Z0-9_]+\s*=", re.M), re.compile(r"^ref: refs/"), re.compile(r"^\[core\]", re.M)]
 FILES = list(zip(PROBES["exposed-files"], SHAPES, strict=True))
 STRANGER = "https://opensecurityaudit.invalid"
 

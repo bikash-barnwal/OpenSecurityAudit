@@ -54,7 +54,7 @@ LOOKUPS = re.compile(r"^(find(Unique|First|Many|ById|ByPk|One|All|OrFail|UniqueO
 LIST_NAME = re.compile(r"allow|permit|valid|safe|white|trusted|known|supported|accepted|approved|options|choices|enum|^[A-Z][A-Z0-9_]+$|(types|roles|statuses|columns|fields|hosts|origins|domains|paths|categories|formats)$", re.I)
 BASE_NAME = re.compile(r"(root|base|dir|folder|upload|public|static|safe)", re.I)
 SAFE_SCHEMA = re.compile(r"\.(uuid|enum|nativeEnum|literal|number|int|boolean|bool|date|datetime|cuid2?|nanoid|ulid|bigint|isUUID|isInt|valid|guid)\(|coerce\.(number|boolean|date)")
-AUTH_WORD = re.compile(r"(auth|login|logged|session|jwt|token|passport|protect|guard|require|ensure|verify|permission|role|admin|acl|rbac|current_?user|get_?user|user_?id|clerk|cookies|credential|principal|api_?key|signature|withUser|identity)", re.I)
+AUTH_WORD = re.compile(r"(auth|login|logged|session|jwt|token|passport|protect|guard|require|ensure|verify|permission|role|admin|acl|rbac|current_?user|get_?user|user_?id|clerk|cookies|credential|principal|api_?key|signature|withUser|identity|staff|(?<!read)(?<!Read)Only\b)", re.I)
 
 
 NOT_AUTH = re.compile(r"^(?:cors|csrf|csurf|helmet|express\.|body-?parser|cookie-?parser|cookies$|session$|cookie-?session|morgan|compression|passport\.(?:initialize|session)|\w*(?:rate|limit|throttle|log(?:ger|Request)|multer|upload|router|routes)\w*)", re.I)

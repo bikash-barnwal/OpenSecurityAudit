@@ -21,6 +21,9 @@ SAMPLES = re.compile(r"(^|/)(testing|examples?|samples?|benchmarks?|demos?|docs?
 SOURCE = re.compile(r"(^|/)(src|apps?|pages|server|api|internal|pkg|lib|controllers|routes|handlers|views|services|modules|features|com|org|net|io)/", re.I)
 OWN_WORDS = {".java", ".kt", ".cs", ".py", ".ts", ".tsx", ".rb", ".go"}  # languages where src/vendor/ is about vendors and not a copied library
 MAX_TEXT = 1_500_000
+SETTINGS = {".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".env", ".properties", ".xml", ".tf", ".md", ".txt", ".lock", ""}
+PROGRAM = (b"\x7fELF", b"MZ", b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\x00asm")  # how a compiled program starts
+LONG, PIECE, STEP, PIECES = 3000, 3000, 2700, 60  # long lines are searched in pieces that overlap
 LANGUAGES = {
     ".py": "Python", ".pyi": "Python", ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript", ".mts": "TypeScript", ".cts": "TypeScript",
     ".vue": "Vue", ".svelte": "Svelte", ".go": "Go", ".java": "Java", ".kt": "Kotlin", ".kts": "Kotlin", ".cs": "C#", ".rb": "Ruby", ".php": "PHP", ".rs": "Rust", ".c": "C", ".h": "C", ".cc": "C++", ".cpp": "C++", ".hpp": "C++",
@@ -64,8 +67,15 @@ class File:
         """The text with very long lines cut, so that no pattern can run for minutes on one hostile line."""
         if self._short is None:
             text = self.text or ""
-            self._short = "\n".join(row[:3000] for row in self.lines) if len(text) > 3000 and any(len(row) > 3000 for row in self.lines) else text
+            self._short = "\n".join(row[:LONG] for row in self.lines) if len(text) > LONG and any(len(row) > LONG for row in self.lines) else text
         return self._short
+
+    def pieces(self) -> list[tuple[int, str]]:
+        """What `searchable` leaves out, as short overlapping pieces with their line number."""
+        if len(self.searchable) == len(self.text or ""):
+            return []
+        cut = [(n, row) for n, row in enumerate(self.lines, 1) if len(row) > LONG]
+        return [(n, row[at : at + PIECE]) for n, row in cut for at in range(STEP, len(row) - (PIECE - STEP), STEP)][: PIECES + 1]
 
     @property
     def folded(self) -> str:
@@ -75,7 +85,7 @@ class File:
         return self._folded
 
 
-@dataclass(slots=True)
+@dataclass
 class Limits:
     max_files: int = 40_000
     max_bytes: int = 1_000_000_000
@@ -203,8 +213,10 @@ def _file(repo: Repo, root: Path, path: str, lim: Limits) -> None:
     finally:
         os.close(fd)
     file.sha256 = digest.hexdigest()
-    repo.bytes_total += file.size
+    repo.bytes_total += read_bytes  # not the size on paper: an empty file of 1 GB would use up the limit
     _decode(file, data)
+    if not file.copied and len(file.pieces()) > PIECES:
+        file.note = "; ".join(filter(None, [file.note, "very long lines were searched in part"]))
     if file.note:
         repo.skipped.append(f"{safe_line(path)}: {file.note}")
     repo.files[path] = file
@@ -216,10 +228,15 @@ def _decode(file: File, data: bytes) -> None:
         file.text = data[:MAX_TEXT].decode("utf-16", "replace")
         return
     if b"\0" in head:
-        file.binary = True
-        return
+        program = file.suffix not in LANGUAGES and head.startswith(PROGRAM)
+        if program or file.suffix not in LANGUAGES and file.suffix not in SETTINGS or data.count(b"\0") > len(data) // 3 + 8:
+            file.binary = True
+            file.note = "named like code, but not text. It wasn't read" if file.suffix in CODE else file.note
+            return
+        file.note = "holds NUL characters, which hide a file from many tools. They were read as spaces"
+        data = data.replace(b"\0", b" ")
     if len(data) > MAX_TEXT:
-        file.note = file.note or f"only the first {MAX_TEXT // 1000} kB were analysed"
+        file.note = "; ".join(filter(None, [file.note, f"only the first {MAX_TEXT // 1000} kB were analysed"]))
         data = data[:MAX_TEXT]
     file.text = data.decode("utf-8", "replace").replace("\r\n", "\n")
     if not file.copied and file.suffix in (".js", ".mjs", ".cjs", ".css") and len(data) > 20_000 and len(data) / (data.count(b"\n") + 1) > 400:
@@ -227,7 +244,7 @@ def _decode(file: File, data: bytes) -> None:
 
 
 def tree_digest(root: Path) -> str:
-    """Covers names, kinds, sizes and contents. In dependency folders and .git it uses size and change time, to stay fast."""
+    """Covers names, kinds, sizes and contents. In dependency folders, .git and files above the read limit it uses size and change time, to stay fast."""
     digest = hashlib.sha256()
     for folder, dirs, names in os.walk(root, followlinks=False):
         dirs.sort()
@@ -239,8 +256,8 @@ def tree_digest(root: Path) -> str:
             digest.update(os.fsencode(os.path.join(rel, name)) + b"\0" + f"{info.st_mode}:{info.st_size}".encode())
             if stat.S_ISLNK(info.st_mode):
                 digest.update(os.fsencode(os.readlink(path)))
-            elif not deep or not stat.S_ISREG(info.st_mode):
-                digest.update(str(info.st_mtime_ns).encode())
+            elif not deep or not stat.S_ISREG(info.st_mode) or info.st_size > Limits.max_file:
+                digest.update(f"{info.st_mtime_ns}:{info.st_ctime_ns}".encode())
             else:
                 try:
                     with open(path, "rb") as fh:

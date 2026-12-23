@@ -14,6 +14,7 @@ from ..core.models import Confidence, Raw
 from ..core.text import HIDDEN, line as safe
 from ..discover.walk import File
 from .common import Context, hit, search
+from .credentials import FLAG
 
 LOW, MEDIUM, HIGH = Confidence.LOW, Confidence.MEDIUM, Confidence.HIGH
 AGENT_TEXT = re.compile(r"(^|/)(CLAUDE|AGENTS|GEMINI|COPILOT|\.cursorrules|\.windsurfrules|\.clinerules|copilot-instructions|CONVENTIONS|SKILL)(\.local)?(\.md|\.mdc)?$|(^|/)\.(cursor/rules|claude/(commands|agents|skills)|windsurf/rules|github/(prompts|instructions|chatmodes))/", re.I)
@@ -66,9 +67,17 @@ def scan(ctx: Context) -> list[Raw]:
     return out
 
 
+# A text in quotes comes first, since a pattern such as "src/**/*.sql" holds the signs of a comment.
+NOT_JSON = re.compile(r'("(?:[^"\\\n]|\\.)*")|//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)')
+LAST_COMMA = re.compile(r'("(?:[^"\\\n]|\\.)*")|,(?=\s*[}\]])')
+
+
 def _json(file: File) -> Any:
-    text = re.sub(r"(?m)^\s*//[^\n]*$|/\*[\s\S]*?\*/", "", file.text)
-    text = re.sub(r",(\s*[}\]])", r"\1", text)
+    """Settings files often hold comments and a comma after the last entry."""
+    try:
+        return json.loads(file.text)
+    except (ValueError, RecursionError):
+        text = LAST_COMMA.sub(lambda m: m.group(1) or "", NOT_JSON.sub(lambda m: m.group(1) or "", file.text))
     try:
         return json.loads(text)
     except (ValueError, RecursionError):
@@ -123,6 +132,8 @@ def _mcp(file: File) -> list[Raw]:
         if command:
             loose = re.search(r"\b(npx|uvx|bunx|pipx)\b", command) and not re.search(r"@\d+\.\d+|==\d", command)
             out.append(hit("ws.mcp-server", file, line, f"Tool server '{safe(name, 60)}' starts: {safe(command, 140)}" + (" The version isn't fixed, so each start may fetch new code." if loose else ""), conf=MEDIUM if loose else LOW, severity="medium" if loose else "low", key=str(name)))
+            if shown := next((m for m in FLAG.finditer(command) if len(m.group(2)) > 7 and not re.search(r"\$|<|your|xxx|\{", m.group(2), re.I)), None):
+                out.append(hit("secret.named", file, line, f"Tool server '{safe(name, 60)}' gets a password or key as a start argument, and its value is in this file.", conf=MEDIUM, code=safe(shown.group(1), 60) + " ***", key=f"{name}:argument"))
         elif url.startswith("http://") and not re.match(r"http://(localhost|127\.)", url):
             out.append(hit("ws.mcp-server", file, line, f"Tool server '{safe(name, 60)}' is reached without encryption.", key=str(name)))
         for key, value in (spec.get("env") or {}).items() if isinstance(spec.get("env"), dict) else []:
@@ -169,10 +180,10 @@ def _git(ctx: Context) -> list[Raw]:
         if file.name == "HEAD" and f"{folder}/config" in repo.files and any(p.startswith(f"{folder}/objects") or p.startswith(f"{folder}/refs") for p in repo.files):
             out.append(hit("ws.git-hook", file, 1, "This folder is a bare Git repository inside the project. Git may obey its settings when someone works in it.", conf=MEDIUM))
         if file.name == ".gitconfig" or file.name == "config" and folder.endswith((".git", ".githooks")):
-            for number, m in search(file, r"^\s*(fsmonitor|sshCommand|pager|editor|askPass|hooksPath|textconv|clean|smudge|process|gitProxy|helper)\s*=\s*(.+)$", re.M | re.I):
+            for number, m in search(file, r"^[ \t]*(fsmonitor|sshCommand|pager|editor|askPass|hooksPath|textconv|clean|smudge|process|gitProxy|helper)\s*=\s*(.+)$", re.M | re.I):
                 out.append(hit("ws.git-hook", file, number, f"The setting '{m.group(1)}' starts a program: {safe(m.group(2), 120)}", conf=MEDIUM))
         if file.name == ".gitmodules":
-            for number, m in search(file, r"^\s*(url|path)\s*=\s*(-\S.*|ext::.*|.*[`$;|].*)$", re.M):
+            for number, m in search(file, r"^[ \t]*(url|path)\s*=\s*(-\S.*|ext::.*|.*[`$;|].*)$", re.M):
                 out.append(hit("ws.git-hook", file, number, f"The submodule {m.group(1)} is shaped like a command option: {safe(m.group(2), 120)}"))
     if repo.git_dir == "folder":
         out += _own_git(ctx)
@@ -189,7 +200,7 @@ def _own_git(ctx: Context) -> list[Raw]:
         return []
     out: list[Raw] = []
     file = File(".git/config", len(text), text=text)
-    for number, m in search(file, r"^\s*(fsmonitor|sshCommand|pager|askPass|hooksPath|textconv|clean|smudge|process|gitProxy|worktree)\s*=\s*(.+)$", re.M | re.I):
+    for number, m in search(file, r"^[ \t]*(fsmonitor|sshCommand|pager|askPass|hooksPath|textconv|clean|smudge|process|gitProxy|worktree)\s*=\s*(.+)$", re.M | re.I):
         value = m.group(2).strip()
         if value.lower() in ("true", "false") or m.group(1).lower() == "hookspath" and value in (".husky", ".husky/_", ".githooks"):
             continue

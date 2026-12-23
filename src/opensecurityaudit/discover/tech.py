@@ -66,11 +66,11 @@ def declared(repo: Repo) -> set[str]:
         if file.text is None or file.copied:
             continue
         if file.name == "package.json":
-            out |= set(re.findall(r'^\s*"((?:@[\w.-]+/)?[\w.-]+)"\s*:\s*"(?:[\^~>=<]|\d|\*|latest|workspace|npm:)', file.text, re.M))
+            out |= set(re.findall(r'^[ \t]*"((?:@[\w.-]+/)?[\w.-]+)"\s*:\s*"(?:[\^~>=<]|\d|\*|latest|workspace|npm:)', file.text, re.M))
         elif file.name in ("pyproject.toml", "Pipfile", "setup.py", "setup.cfg") or re.match(r"requirements.*\.(txt|in)$", file.name):
-            out |= {m.lower().replace("_", "-") for m in re.findall(r"""^\s*["']?([A-Za-z][\w.-]+)["']?\s*(?:\[[^\]]*\])?\s*(?:[<>=!~;]|$|["'],?$)""", file.text, re.M)}
+            out |= {m.lower().replace("_", "-") for m in re.findall(r"""^[ \t]*["']?([A-Za-z][\w.-]+)["']?\s*(?:\[[^\]]*\])?\s*(?:[<>=!~;]|$|["'],?$)""", file.text, re.M)}
     for file in repo.own(".py"):
-        out |= {m.lower() for m in re.findall(r"^\s*(?:from|import)\s+(\w+)", file.text, re.M)}
+        out |= {m.lower() for m in re.findall(r"^[ \t]*(?:from|import)\s+(\w+)", file.text, re.M)}
     return out
 
 

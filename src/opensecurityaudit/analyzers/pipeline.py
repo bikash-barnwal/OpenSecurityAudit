@@ -61,7 +61,7 @@ def _github(ctx: Context, file: File) -> list[Raw]:
         out.append(hit("ci.wide-token", file, at(doc, "permissions"), "Every job gets write access to everything."))
     elif top is None and triggers != {"action"} and not all("permissions" in j for j in jobs.values()):
         out.append(hit("ci.wide-token", file, at(doc, "jobs"), "No permissions are set, so the token gets the repository's default, which is write access in older repositories.", conf=LOW, severity="low"))
-    for number, _ in search(file, r"^\s*(?:aws-access-key-id|AWS_ACCESS_KEY_ID)\s*:\s*['\"]?\$\{\{\s*secrets\.", re.M):
+    for number, _ in search(file, r"^[ \t]*(?:aws-access-key-id|AWS_ACCESS_KEY_ID)\s*:\s*['\"]?\$\{\{\s*secrets\.", re.M):
         out.append(hit("ci.long-lived-key", file, number, "This workflow uses an AWS access key from the secrets. Such a key doesn't expire.", conf=MEDIUM))
         break
     for name, job in jobs.items():
@@ -141,6 +141,6 @@ def _gitlab(ctx: Context, file: File) -> list[Raw]:
             out.append(hit("ci.remote-include", file, at(item) if isinstance(item, dict) else at(doc, "include"), "The pipeline loads a file from an address without an integrity hash.", key=str(remote)[:120]))
         if isinstance(item, dict) and item.get("project") and not re.fullmatch(r"[0-9a-f]{40}", str(item.get("ref", ""))):
             out.append(hit("ci.remote-include", file, at(item), f"The pipeline loads a file from project '{item['project']}' at a ref that can move.", conf=LOW, severity="low", key=str(item["project"])))
-    for number, _ in search(file, r"^\s*-\s+.*(?:eval|sh\s+-c|bash\s+-c)[^\n]*\$\{?CI_(?:MERGE_REQUEST_TITLE|MERGE_REQUEST_DESCRIPTION|COMMIT_MESSAGE|COMMIT_TITLE|COMMIT_REF_NAME|MERGE_REQUEST_SOURCE_BRANCH_NAME)", re.M):
+    for number, _ in search(file, r"^[ \t]*-\s+.*(?:eval|sh\s+-c|bash\s+-c)[^\n]*\$\{?CI_(?:MERGE_REQUEST_TITLE|MERGE_REQUEST_DESCRIPTION|COMMIT_MESSAGE|COMMIT_TITLE|COMMIT_REF_NAME|MERGE_REQUEST_SOURCE_BRANCH_NAME)", re.M):
         out.append(hit("ci.injection", file, number, "Text that a contributor controls is run by a second shell.", conf=MEDIUM))
     return out

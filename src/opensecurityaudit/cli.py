@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import signal
 import sys
 from collections import Counter
 from pathlib import Path
@@ -22,6 +23,7 @@ class Group(click.Group):
     """Gives wrong usage its own exit code, so that CI can tell it from findings."""
 
     def main(self, *args, **kwargs):
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so that temporary files are removed
         try:
             code = super().main(*args, **{**kwargs, "standalone_mode": False})
             sys.exit(code if isinstance(code, int) else OK)

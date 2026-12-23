@@ -127,10 +127,10 @@ def _registries(ctx: Context) -> set[str]:
 
 def _indexes(file: File) -> list[Raw]:
     out = []
-    for line, _ in search(file, r"^\s*extra-index-url\s*=", re.M):
+    for line, _ in search(file, r"^[ \t]*extra-index-url\s*=", re.M):
         out.append(hit("dep.confusion", file, line, "pip looks in both indexes and takes the highest version, so a public package can replace a private one.", key="extra-index"))
     if file.name == ".npmrc":
-        for line, _ in search(file, r"^\s*strict-ssl\s*=\s*false", re.M):
+        for line, _ in search(file, r"^[ \t]*strict-ssl\s*=\s*false", re.M):
             out.append(hit("crypto.tls-off", file, line, "npm skips the certificate check for package downloads."))
     return out
 
@@ -141,7 +141,7 @@ def _lookalikes(ctx: Context, parts: list[Component]) -> list[Raw]:
     declared: dict[tuple[str, str], tuple[File, int]] = {}
     for file in ctx.repo.files.values():
         if file.name == "package.json" and file.text and not file.copied and not file.test:
-            for m in re.finditer(r'^\s*"([\w.-]+)"\s*:\s*"[\^~]?\d', file.text, re.M):
+            for m in re.finditer(r'^[ \t]*"([\w.-]+)"\s*:\s*"[\^~]?\d', file.text, re.M):
                 declared.setdefault(("npm", m.group(1)), (file, line_at(file.text, m.start(1))))
     for p in parts:
         if p.ecosystem == "PyPI" and p.direct and p.file in ctx.repo.files:

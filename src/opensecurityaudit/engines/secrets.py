@@ -27,7 +27,7 @@ FORMATS: list[tuple[str, re.Pattern[str]]] = [
 ]
 URL_LOGIN = re.compile(r"\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp|mssql)(?:\+\w{1,20})?://[^\s:/@'\"<>{}$]{1,100}:([^\s@'\"<>{}$]{3,200})@([^\s/'\":]{1,200})")
 NAMED = re.compile(r"""(?ix)["']?\b([\w-]{0,40}(?:secret|passw(?:or)?d|api[_-]?key|access[_-]?key|private[_-]?key|auth[_-]?token|access[_-]?token)[\w-]{0,40})["']?\s{0,20}[:=]\s{0,20}["']([^"'\s]{5,120})["']""")
-ENV_LINE = re.compile(r"(?im)^\s*(?:-\s+)?(?:export\s+)?([A-Z0-9_]{0,60}(?:SECRET|PASSWORD|API_KEY|ACCESS_KEY|PRIVATE_KEY|TOKEN)[A-Z0-9_]{0,60})\s{0,20}=\s{0,20}([^\s#'\"]{6,200})\s*$")
+ENV_LINE = re.compile(r"(?im)^[ \t]*(?:-\s+)?(?:export\s+)?([A-Z0-9_]{0,60}(?:SECRET|PASSWORD|API_KEY|ACCESS_KEY|PRIVATE_KEY|TOKEN)[A-Z0-9_]{0,60})\s{0,20}=\s{0,20}([^\s#'\"]{6,200})\s*$")
 VENDORED = re.compile(r"(jquery|bootstrap|\.min\.|\.bundle\.|/vendor/|/lib(s|raries)?/)", re.I)
 PLACEHOLDER = re.compile(
     r"(example|sample|placeholder|your[_-]|<|>|\{|\}|\$\(|\$\w|%\(|xxx|\*\*\*|\.\.\.|dummy|fake|redacted|todo|insert|replace|n/a|none$|null$|undefined|process\.env|os\.environ|getenv|^\w+\(\)|optional|required|invalid|incorrect)",

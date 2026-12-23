@@ -77,6 +77,11 @@ class Val:
         return Val(tuple(replace(t, **{k: getattr(t, k) or v for k, v in changes.items()}) for t in self.taints), fields, self.funcs, self.ext, self.text, self.kind)
 
 
+def opened(value: Val) -> list[Taint]:
+    """Taints of a value whose fields are copied one by one, as in `{ ...req.body.changes }`: the sender picks the names of the fields."""
+    return [t if t.unseen or t.embedded else replace(t, whole=True) for t in value.taints]
+
+
 def merge_taints(items) -> tuple[Taint, ...]:
     """One taint per origin. The least protected one wins."""
     best: dict[tuple, Taint] = {}
@@ -158,3 +163,10 @@ class Hit:
     call: str
     func: Func | None
     taint: Taint
+
+
+@dataclass(slots=True)
+class Edge:
+    value: Val
+    file: str
+    line: int

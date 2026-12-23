@@ -6,7 +6,7 @@ import re
 from collections import deque
 from dataclasses import replace
 
-from ...core.models import Confidence, Raw, TraceStep, Validation
+from ...core.models import Confidence, Raw, Severity, TraceStep, Validation
 from .flow import Flow
 from .parse import Func
 from .values import MAX_STEPS, Hit, Taint
@@ -136,6 +136,9 @@ def _judge(flow: Flow, hit: Hit, taint: Taint | None, raw: Raw) -> str:
     else:
         raw.confidence, raw.validation = Confidence.HIGH, Validation.STRONG
         raw.what = f"{verb} reaches {hit.call}() as {NAMES[hit.cls]}, and nothing on the way makes it safe."
+    if hit.cls == "ssti" and re.search(r"handlebars|mustache", hit.call, re.I):
+        raw.confidence, raw.validation, raw.severity = Confidence.LOW, Validation.POTENTIAL, Severity.MEDIUM
+        raw.what = f"{verb} is used as the template in {hit.call}(). These templates run no code by themselves, but the writer can print every value that the template gets, and unescaped HTML."
     if hit.cls in ("system", "regex", "proto") and raw.confidence is Confidence.HIGH:
         raw.confidence, raw.validation = Confidence.MEDIUM, Validation.POTENTIAL
     return ""

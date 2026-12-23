@@ -21,15 +21,20 @@ def _place(file: str, line: int, end: int = 0, text: str = "") -> dict:
     return {"physicalLocation": {"artifactLocation": {"uri": quote(file, safe="/"), "uriBaseId": "SRCROOT"}, "region": region}}
 
 
+def _words(text: str) -> str:
+    """SARIF viewers turn [text](address) into a link. Names from the audited code must not make one."""
+    return text.replace("](", "] (")
+
+
 def _result(f: Finding, index: dict[str, int]) -> dict:
     out: dict = {
-        "ruleId": f.rule, "ruleIndex": index[f.rule], "level": LEVEL[f.severity], "message": {"text": f.summary}, "locations": [_place(f.file, f.line, f.end_line, f.code)], "partialFingerprints": {"openSecurityAudit/v1": f.fingerprint},
+        "ruleId": f.rule, "ruleIndex": index[f.rule], "level": LEVEL[f.severity], "message": {"text": _words(f.summary)}, "locations": [_place(f.file, f.line, f.end_line, f.code)], "partialFingerprints": {"openSecurityAudit/v1": f.fingerprint},
         "properties": {"id": f.id, "confidence": f.confidence.value, "validation": f.validation.value, "severity": f.severity.value, "security-severity": SCORE[f.severity]},
     }
     if f.symbol:
         out["locations"][0]["logicalLocations"] = [{"fullyQualifiedName": f.symbol}]
     if f.trace:
-        out["codeFlows"] = [{"threadFlows": [{"locations": [{"location": {**_place(t.file, t.line, text=t.code), "message": {"text": t.note}}} for t in f.trace]}]}]
+        out["codeFlows"] = [{"threadFlows": [{"locations": [{"location": {**_place(t.file, t.line, text=t.code), "message": {"text": _words(t.note)}}} for t in f.trace]}]}]
     if f.validation in (Validation.FALSE_POSITIVE, Validation.NOT_APPLICABLE):
         out["suppressions"] = [{"kind": "external", "status": "accepted", "justification": f.extra.get("disposition", {}).get("reason", "")}]
     return out

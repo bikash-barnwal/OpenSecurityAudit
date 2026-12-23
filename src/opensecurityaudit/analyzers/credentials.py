@@ -26,9 +26,15 @@ KEYS: list[tuple[str, str]] = [
     ("Google API key", r"\b(AIza[A-Za-z0-9_-]{35})\b"),
 ]
 PRIVATE = re.compile(r"-----BEGIN ((?:RSA |EC |OPENSSH |DSA |ENCRYPTED |PGP )?PRIVATE KEY(?: BLOCK)?)-----\s*(?:\\n|\s)*([A-Za-z0-9+/=\\\s]{60,})")
-SERVICE_JWT = re.compile(r"\b(eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})")
+SERVICE_JWT = re.compile(r"(?<![\w-])(eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})")
+CUT = re.compile(r"""(?<![\w-])(?:AKIA|ASIA|gh[pousr]_|github_pat_|gl(?:pat|dt|rt|ptt|soat)-|xox[a-z]-|[sr]k_live_|rzp_live_|whsec_|sk-(?:ant|proj|svcacct|admin)-|npm_|AIza|hf_|gsk_|GOCSPX-|pypi-AgEI|eyJ)[\w.+/=-]{6,}(?:$|(?=\s?\[cut\]|["']))""")  # the start of a key whose end was cut off
+FLAG = re.compile(r"""((?<![\w-])--?[\w-]{0,40}(?:key|token|secret|passw(?:or)?d|credential)s?(?:["']\s?,\s?["']|=["']?|\s{1,3}["']?))([^\s"',$-][^\s"',]{3,})""", re.I)
+BEARER = re.compile(r"\b((?:Bearer|Basic)\s{1,3})[\w.+/=~-]{12,}", re.I)
 RX = [(name, re.compile(rx)) for name, rx in KEYS]
 FAKE = re.compile(r"example|sample|placeholder|your[_-]?|dummy|fake|redacted|xxxx|\.\.\.|\*\*\*|1234567890|abcdefgh|test[_-]?key|(.)\1{7,}", re.I)
+# `PASSWORD_PREFIX = "jdbc."` and `password="@DB_PASSWORD@"` hold no secret
+LABEL = re.compile(r"[a-z0-9]_?(?:PREFIX|SUFFIX|FILE|FILENAME|PATH|HEADER|PARAM|FIELD|COLUMN|Prefix|Suffix|File|FileName|Path|Header|Param|Field|Column)[\"']?\s*(?::\s*\w+\s*)?[:=]\s*[\"'`]?$", re.I)
+FILLED_LATER = re.compile(r"^@[\w.-]+@$|^(?:classpath|file):")
 SAMPLE = re.compile(r"\.(example|sample|template|dist|tpl)$|(^|[./])(example|sample)", re.I)
 
 
@@ -78,11 +84,9 @@ def _payload(token: str, word: str) -> bool:
 
 
 def in_file(path: str, text: str) -> list[Secret]:
-    text = base.short_lines(text)
-    out = {(s.line): s for s in exact(text)}
-    for s in _named(path, text):
-        out.setdefault(s.line, s)
-    return list(out.values())
+    shapes = {(s.line, s.value): s for s in exact(base.short_lines(text, 200_000))}  # these patterns are quick on long lines
+    lines = {s.line for s in shapes.values()}
+    return [*shapes.values(), *(s for s in _named(path, base.short_lines(text)) if s.line not in lines)]
 
 
 def _named(path: str, text: str) -> Iterator[Secret]:
@@ -94,6 +98,8 @@ def _named(path: str, text: str) -> Iterator[Secret]:
         rule = "secret.database" if "database" in item.title.lower() else "auth.fixed-key" if item.cwe == "CWE-321" and "Private" not in item.title else "secret.private-key" if "Private" in item.title else "secret.named"
         if not value or rule == "secret.private-key" or item.severity.value == "critical":
             continue  # exact shapes are handled above, with fewer false alarms
+        if LABEL.search(raw.partition(value)[0]) or FILLED_LATER.search(value):
+            continue
         yield Secret(item.title, rule, item.line, value, item.why, HIGH if rule == "secret.database" else MEDIUM, dropped=item.why if item.verdict.value == "dropped" else "")
 
 
@@ -126,7 +132,7 @@ def _raw(file: File, s: Secret, key: bytes) -> Raw:
         s.dropped = "It stands next to a demo mail address, so it looks like a sample login. Check that the account doesn't exist in production."
     where = ""
     severity, confidence, dropped = s.severity, s.confidence, s.dropped
-    if s.rule == "auth.fixed-key" and _names_itself(row, s.value):
+    if s.rule in ("auth.fixed-key", "secret.named") and _names_itself(row, s.value):
         severity, confidence, where = Severity.LOW, LOW, " The value repeats the words of its own name, so it may be the name of a setting and not the key."
     if file.test or SAMPLE.search(file.name):
         where = " The file looks like a test, an example or documentation."
@@ -172,7 +178,7 @@ def mask(row: str, value: str) -> str:
     if value and value in row:
         start = max(0, row.index(value) - 100)
         row = row[start:].replace(value, f"[secret, {len(value)} characters]")
-    return redact(row)[:240]
+    return redact(row[:4000])[:240]
 
 
 def redact(text: str) -> str:
@@ -180,6 +186,9 @@ def redact(text: str) -> str:
     for _, rx in RX:
         text = rx.sub(lambda m: m.group(0).replace(m.group(1), "[secret]"), text)
     text = SERVICE_JWT.sub("[token]", text)
+    text = CUT.sub("[secret]", text)
+    text = FLAG.sub(lambda m: m.group(0) if base.PLACEHOLDER.search(m.group(2)) else f"{m.group(1)}[secret]", text)
+    text = BEARER.sub(r"\1[secret]", text)
     text = re.sub(r"(-----BEGIN [A-Z ]*PRIVATE KEY[A-Z ]*-----)[\s\S]*", r"\1 [secret]", text)
     for rx, group in ((base.URL_LOGIN, 1), (base.NAMED, 2), (base.ENV_LINE, 2)):
         text = rx.sub(lambda m, g=group: m.group(0) if m.group(g).startswith("[secret") or base.PLACEHOLDER.search(m.group(g)) else m.group(0).replace(m.group(g), "[secret]"), text)
