@@ -70,10 +70,32 @@ jobs:
       - run: npm run build
       - run: npm test
 
+  npm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Allow user namespaces, which the sandbox needs
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: scripts/release.sh build
+      - run: scripts/npm-package.sh
+      - name: Install the package and use it like a new user
+        run: |
+          repo=$PWD; mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try" && npm init -y
+          npm install --ignore-scripts "$repo"/dist/npm/*.tgz
+          npx opensecurityaudit doctor
+          npx opensecurityaudit scan "$repo/packages" --output "$RUNNER_TEMP/npm-report"
+
   package:
     # Builds and tries the package without any right to write. Packages from the internet run here, so no token may be near.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [lint, test, site]
+    needs: [lint, test, site, npm]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

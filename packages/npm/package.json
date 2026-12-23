@@ -1,0 +1,26 @@
+{
+  "name": "opensecurityaudit",
+  "version": "0.0.0",
+  "description": "Finds security flaws in your code, on your own machine. It never uploads, changes or runs your code.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Bikash Prasad Barnwal <bikashprasadbarnwal@gmail.com>",
+  "homepage": "https://opensecurityaudit.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bikash-barnwal/OpenSecurityAudit.git",
+    "directory": "packages/npm"
+  },
+  "keywords": ["security", "scanner", "sast", "audit", "secrets", "vulnerabilities", "sbom", "sarif"],
+  "bin": { "opensecurityaudit": "lib/main.js" },
+  "files": ["lib", "engine", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

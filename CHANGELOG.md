@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- npm package: `npx opensecurityaudit scan .` installs the scanner on first use, with a fixed hash for every download. It has no install scripts and no npm dependencies.
+
 ## 1.2.0
 
 - Faster: a pattern only runs on files that hold a word it needs, and the outside scanners work next to the own checks. On a large TypeScript project a full scan takes about 14 seconds instead of 19, and Juice Shop 6 instead of 10.
