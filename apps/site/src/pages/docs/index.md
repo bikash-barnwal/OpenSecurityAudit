@@ -3,8 +3,6 @@ layout: ../../layouts/Docs.astro
 description: Install the scanner, run it on a project, and read what it found.
 ---
 
-> **Early access:** The code is still private. The install works only for people who have access to the repository. Write to [bikashprasadbarnwal@gmail.com](mailto:bikashprasadbarnwal@gmail.com) to get it.
-
 ## What you need
 
 - Linux, or Windows with WSL 2. Tested on Ubuntu. macOS hasn't been tested.

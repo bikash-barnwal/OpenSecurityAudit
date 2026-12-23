@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The code is public. Every change needs an issue, a pull request and the owner's review.
 - npm package: `npx opensecurityaudit scan .` installs the scanner on first use, with a fixed hash for every download. It has no install scripts and no npm dependencies.
 
 ## 1.2.0

@@ -1,7 +1,7 @@
 import { version } from "../lib/release";
 import { product } from "./product";
 
-/** These work today for people who can open the repository. */
+/** These work today. */
 export const commands = [
   { task: "Make a place for it", line: "python3 -m venv ~/osa && . ~/osa/bin/activate" },
   { task: "Install", line: `pip install "opensecurityaudit[scanners] @ git+${product.repository}@v${version}"` },
